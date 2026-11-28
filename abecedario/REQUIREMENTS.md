@@ -9,6 +9,8 @@ Ids never move: a number is never reused, a resolved question points to its deci
 What each journey's users can do and see is in its acceptance criteria, which cite these rules:
 
 - **Explore Sound Cards:** Child enters via the tap-to-enter screen and explores Sound Cards, human-recorded phonemes, and example words across Collections ([acceptance criteria](docs/journeys/explore-sound-cards/acceptance-criteria.md)).
+- **Listen and Find:** Child hears a human-recorded target phoneme and calmly chooses the matching Sound Card from two choices without scores, timers, or punishment ([acceptance criteria](docs/journeys/listen-and-find/acceptance-criteria.md)).
+- **Family Settings:** Family Member unlocks *Para familias* through the 2-second press-and-hold adult gate to review the human-recording note and change the persisted `letterCase` Preference ([acceptance criteria](docs/journeys/family-settings/acceptance-criteria.md)).
 - **Offline PWA:** Family Member loads `penelope.zach.dev` online (and optionally installs it to the Home Screen) so a Child can use every activity completely offline and receive quiet updates ([acceptance criteria](docs/journeys/offline-pwa/acceptance-criteria.md)).
 
 ## Sources
@@ -38,7 +40,8 @@ noun marked *(derived)* is computed from others, never stored, and its entry say
 - **Collection:** an ordered, named group of at least two Sound Cards introduced together, such as *Las vocales* or *Primeras consonantes* (D4, D13).
 - **Activity:** the active learning mode — either `explore` (*Explorar*) or `listen` (*Escuchar y encontrar*) (D5, D13).
 - **Listening Round:** one turn of *Escuchar y encontrar* containing a target Sound Card, two distinct choice Sound Cards (including the target), and an answer state (`waiting` | `again` | `found`) (D5, D13).
-- **Session:** ephemeral in-memory runtime state for the current page load: active Activity, active Collection, current Sound Card index, mute flag, active Listening Round, opening-screen visibility, and family-gate open/unlocked state (D11, D13).
+- **Session:** ephemeral in-memory runtime state for the current page load: active Activity, active Collection, current Sound Card index, mute flag, active Listening Round, opening-screen visibility, and Family Gate state (D11, D13, D36).
+- **Family Gate:** ephemeral 2-second press-and-hold adult guard state for *Para familias* (`closed` | `locked` with optional hold start timestamp | `unlocked`) (D12, D35, D36, I5).
 - **Preference:** persisted local browser configuration; currently only `letterCase` (`lower` | `upper`, defaulting to `lower`) (D11, D13).
 - **Displayed Symbol** *(derived)*: the visual text rendered for a Sound Card's written symbol, derived from the Sound Card and the current `letterCase` using Spanish (`es`) casing rules (D11, D13, D23, D25).
 - **Displayed Word** *(derived)*: the visual text rendered for a Sound Card's example word, derived from the Sound Card and the current `letterCase` using Spanish (`es`) casing rules (D11, D23, D25).
@@ -53,13 +56,15 @@ noun marked *(derived)* is computed from others, never stored, and its entry say
 - **play phoneme:** play a Sound Card's human-recorded phoneme clip, stopping any active clip first (D1, D8, D12, D14).
 - **play word:** play a Sound Card's human-recorded example-word clip, stopping any active clip first (D5, D8, D12).
 - **stop audio:** immediately halt any currently playing audio clip (D12).
-- **navigate card:** move to the next, previous, or a directly chosen Sound Card within the active Collection (D5, D14).
+- **navigate card:** move to the next, previous, or a directly chosen Sound Card within the active Collection; direct card selection from *Escuchar y encontrar* switches Activity to `explore` (D5, D14, D37).
 - **switch activity:** change the Session's active Activity between `explore` and `listen`, stopping audio and resetting round state (D5, D12).
 - **switch collection:** change the Session's active Collection, stopping audio and resetting position and round state (D4, D12).
 - **start round:** generate a new Listening Round from the active Collection without repeating the previous target Sound Card (D5, D14).
 - **choose card:** select one of the two Sound Cards in a Listening Round, either confirming a match (playing the word) or gently repeating the target phoneme (D5, D12).
 - **toggle mute:** mute or unmute audio output for the current Session (D11, D12, D17).
-- **unlock family settings:** complete the 2-second press-and-hold adult gate to access family preferences (D12).
+- **open family settings:** open *Para familias* in its locked Family Gate state, stopping any playing audio immediately (D12, D36, I1, I5, I7).
+- **unlock family settings:** drive the 2-second press-and-hold Family Gate lifecycle (`hold` | `cancel` | `complete`) to access family preferences (D12, D36, I5).
+- **close family settings:** close *Para familias*, re-locking the Family Gate and leaving audio idle without autoplay (D12, D35, D36, I1, I5).
 - **set letter case:** change and persist the `letterCase` Preference (`lower` or `upper`) (D11).
 - **install offline cache:** atomically precache every same-origin asset listed in a Build Manifest into a new versioned Offline Cache (D10, D27, D30, D31).
 - **activate offline cache:** promote a newly installed Offline Cache to active and evict superseded Offline Cache versions on next launch (D26, D30, D31).
@@ -92,7 +97,7 @@ domain harness. When a system computes a value for us, its rule for it is record
 ### Opening & Activities
 - Opening the app presents a tap-to-enter screen ("Entrar") that requires an explicit user gesture to unlock Browser Audio before entering *Explorar* (D14, D18, I7).
 - In *Explorar*, a Child can tap a Sound Card's symbol to hear its phoneme, tap its illustration to hear its example word, and navigate across the active Collection (D5, D14).
-- In *Escuchar y encontrar*, a Child hears a target phoneme and chooses between two distinct Sound Cards from the active Collection, with no consecutive repeated target, no scores, no timers, no punitive feedback, and no forced auto-advance (D2, D5, D12, I4, U2).
+- In *Escuchar y encontrar*, a Child hears a target phoneme and chooses between two distinct Sound Cards from the active Collection, with no consecutive repeated target, no scores, no timers, no punitive feedback, and no forced auto-advance (D2, D5, D12, D33, D34, I4).
 
 ### Family Controls & Persistence
 - A Family Member can switch Activities, switch Collections, jump directly to a Sound Card, toggle mute, or open family settings from the collapsible menu (D5, D7, D12).
@@ -264,12 +269,31 @@ for an undecided rule and will change with it.
 
 - **Decided (2026-11-28):** The Paper canvas *penelopes alphabet* (`Design System` page, `https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0`, file ID `01M8HH2FAMMTRZQS9MS0MT4A7X`) is the canonical source of truth for visual design—covering design tokens (colors, typography, spacing, radii, containers), iconography, Sound Card palettes, component states, and core screen layouts (D16, D23, D29).
 
+### D33. Immediately tappable Listening Round cards with autoplay
+
+- **Decided (2026-11-28):** Every new Listening Round (on entering *Escuchar y encontrar*, switching Collection while in it, or advancing to the next round) automatically plays its target phoneme when unmuted (D14), and both choice Sound Cards are immediately tappable with no pre-listen lock or dimming. When muted (D17), directly tapping either a choice card or the replay speaker automatically unmutes the Session and plays the appropriate clip.
+
+### D34. Post-match Listening Round interactions
+
+- **Decided (2026-11-28):** After a Child selects the matching Sound Card (`found` state), tapping the matched card again replays its human-recorded example word, tapping the distractor card is calmly ignored, tapping the top speaker replays the target phoneme, and only tapping the Next arrow starts a new Listening Round (D12, I4).
+
+### D35. Family gate re-lock, silent storage degradation, and quiet close
+
+- **Decided (2026-11-28):** Closing *Para familias* (via *Volver a descubrir*, the close button, or `Escape`) always re-locks the 2-second adult gate (I5), restores focus to the menu trigger, and keeps audio quiet without triggering autoplay (D12, I1). Changing `letterCase` while Local Storage is blocked updates the active Session immediately in memory and degrades silently without error banners, falling back to lowercase on reload (D3, D11, I3).
+
+### D36. Family Settings vocabulary and hold lifecycle
+
+- **Decided (2026-11-28):** Adds **Family Gate** (`closed` | `locked` with optional hold start timestamp | `unlocked`) to Terminology → Nouns, adds **open family settings** and **close family settings** to Terminology → Verbs (matching **unlock family settings**), and models the 2-second press-and-hold lifecycle (`hold` | `cancel` | `complete`) as the single verb **unlock family settings** (`D12`, `D13`, `D35`, `I1`, `I5`, `I7`).
+
+### D37. Direct Sound Card jump switches from Listen and Find to Explorar
+
+- **Decided (2026-11-28):** Selecting a specific Sound Card directly from the menu (`navigate card` to a card id) while Activity is `listen` switches Activity to `explore`, clears the active Listening Round, and presents that Sound Card with phoneme autoplay when unmuted (`D5`, `D14`, `D22`). Step/swipe card navigation (`next`, `previous`, `swipe`) and `play word` remain `explore`-only and are refused while Activity is `listen` (`D5`, `D21`, `D34`).
+
 ## Undecided Questions
 
 | # | Question | Meanwhile |
 |---|---|---|
 | U1 | How should context-dependent Spanish letters (`c`, `g`, `r`, `h`, `y`) and digraphs (`ch`, `ll`, `rr`) be split, labeled, and ordered into staged collections? | Keep the first two unambiguous collections (`Las vocales`: `a e i o u`, `Primeras consonantes`: `m p s l`). |
-| U2 | In `listen-and-find`, now that a new Listening Round autoplays the target phoneme (D14), are choice cards immediately tappable on round entry or gated until playback starts/finishes? | Choice cards are immediately tappable as soon as the round appears, and the speaker button replays the target phoneme. |
 
 ### Resolved questions
 
@@ -277,3 +301,4 @@ Pointers only, so an old reference to a U# still leads somewhere. The decision s
 
 | # | Resolved by |
 |---|---|
+| U2 | D33 |

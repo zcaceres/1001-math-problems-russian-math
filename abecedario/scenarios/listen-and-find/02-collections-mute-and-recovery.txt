@@ -1,0 +1,111 @@
+# Slice 02: Collections, Mute, and Recovery (LF-6 to LF-9)
+
+# Enter Explorar and switch into Escuchar y encontrar
+> enter-app
+entered explore: Las vocales 1/5 (a — abeja)
+playing phoneme: a.mp3
+
+> rng queue 0 0.25 0.6
+rng queued: 0, 0.25, 0.6
+
+> switch-activity listen
+stopped: a.mp3
+started listen: Las vocales | choices: i, a | target: a | state: waiting
+playing phoneme: a.mp3
+
+# Switching Collection in listen starts a fresh consonant round and autoplays isolated phoneme (LF-6, D1, D4, D14, D33)
+> rng queue 0 0.34 0.1
+rng queued: 0, 0.34, 0.1
+
+> switch-collection consonants
+stopped: a.mp3
+started listen: Primeras consonantes | choices: m, s | target: m | state: waiting
+playing phoneme: m.mp3
+
+# Muting stops audio and suppresses autoplay on Next round (LF-7, D12, D17, I1)
+> toggle-mute
+muted: true
+stopped: m.mp3
+
+# Directly tapping a choice card while muted automatically unmutes and evaluates (LF-7, D17, D33)
+> choose-card m
+unmuted
+answer: found (m — manzana)
+playing word: manzana.mp3
+
+# Muting before start-round suppresses autoplay on the new round (LF-7, D17)
+> toggle-mute
+muted: true
+stopped: manzana.mp3
+
+> rng queue 0 0 0.1
+rng queued: 0, 0, 0.1
+
+> start-round
+started listen: Primeras consonantes | choices: p, m | target: p | state: waiting
+
+> round-status
+Primeras consonantes | choices: p, m | target: p | state: waiting | audio: idle
+
+# Directly tapping the speaker (play-phoneme) while muted unmutes and plays target phoneme (LF-7, D17, D33)
+> play-phoneme
+unmuted
+playing phoneme: p.mp3
+
+# Backgrounding the page immediately stops Listening Round audio (LF-8, D12, I1)
+> page hide
+page hidden
+stopped: p.mp3
+
+> page show
+page visible
+
+# Browser Audio failure reports unavailable while keeping the round usable, and recovers on retry (LF-8, D16, D24)
+> audio fail-next
+next audio playback will fail
+
+> play-phoneme
+audio unavailable: p.mp3
+
+> round-status
+Primeras consonantes | choices: p, m | target: p | state: waiting | audio: unavailable
+
+> choose-card p
+answer: found (p — pato)
+playing word: pato.mp3
+
+# Persisted uppercase letterCase formats Listening Round choice symbols (LF-9, D3, D11, D23, D25)
+> storage set-case upper
+stored abecedario-letter-case: upper
+
+> round-status
+Primeras consonantes | choices: P, M | target: P | state: found | audio: playing (pato.mp3)
+
+# Returning to explore stops listen audio and resumes card 1 of Primeras consonantes with autoplay (LF-6, D22)
+> switch-activity explore
+stopped: pato.mp3
+returned explore: Primeras consonantes 1/4 (M — MANZANA)
+playing phoneme: m.mp3
+
+# In listen, play-word and step/swipe navigate-card are refused, while direct card jump switches to explore (LF-6, D21, D34, D37)
+> rng queue 0 0 0.1
+rng queued: 0, 0, 0.1
+
+> switch-activity listen
+stopped: m.mp3
+started listen: Primeras consonantes | choices: M, P | target: M | state: waiting
+playing phoneme: m.mp3
+
+> play-word
+error: switch to explore activity before playing a Sound Card word
+
+> navigate-card next
+error: switch to explore activity before navigating cards
+
+> navigate-card to s
+card: Primeras consonantes 3/4 (S — SOL)
+stopped: m.mp3
+playing phoneme: s.mp3
+
+> round-status
+activity: explore (no active Listening Round)

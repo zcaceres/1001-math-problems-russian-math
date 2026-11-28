@@ -34,6 +34,7 @@ export const storage: Command = {
         }
         const written = world.storage.setItem(LETTER_CASE_STORAGE_KEY, value)
         if (!written.ok) return ok(['storage blocked (write ignored)'])
+        world.letterCaseOverride = null
         return ok([`stored ${LETTER_CASE_STORAGE_KEY}: ${value}`])
       }
       default:

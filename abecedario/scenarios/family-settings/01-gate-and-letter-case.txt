@@ -1,0 +1,85 @@
+# Slice 01: Gate and Letter Case (FS-1 to FS-6)
+
+# Opening Para familias is refused before enter app (FS-1, D18, D36, I7)
+> open-family-settings
+error: enter the app before opening family settings
+
+> family-status
+family gate: closed | letterCase: lower
+
+# Enter Explorar (autoplaying a.mp3), then open Para familias — stops audio and starts locked (FS-1, D12, D36, I1, I5)
+> enter-app
+entered explore: Las vocales 1/5 (a — abeja)
+playing phoneme: a.mp3
+
+> open-family-settings
+family gate: locked
+stopped: a.mp3
+
+# Changing letterCase while locked is refused (FS-1, I5)
+> set-letter-case upper
+error: unlock family settings before changing letter case
+
+# Completing unlock without starting a hold or before 2000ms is refused (FS-2, D12, I5)
+> unlock-family-settings complete
+error: hold for 2 seconds to unlock family settings
+
+> unlock-family-settings hold
+hold started: 2026-01-05T09:00:00.000Z
+
+> clock advance 1500ms
+2026-01-05T09:00:01.500Z
+
+> unlock-family-settings complete
+error: hold must last at least 2000ms (elapsed: 1500ms)
+
+# Cancelling early resets hold cleanly while staying locked (FS-2, I5)
+> unlock-family-settings cancel
+hold cancelled (gate still locked)
+
+# Holding continuously for 2 seconds unlocks Para familias (FS-3, D12, I5)
+> unlock-family-settings hold
+hold started: 2026-01-05T09:00:01.500Z
+
+> clock advance 2s
+2026-01-05T09:00:03.500Z
+
+> unlock-family-settings complete
+family gate: unlocked (Crecer a su ritmo.)
+
+> family-status
+family gate: unlocked | letterCase: lower
+
+# Setting letterCase while unlocked persists under abecedario-letter-case and updates display (FS-4, D3, D11, D23, D25)
+> set-letter-case upper
+letterCase: upper (persisted: abecedario-letter-case)
+
+> card-status
+Las vocales 1/5 | A (ABEJA) | audio: idle
+
+# Blocked Local Storage updates letterCase in memory silently without errors (FS-5, D11, D35, I3)
+> storage block
+local storage blocked
+
+> set-letter-case lower
+letterCase: lower (in-memory only; storage unavailable)
+
+> card-status
+Las vocales 1/5 | a (abeja) | audio: idle
+
+# Closing Para familias re-locks Family Gate and leaves audio quiet without autoplay (FS-6, D12, D35, D36, I1, I5)
+> close-family-settings
+family gate: closed (re-locked; audio idle)
+
+> family-status
+family gate: closed | letterCase: lower
+
+> card-status
+Las vocales 1/5 | a (abeja) | audio: idle
+
+# Reopening requires another 2-second hold (FS-6, D35, D36, I5)
+> open-family-settings
+family gate: locked
+
+> set-letter-case upper
+error: unlock family settings before changing letter case

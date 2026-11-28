@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { LetterCase } from '../content/letters'
+import { HOLD_DURATION_MS } from '../family/verbs'
 import { Icon } from './Icon'
 
 export function FamilyDialog({ letterCase, onCaseChange, onClose }: {
@@ -44,13 +45,13 @@ export function FamilyDialog({ letterCase, onCaseChange, onClose }: {
     timer.current = setTimeout(() => {
       setUnlocked(true)
       setHolding(false)
-    }, 2000)
+    }, HOLD_DURATION_MS)
   }
 
   return (
     <dialog ref={dialog} className="family-dialog" aria-labelledby="family-title" onCancel={(event) => { event.preventDefault(); close() }}>
       <button className="icon-button dialog-close" aria-label="Cerrar espacio para familias" onClick={close}><Icon name="close" /></button>
-      <div className="dialog-symbol"><Icon name={unlocked ? 'tile' : 'lock'} size={29} /></div>
+      <div className={`dialog-symbol ${unlocked ? 'is-unlocked' : ''}`}><Icon name={unlocked ? 'tile' : 'lock'} size={29} /></div>
       <h2 id="family-title" ref={title} tabIndex={-1}>{unlocked ? 'Crecer a su ritmo.' : 'Un espacio para familias.'}</h2>
       {!unlocked ? <>
         <p>Las cosas de grandes se quedan aquí.<br />Mantén presionado el botón durante 2 segundos para entrar.</p>

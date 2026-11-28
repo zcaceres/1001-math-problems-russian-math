@@ -36,6 +36,9 @@ test('stays on the opening screen until an explicit gesture, keeping audio silen
   await page.clock.runFor(6000)
   await expect(page.locator('.title-screen')).toHaveCount(1)
   await expect(page.locator('.app-shell')).toHaveAttribute('inert', '')
+  const viewportWidth = await page.evaluate(() => innerWidth)
+  const cta = await page.locator('.title-skip > span').boundingBox()
+  expect(Math.abs(cta!.x + cta!.width / 2 - viewportWidth / 2)).toBeLessThanOrEqual(2)
   expect(audioRequests).toEqual([])
 })
 
@@ -106,6 +109,7 @@ test('the opening fits phones and both tablet orientations and remains accessibl
     expect(title!.y + title!.height).toBeLessThanOrEqual(height)
     expect(cta!.y + cta!.height).toBeLessThanOrEqual(height)
     expect(cta!.height).toBeGreaterThanOrEqual(44)
+    expect(Math.abs(cta!.x + cta!.width / 2 - width / 2)).toBeLessThanOrEqual(2)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight)).toBe(true)
   }
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()

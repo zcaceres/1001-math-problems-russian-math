@@ -31,3 +31,41 @@ describe('explore harness commands — edge argument parsing (B1)', () => {
     expect(await session.exec(command)).toEqual([expected])
   })
 })
+
+describe('explore harness commands — Activity guards (D5, D21, D34, D37, @LF-4 to @LF-6)', () => {
+  it.each([
+    'play-word',
+    'navigate-card next',
+    'navigate-card previous',
+    'navigate-card swipe -80 0',
+  ])('refuses "%s" while Activity is listen without interrupting audio or Explorar position', async (command) => {
+    const session = createSession()
+    await session.exec('enter-app')
+    await session.exec('rng queue 0.4 0.5 0.1')
+    await session.exec('switch-activity listen')
+
+    expect(await session.exec(command)).toEqual([expect.stringMatching(/^error: /)])
+    expect(await session.exec('round-status')).toEqual([
+      'Las vocales | choices: i, o | target: i | state: waiting | audio: playing (i.mp3)',
+    ])
+    expect(await session.exec('switch-activity explore')).toEqual([
+      'stopped: i.mp3',
+      'returned explore: Las vocales 1/5 (a — abeja)',
+      'playing phoneme: a.mp3',
+    ])
+  })
+
+  it('switches Activity to explore on direct menu card jump "navigate-card to e" (D37)', async () => {
+    const session = createSession()
+    await session.exec('enter-app')
+    await session.exec('rng queue 0.4 0.5 0.1')
+    await session.exec('switch-activity listen')
+
+    expect(await session.exec('navigate-card to e')).toEqual([
+      'card: Las vocales 2/5 (e — elefante)',
+      'stopped: i.mp3',
+      'playing phoneme: e.mp3',
+    ])
+    expect(await session.exec('round-status')).toEqual(['activity: explore (no active Listening Round)'])
+  })
+})
