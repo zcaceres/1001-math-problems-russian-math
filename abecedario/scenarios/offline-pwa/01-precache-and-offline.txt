@@ -1,0 +1,76 @@
+# Slice 01: Precache and Offline (PW-1, PW-4, PW-5, PW-6, PW-7)
+
+# Serving before any Offline Cache is active is refused cleanly
+> serve-asset /
+error: no active offline cache
+
+# Cross-origin URLs in a Build Manifest are refused (PW-1, I3, I8)
+> install-offline-cache v1 index.html https://cdn.example.com/font.woff2
+error: cross-origin asset not allowed: https://cdn.example.com/font.woff2
+
+# Atomic precache install of v1 stores all bundled assets without activating yet (PW-1, D10, D27, D31)
+> install-offline-cache v1 index.html assets/app.js images/abeja.svg audio/m.mp3
+installed offline cache: v1 (4 assets)
+
+> cache-status
+active: none | installed: v1 | cached: 0 assets
+
+# Activating v1 promotes it to active with nothing to evict (PW-1, D30)
+> activate-offline-cache v1
+activated offline cache: v1 (evicted: none)
+
+> cache-status
+active: v1 | installed: v1 | cached: 4 assets
+
+# Going offline serves navigation and bundled assets from active Offline Cache v1 (PW-4, D10, D30, I3)
+> sw-net offline
+network: offline
+
+> serve-asset /
+200 OK | index.html (text/html, 910 bytes)
+
+> serve-asset images/abeja.svg
+200 OK | images/abeja.svg (image/svg+xml, 4096 bytes)
+
+# Offline MP3 Range requests return 206 Partial Content for Safari, and 416 if out of bounds (PW-5, D30)
+> serve-asset audio/m.mp3 bytes=0-1023
+206 Partial Content | audio/m.mp3 (bytes 0-1023/21358, 1024 bytes)
+
+> serve-asset audio/m.mp3 bytes=20000-
+206 Partial Content | audio/m.mp3 (bytes 20000-21357/21358, 1358 bytes)
+
+> serve-asset audio/m.mp3 bytes=50000-60000
+416 Range Not Satisfiable | audio/m.mp3 (bytes */21358)
+
+# Missing asset returns a clean error rather than falling through to third parties (PW-4, I3)
+> serve-asset audio/missing.mp3
+error: asset not in offline cache: audio/missing.mp3
+
+# Partial install failure for v2 leaves active Offline Cache v1 completely intact (PW-7, D30, I8)
+> sw-net online
+network: online
+
+> sw-net fail-asset audio/m.mp3
+network will fail next fetch for audio/m.mp3
+
+> install-offline-cache v2 index.html assets/app.js audio/m.mp3
+error: offline install failed: audio/m.mp3 (network error)
+
+> cache-status
+active: v1 | installed: v1 | cached: 4 assets
+
+# Successful background install of v2 keeps v1 active until next launch activates v2 and evicts v1 (PW-6, D26, D30, I8)
+> install-offline-cache v2 index.html assets/app-v2.js images/abeja.svg audio/m.mp3
+installed offline cache: v2 (4 assets)
+
+> cache-status
+active: v1 | installed: v1, v2 | cached: 4 assets
+
+> activate-offline-cache v2
+activated offline cache: v2 (evicted: v1)
+
+> cache-status
+active: v2 | installed: v2 | cached: 4 assets
+
+> serve-asset assets/app-v2.js
+200 OK | assets/app-v2.js (application/javascript, 240000 bytes)

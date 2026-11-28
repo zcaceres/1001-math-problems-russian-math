@@ -71,13 +71,13 @@ export function ActivityMenu({ triggerRef, mode, collectionId, collection, index
         }}
       >
         <div className="menu-heading">
-          <h2 id="menu-title"><Icon name="sprout" size={23} /><span>El abecedario de Penélope</span></h2>
+          <h2 id="menu-title"><Icon name="tile" size={23} /><span>El abecedario de Penélope</span></h2>
           <button ref={closeButton} className="icon-button" aria-label="Cerrar menú" onClick={close}><Icon name="close" /></button>
         </div>
         <section className="menu-section" aria-labelledby="activity-label">
           <h3 id="activity-label">Actividad</h3>
           <button className="menu-option" aria-pressed={mode === 'explore'} onClick={() => select(() => onModeChange('explore'))}>
-            <Icon name="sprout" /><span>Explorar</span>{mode === 'explore' && <Icon name="check" size={17} />}
+            <Icon name="tile" /><span>Explorar</span>{mode === 'explore' && <Icon name="check" size={17} />}
           </button>
           <button className="menu-option" aria-pressed={mode === 'listen'} onClick={() => select(() => onModeChange('listen'))}>
             <Icon name="ear" /><span>Escuchar y encontrar</span>{mode === 'listen' && <Icon name="check" size={17} />}

@@ -1,6 +1,39 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react'
 import { BrowserAudio, type PlaybackStatus } from './audio/player'
 import { displayLetter, getCollection, type CollectionId, type Letter, type LetterCase } from './content/letters'
+import {
+  getSoundCardCollection,
+  initialExploreSession,
+  type ExploreActionResult,
+  type ExploreSession,
+  type NavigateTarget,
+  type SoundCard,
+} from './explore/nouns'
+import {
+  browserLocalStorage,
+  readLetterCasePreference,
+  writeLetterCasePreference,
+} from './explore/preferences'
+import { cardPosition, displayedSymbol, displayedWord } from './explore/queries'
+import { parseSwipeGesture } from './explore/swipe'
+import {
+  enterApp,
+  navigateCard,
+  playPhoneme,
+  playWord,
+  stopAudio,
+  switchCollection,
+  toggleMute,
+} from './explore/verbs'
 import { assetUrl } from './platform/assets'
 import { makeRound, type ListeningRound } from './domain/listening'
 import { ActivityMenu, type ActivityMode } from './components/ActivityMenu'
@@ -9,15 +42,11 @@ import { Icon } from './components/Icon'
 import { TitleScreen } from './components/TitleScreen'
 
 function readLetterCase(): LetterCase {
-  try {
-    return localStorage.getItem('semilla-letter-case') === 'upper' ? 'upper' : 'lower'
-  } catch {
-    return 'lower'
-  }
+  return readLetterCasePreference(browserLocalStorage)
 }
 
-function letterStyle(letter: Letter): CSSProperties {
-  return { '--letter-color': letter.color, '--letter-wash': letter.wash } as CSSProperties
+function cardStyle(card: Pick<SoundCard, 'color' | 'wash'>): CSSProperties {
+  return { '--letter-color': card.color, '--letter-wash': card.wash } as CSSProperties
 }
 
 export function App() {
@@ -37,14 +66,47 @@ export function App() {
   const menuButton = useRef<HTMLButtonElement>(null)
   const exploreButton = useRef<HTMLButtonElement>(null)
   const focusAfterTitle = useRef(false)
+  const swipeStart = useRef<{ id: number; x: number; y: number } | null>(null)
+  const suppressClick = useRef(false)
+  const suppressTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const collection = getCollection(collectionId)
-  const letter = collection[index]
+  const soundCardCollection = getSoundCardCollection(collectionId)
+  const card = soundCardCollection.cards[index] ?? soundCardCollection.cards[0]
+  const exploreSession: ExploreSession = showTitle
+    ? initialExploreSession()
+    : { screen: 'active', activity: 'explore', collectionId, index, muted }
+  const position = cardPosition(exploreSession, soundCardCollection)
   const playing = playback === 'playing'
 
-  const finishTitle = useCallback((restoreFocus: boolean) => {
+  const play = useCallback((name: string) => {
+    setPlayingKey(name)
+    // A direct request to listen restores sound; there is no silent dead end (D17).
+    audio.setMuted(false)
+    setMuted(false)
+    void audio.play(assetUrl('audio', name))
+  }, [audio])
+
+  const runExploreEffect = useCallback((result: ExploreActionResult) => {
+    switch (result.effect.kind) {
+      case 'play':
+        play(result.effect.clip)
+        break
+      case 'stop':
+        audio.stop()
+        break
+      case 'none':
+        break
+      default:
+        result.effect satisfies never
+    }
+  }, [audio, play])
+
+  const enterFromTitle = useCallback((restoreFocus: boolean) => {
     focusAfterTitle.current = restoreFocus
+    const result = enterApp(initialExploreSession(), getSoundCardCollection(collectionId))
     setShowTitle(false)
-  }, [])
+    if (result.ok) runExploreEffect(result.value)
+  }, [collectionId, runExploreEffect])
 
   useEffect(() => {
     if (!showTitle && focusAfterTitle.current) {
@@ -55,53 +117,119 @@ export function App() {
 
   useEffect(() => {
     const unsubscribe = audio.subscribe(setPlayback)
-    return () => { unsubscribe(); audio.dispose() }
+    return () => {
+      clearTimeout(suppressTimer.current)
+      unsubscribe()
+      audio.dispose()
+    }
   }, [audio])
 
   useEffect(() => {
     const stop = () => {
-      if (document.visibilityState === 'hidden') audio.stop()
+      if (document.visibilityState === 'hidden') runExploreEffect(stopAudio(exploreSession))
     }
     document.addEventListener('visibilitychange', stop)
     return () => document.removeEventListener('visibilitychange', stop)
-  }, [audio])
+  }, [exploreSession, runExploreEffect])
 
-  function play(name: string) {
-    setPlayingKey(name)
-    // A direct request to listen restores sound; there is no silent dead end.
-    if (muted) {
-      audio.setMuted(false)
-      setMuted(false)
-    }
-    void audio.play(assetUrl('audio', name))
+  function handlePlayPhoneme(targetCard: SoundCard) {
+    const result = playPhoneme(exploreSession, targetCard)
+    if (!result.ok) return
+    if (result.value.session.screen === 'active') setMuted(result.value.session.muted)
+    runExploreEffect(result.value)
   }
 
-  function selectLetter(nextIndex: number, hear = true) {
-    audio.stop()
-    setIndex(nextIndex)
-    if (hear && !muted) play(collection[nextIndex].sound)
+  function handlePlayWord(targetCard: SoundCard) {
+    const result = playWord(exploreSession, targetCard)
+    if (!result.ok) return
+    if (result.value.session.screen === 'active') setMuted(result.value.session.muted)
+    runExploreEffect(result.value)
+  }
+
+  function handleToggleMute() {
+    const result = toggleMute(exploreSession)
+    if (!result.ok || result.value.session.screen !== 'active') return
+    const nextMuted = result.value.session.muted
+    audio.setMuted(nextMuted)
+    setMuted(nextMuted)
+    runExploreEffect(result.value)
+  }
+
+  function handleNavigateCard(target: NavigateTarget) {
+    const result = navigateCard(exploreSession, soundCardCollection, target)
+    if (!result.ok || result.value.session.screen !== 'active') return
+    setIndex(result.value.session.index)
+    runExploreEffect(result.value)
+  }
+
+  function handlePointerDown(event: ReactPointerEvent<HTMLElement>) {
+    if (showTitle || mode !== 'explore' || familyOpen) return
+    if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return
+    swipeStart.current = { id: event.pointerId, x: event.clientX, y: event.clientY }
+  }
+
+  function handlePointerUp(event: ReactPointerEvent<HTMLElement>) {
+    const start = swipeStart.current
+    if (!start || start.id !== event.pointerId) return
+    swipeStart.current = null
+    if (showTitle || mode !== 'explore' || familyOpen) return
+    const direction = parseSwipeGesture(event.clientX - start.x, event.clientY - start.y)
+    if (direction === null) return
+    suppressClick.current = true
+    clearTimeout(suppressTimer.current)
+    suppressTimer.current = setTimeout(() => { suppressClick.current = false }, 0)
+    handleNavigateCard(direction)
+  }
+
+  function handlePointerCancel() {
+    swipeStart.current = null
+  }
+
+  function handleClickCapture(event: ReactMouseEvent<HTMLElement>) {
+    if (!suppressClick.current) return
+    suppressClick.current = false
+    clearTimeout(suppressTimer.current)
+    event.preventDefault()
+    event.stopPropagation()
+  }
+
+  function selectCardByIndex(nextIndex: number) {
+    const targetCard = soundCardCollection.cards[nextIndex]
+    if (!targetCard) return
+    setMode('explore')
+    handleNavigateCard({ kind: 'card', id: targetCard.id })
   }
 
   function changeCollection(next: CollectionId) {
-    audio.stop()
+    const nextSoundCardCollection = getSoundCardCollection(next)
     setCollectionId(next)
     setIndex(0)
     setRound(makeRound(getCollection(next)))
     setAnswer('waiting')
     setHasListened(false)
+    if (mode === 'explore') {
+      const result = switchCollection(exploreSession, nextSoundCardCollection)
+      if (result.ok) runExploreEffect(result.value)
+    } else {
+      runExploreEffect(stopAudio(exploreSession))
+    }
   }
 
   function changeMode(next: ActivityMode) {
     if (next === mode) return
-    audio.stop()
+    runExploreEffect(stopAudio(exploreSession))
     setMode(next)
     setAnswer('waiting')
     setHasListened(false)
-    if (next === 'listen') setRound(makeRound(collection))
+    if (next === 'listen') {
+      setRound(makeRound(collection))
+    } else if (!muted) {
+      handlePlayPhoneme(card)
+    }
   }
 
   function nextRound() {
-    audio.stop()
+    runExploreEffect(stopAudio(exploreSession))
     setRound(makeRound(collection, round.target.id))
     setAnswer('waiting')
     setHasListened(false)
@@ -120,8 +248,10 @@ export function App() {
 
   function changeCase(next: LetterCase) {
     setLetterCase(next)
-    try { localStorage.setItem('semilla-letter-case', next) } catch { /* Private browsing still works. */ }
+    writeLetterCasePreference(browserLocalStorage, next)
   }
+
+  const shownWord = displayedWord(card, letterCase)
 
   return (
     <>
@@ -134,29 +264,36 @@ export function App() {
         index={index}
         letterCase={letterCase}
         muted={muted}
-        onOpen={() => audio.stop()}
+        onOpen={() => runExploreEffect(stopAudio(exploreSession))}
         onModeChange={changeMode}
         onCollectionChange={changeCollection}
-        onLetterChange={(nextIndex) => { changeMode('explore'); selectLetter(nextIndex) }}
-        onMuteChange={() => { audio.setMuted(!muted); setMuted(!muted) }}
-        onFamilies={() => { audio.stop(); setFamilyOpen(true) }}
+        onLetterChange={selectCardByIndex}
+        onMuteChange={handleToggleMute}
+        onFamilies={() => { runExploreEffect(stopAudio(exploreSession)); setFamilyOpen(true) }}
       />
 
-      <main className="activity-stage" style={letterStyle(mode === 'explore' ? letter : round.target)}>
+      <main
+        className="activity-stage"
+        style={cardStyle(mode === 'explore' ? card : round.target)}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        onClickCapture={handleClickCapture}
+      >
         <h1 className="sr-only">{mode === 'explore' ? 'Explorar los sonidos' : 'Escuchar y encontrar'}</h1>
         <section className={`learning-space ${mode === 'listen' ? 'listening-space' : ''}`} aria-label={mode === 'explore' ? 'Explorar los sonidos' : 'Escuchar y encontrar'}>
           {mode === 'explore' ? (
-            <div className="explore-content" key={`${collectionId}-${letter.id}-${letterCase}`}>
-              <button ref={exploreButton} className="letter-panel" aria-label={`Escuchar la letra ${letter.id}`} onClick={() => play(letter.sound)}>
-                <span className={`hero-letter ${playing && playingKey === letter.sound ? 'is-speaking' : ''}`}>{displayLetter(letter, letterCase)}</span>
-                <span className={`sound-disc ${playing && playingKey === letter.sound ? 'is-playing' : ''}`}><Icon name="sound" size={24} /></span>
+            <div className="explore-content" key={`${collectionId}-${card.id}-${letterCase}`}>
+              <button ref={exploreButton} className="letter-panel" aria-label={`Escuchar la letra ${card.symbol}`} onClick={() => handlePlayPhoneme(card)}>
+                <span className={`hero-letter ${playing && playingKey === card.phonemeClip ? 'is-speaking' : ''}`}>{displayedSymbol(card, letterCase)}</span>
+                <span className={`sound-disc ${playing && playingKey === card.phonemeClip ? 'is-playing' : ''}`}><Icon name="sound" size={24} /></span>
               </button>
-              <button className="picture-panel" aria-label={`Escuchar la palabra ${letter.word}`} onClick={() => play(letter.wordAudio)}>
+              <button className="picture-panel" aria-label={`Escuchar la palabra ${card.word}`} onClick={() => handlePlayWord(card)}>
                 <span className="illustration-frame">
                   <span className="illustration-ground" />
-                  <img className={`hero-illustration ${playing && playingKey === letter.wordAudio ? 'is-speaking' : ''}`} src={assetUrl('images', letter.image)} alt={letter.word} draggable="false" />
+                  <img className={`hero-illustration ${playing && playingKey === card.wordClip ? 'is-speaking' : ''}`} src={assetUrl('images', card.image)} alt={card.word} draggable="false" />
                 </span>
-                <span className="picture-word"><span>{letterCase === 'upper' ? letter.word[0].toLocaleUpperCase('es') : letter.word[0]}</span>{letterCase === 'upper' ? letter.word.slice(1).toLocaleUpperCase('es') : letter.word.slice(1)}</span>
+                <span className="picture-word"><span>{shownWord[0]}</span>{shownWord.slice(1)}</span>
               </button>
             </div>
           ) : (
@@ -170,7 +307,7 @@ export function App() {
                     aria-label={`Elegir ${displayLetter(choice, letterCase)}`}
                     aria-disabled={!hasListened || answer === 'found'}
                     onClick={() => choose(choice)}
-                    style={letterStyle(choice)}
+                    style={cardStyle(choice)}
                   >
                     <span>{displayLetter(choice, letterCase)}</span>
                     {answer === 'found' && choice.id === round.target.id && <span className="found-check"><Icon name="check" size={26} /></span>}
@@ -190,18 +327,18 @@ export function App() {
 
         <div className={`activity-navigation ${mode === 'listen' ? 'listening-navigation' : ''}`}>
           {mode === 'explore' ? <>
-            <button className="arrow-button" aria-label="Letra anterior" onClick={() => selectLetter((index - 1 + collection.length) % collection.length)}><Icon name="arrow-left" size={28} /></button>
-            <div className="letter-position" role="img" aria-label={`Letra ${index + 1} de ${collection.length}`}>
-              {collection.map((item, itemIndex) => <span key={item.id} className={itemIndex === index ? 'current' : ''} />)}
+            <button className="arrow-button" aria-label="Letra anterior" onClick={() => handleNavigateCard('previous')}><Icon name="arrow-left" size={28} /></button>
+            <div className="letter-position" role="img" aria-label={`Letra ${position?.current ?? index + 1} de ${position?.total ?? soundCardCollection.cards.length}`}>
+              {soundCardCollection.cards.map((item, itemIndex) => <span key={item.id} className={itemIndex === index ? 'current' : ''} />)}
             </div>
-            <button className="arrow-button" aria-label="Letra siguiente" onClick={() => selectLetter((index + 1) % collection.length)}><Icon name="arrow-right" size={28} /></button>
+            <button className="arrow-button" aria-label="Letra siguiente" onClick={() => handleNavigateCard('next')}><Icon name="arrow-right" size={28} /></button>
           </> : answer === 'found' && <button className="arrow-button next-sound" aria-label="Otro sonido" onClick={nextRound}><Icon name="arrow-right" size={28} /></button>}
         </div>
       </main>
 
       {familyOpen && <FamilyDialog letterCase={letterCase} onCaseChange={changeCase} onClose={() => { setFamilyOpen(false); menuButton.current?.focus() }} />}
     </div>
-    {showTitle && <TitleScreen onComplete={finishTitle} />}
+    {showTitle && <TitleScreen onEnter={enterFromTitle} />}
     </>
   )
 }

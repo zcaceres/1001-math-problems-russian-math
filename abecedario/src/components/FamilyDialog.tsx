@@ -50,7 +50,7 @@ export function FamilyDialog({ letterCase, onCaseChange, onClose }: {
   return (
     <dialog ref={dialog} className="family-dialog" aria-labelledby="family-title" onCancel={(event) => { event.preventDefault(); close() }}>
       <button className="icon-button dialog-close" aria-label="Cerrar espacio para familias" onClick={close}><Icon name="close" /></button>
-      <div className="dialog-symbol"><Icon name={unlocked ? 'sprout' : 'lock'} size={29} /></div>
+      <div className="dialog-symbol"><Icon name={unlocked ? 'tile' : 'lock'} size={29} /></div>
       <h2 id="family-title" ref={title} tabIndex={-1}>{unlocked ? 'Crecer a su ritmo.' : 'Un espacio para familias.'}</h2>
       {!unlocked ? <>
         <p>Las cosas de grandes se quedan aquí.<br />Mantén presionado el botón durante 2 segundos para entrar.</p>
@@ -83,7 +83,7 @@ export function FamilyDialog({ letterCase, onCaseChange, onClose }: {
         </section>
         <section className="audio-note">
           <Icon name="sound" size={22} />
-          <div><h3>Grabaciones de voz</h3><p>Las letras y las palabras tienen voz humana. Por ahora, m, p, s y l se escuchan como «eme», «pe», «ese» y «ele». Más adelante usaremos sus sonidos aislados. Estas grabaciones aún no tienen una revisión educativa.</p></div>
+          <div><h3>Grabaciones de voz</h3><p>Las letras y las palabras tienen voz humana. Las consonantes se escuchan con sus sonidos aislados (fonemas) en lugar de los nombres de las letras. Estas grabaciones aún no tienen una revisión educativa.</p></div>
         </section>
         <div className="family-principles">
           <span><Icon name="check" size={16} /> Explorar sin prisa</span>

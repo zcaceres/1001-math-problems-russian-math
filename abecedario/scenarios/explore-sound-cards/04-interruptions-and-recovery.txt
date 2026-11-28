@@ -1,0 +1,68 @@
+# Slice 04: Interruptions and Recovery (EX-9 to EX-12)
+
+# Blocked Local Storage falls back silently to lowercase before and after entry (EX-12, D3, D11, I3)
+> storage block
+local storage blocked
+
+> storage status
+key: abecedario-letter-case | case: lower | blocked: true
+
+> enter-app
+entered explore: Las vocales 1/5 (a — abeja)
+playing phoneme: a.mp3
+
+# Muting stops active playback and suppresses autoplay on navigation and Collection switch (EX-9, D12, D17, I1)
+> toggle-mute
+muted: true
+stopped: a.mp3
+
+> navigate-card next
+card: Las vocales 2/5 (e — elefante)
+audio idle
+
+> switch-collection consonants
+collection: Primeras consonantes 1/4 (m — manzana)
+audio idle
+
+# Directly tapping a Sound Card automatically unmutes and plays its phoneme (EX-9, D17)
+> play-phoneme
+unmuted
+playing phoneme: m.mp3
+
+# Backgrounding the page immediately stops playback (EX-10, D12, I1)
+> page hide
+page hidden
+stopped: m.mp3
+
+> card-status
+Primeras consonantes 1/4 | m (manzana) | audio: idle
+
+> page show
+page visible
+
+# Browser Audio failure reports unavailable while keeping navigation usable, and clears on navigation (EX-11, D16, D24)
+> audio fail-next
+next audio playback will fail
+
+> play-phoneme
+audio unavailable: m.mp3
+
+> card-status
+Primeras consonantes 1/4 | m (manzana) | audio: unavailable
+
+> navigate-card next
+card: Primeras consonantes 2/4 (p — pato)
+playing phoneme: p.mp3
+
+> card-status
+Primeras consonantes 2/4 | p (pato) | audio: playing (p.mp3)
+
+# Unblocked Local Storage persists uppercase under abecedario-letter-case (EX-12, D3, D11, D23, D25)
+> storage unblock
+local storage unblocked
+
+> storage set-case upper
+stored abecedario-letter-case: upper
+
+> card-status
+Primeras consonantes 2/4 | P (PATO) | audio: playing (p.mp3)

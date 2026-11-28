@@ -1,0 +1,60 @@
+# Slice 02: Browse and Swipe (EX-2, EX-5, EX-6)
+
+# Premature card navigation is refused while on the opening screen (EX-2, D18, I7)
+> navigate-card next
+error: enter the app before interacting with Sound Cards
+
+> navigate-card swipe -80 0
+error: enter the app before interacting with Sound Cards
+
+# Invalid arguments are rejected cleanly at the edge
+> navigate-card bogus
+error: usage: navigate-card <next|previous|to <card-id>|swipe <dx> <dy>>
+
+# Enter Explorar on card 1 of Las vocales (EX-1, D14, D18, I7)
+> enter-app
+entered explore: Las vocales 1/5 (a — abeja)
+playing phoneme: a.mp3
+
+# Navigating previous from card 1 wraps around to card 5 and autoplays its phoneme (EX-5, D20, D22, I1)
+> navigate-card previous
+card: Las vocales 5/5 (u — uvas)
+stopped: a.mp3
+playing phoneme: u.mp3
+
+> card-status
+Las vocales 5/5 | u (uvas) | audio: playing (u.mp3)
+
+# Navigating next from card 5 wraps back to card 1 and autoplays its phoneme (EX-5, D20, D22, I1)
+> navigate-card next
+card: Las vocales 1/5 (a — abeja)
+stopped: u.mp3
+playing phoneme: a.mp3
+
+# Swiping left past the 48px horizontal threshold advances to card 2 without triggering a tap (EX-6, D21, D22)
+> navigate-card swipe -80 5
+swipe: next (tap suppressed)
+card: Las vocales 2/5 (e — elefante)
+stopped: a.mp3
+playing phoneme: e.mp3
+
+# Swiping right past the threshold returns to card 1 without triggering a tap (EX-6, D21, D22)
+> navigate-card swipe 80 -10
+swipe: previous (tap suppressed)
+card: Las vocales 1/5 (a — abeja)
+stopped: e.mp3
+playing phoneme: a.mp3
+
+# Short jitter below threshold stays on card 1 as a normal tap (EX-6, D21)
+> navigate-card swipe -20 4
+swipe ignored: normal tap
+
+> card-status
+Las vocales 1/5 | a (abeja) | audio: playing (a.mp3)
+
+# Mostly vertical drag stays on card 1 as a normal tap (EX-6, D21)
+> navigate-card swipe -60 90
+swipe ignored: normal tap
+
+> card-status
+Las vocales 1/5 | a (abeja) | audio: playing (a.mp3)

@@ -27,117 +27,61 @@ bun run preview
 ```
 
 The production app is the static `dist/` directory. Relative asset URLs support
-hosting in a subdirectory. No backend, API key, or external runtime service is
-needed. Fonts, artwork and audio are bundled. It does not yet install a service
-worker or promise offline operation.
+hosting in a subdirectory or custom domain. No backend, API key, or external
+runtime service is needed; fonts, artwork and audio are bundled.
 
-## Deploy to Vercel
+## Hosting & Offline PWA
 
-The Vercel project is `el-abecedario-de-penelope` in **Bold Conjectures**
-(`zachs-projects-837afe60`). It uses the existing GitHub repository
-`zcaceres/1001-math-problems-russian-math`.
+The web app deploys to **GitHub Pages** at `penelope.zach.dev` via
+`.github/workflows/pages.yml` with offline PWA support (hand-written Service
+Worker, build-time precache manifest, standalone Web App Manifest, and
+Montessori letter-tile icons; see [REQUIREMENTS.md](REQUIREMENTS.md) `D6`,
+`D10`, `D26`–`D30`). A native iPad app is deferred to a later phase while
+keeping domain logic and assets portable.
 
-`vercel.json` defines the framework, install command, build command and output
-directory. Keep these in source control rather than overriding them separately.
-The root directory and Node.js version are project-level settings:
-
-| Setting | Value |
-| --- | --- |
-| Project name | `el-abecedario-de-penelope` |
-| Root Directory | `abecedario` |
-| Framework Preset | Vite |
-| Install Command | `bun --version && bun install --frozen-lockfile` |
-| Build Command | `bun run build` |
-| Output Directory | `dist` |
-| Node.js Version | `22.x` |
-| Environment variables | None required |
-
-The GitHub integration is connected. `main` is the production branch; pushes
-to feature branches and pull requests create preview deployments. Prefer this
-Git-based workflow for routine previews so each deployment matches a commit.
-
-The app directory must exist on the branch being deployed. For production,
-review and merge the app PR only after approval; a push to `main` triggers a
-production deployment. Do not deploy the repository root or create a copy of
-the app in a second repository.
-
-Cloud builds use Vercel's bundled Bun directly and log its version before
-installation. The frozen lockfile keeps dependency versions fixed; Bun 1.4.4
-remains the locally tested version in `packageManager`. That field alone does
-not pin the build container's Bun release. Avoid an extra `bunx bun@...`
-bootstrap step in this environment. `bunVersion` controls function runtimes,
-which this static app does not use.
-See [Vercel's package-manager guidance](https://vercel.com/docs/package-managers)
-and [root-directory settings](https://vercel.com/docs/builds/configure-a-build#root-directory).
-
-No database, server functions, audio-generation service or API keys are needed
-in Vercel. Existing recordings are deployed as static files. After deploying,
-check the opening screen, letter/word playback and listening game on a physical
-iPad in Safari. The current consonant recordings use letter names, as described below.
-
-### Deploy a branch without promoting it
-
-Run this from the **repository root**, not from `abecedario/`, because Vercel
-applies the configured Root Directory to the uploaded source:
-
-```sh
-bunx vercel@67.0.0 deploy \
-  --project el-abecedario-de-penelope \
-  --scope zachs-projects-837afe60 \
-  --local-config abecedario/vercel.json \
-  --prod --skip-domain --yes
-```
-
-Vercel treats a new project's first deployment as production even when preview
-is requested. `--skip-domain` stages that production build at its generated URL
-without assigning production domains. Do not promote it or merge its PR until
-that is explicitly approved. For later preview deployments, replace
-`--prod --skip-domain` with `--environment preview`.
-
-The repository's `.vercelignore` excludes the math source, local builds, test
-reports and environment files from CLI uploads. The project also excludes files
-outside `abecedario/` from the cloud build. Using `--project` avoids writing local
-Vercel link metadata. CLI 67 is run through Bun without changing a globally
-installed CLI. Keep deployment protection enabled; the generated URL may ask
-you to sign in to the project's Vercel workspace.
+See [AGENTS.md](AGENTS.md) and [REQUIREMENTS.md](REQUIREMENTS.md) for the
+decision-driven development workflow, Terminology, decisions (`D#`), invariants
+(`I#`), and journey plans under `docs/journeys/`. Visual tokens, components, and
+screen layouts are maintained in the [Paper Design System](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0)
+(`D32`).
 
 ## The experience
 
-- **Brief opening:** the app name appears with a small growing sprout and gently
-  staggered letters, then fades into exploration after 2.4 seconds. It plays once
-  per page load, not when changing activities. Tap anywhere to skip; keyboard
-  users can Tab to the entry button and press Enter or Space. Reduced motion
-  shows a static title for 0.6 seconds instead. The opening is silent and keeps
-  the underlying activity inaccessible until it finishes.
+- **Tap-to-enter opening:** the app name appears with a Montessori letter-tile emblem and gently
+  staggered letters alongside a clear "Entrar" button. Tapping anywhere (or
+  activating with keyboard Enter/Space) unlocks browser audio and enters
+  *Explorar* immediately on the first Sound Card with its phoneme playing
+  automatically (`D14`, `D18`, `D19`, `I7`). The opening never auto-dismisses
+  and plays once per page load.
 - **Full-screen canvas:** the child's screen contains only the current activity,
   large touch targets, and quiet navigation. There is no header, footer, letter
   shelf, decorative copy, or scrolling through the main activity.
-- **Explorar:** one large letter and one familiar illustration. Tap the letter
-  to hear its recorded reading, or the picture to hear the word. The bottom arrows move
-  between letters; small dots indicate position. No reading is required.
+- **Explorar:** one large Sound Card symbol and one familiar illustration with
+  its Displayed Word underneath. Tap the symbol to hear its isolated phoneme, or
+  the picture to hear the word. Arrows and horizontal swipe gestures (`D21`)
+  wrap around the active Collection; small dots indicate Card Position.
 - **Collapsible options:** the subtle three-dot button opens a native popover
-  for activities, collections, direct letter selection, sound, and family
+  for activities, collections, direct Sound Card selection, sound, and family
   controls. Selecting an option, tapping outside, or pressing Escape closes it.
   It stays out of the way while a child is using the activity.
-- **Small collections:** the five vowels first; `m`, `p`, `s`, and `l` in a
-  separate introductory consonant group. The complete 27-letter alphabet is
-  deliberately not exposed in this first version.
-- **Escuchar y encontrar:** listen, then choose between two letters. Trying the
-  other letter repeats the target sound without punishment. A correct answer
-  plays the word and shows a check; the next arrow starts another round.
-  Feedback remains available to screen readers without requiring a child to
-  read instructions. No autoplay, timers,
-  scores, streaks, loud rewards or endless automatic progression.
+- **Small collections:** the five vowels first (`a e i o u`); `m`, `p`, `s`, and
+  `l` in *Primeras consonantes*, expanding in staged collections up to the full
+  Spanish alphabet (`D4`, `U1`).
+- **Escuchar y encontrar:** listen, then choose between two Sound Cards. Trying
+  the other card repeats the target phoneme without punishment. A correct answer
+  plays the word and shows a check; the next arrow starts another round. No
+  timers, scores, streaks, loud rewards or forced automatic progression (`I4`).
 - **Para familias:** hold the button for two seconds to access lowercase/
-  uppercase preferences and the recording note. This is a gentle
-  toddler guard, not a security boundary. Space or Enter also supports the hold.
-- **Sound:** only one clip plays at a time. Navigation, opening settings, muting
-  and backgrounding the page stop playback. Muting suppresses navigation audio;
-  explicitly tapping a letter/picture or the listening button turns sound back
-  on. Failed playback has a visible retry message.
-- **Privacy:** no accounts, ads, analytics or third-party requests. The only
-  stored preference is letter case, in this browser's `localStorage`. Blocking
-  storage does not prevent use.
+  uppercase preferences and the recording note. This is a gentle toddler guard,
+  not a security boundary. Space or Enter also supports the hold (`I5`).
+- **Sound:** strictly single-channel (`I1`). Navigation, opening settings, muting
+  and backgrounding the page stop playback immediately. Muting suppresses
+  autoplay on view changes; directly tapping a Sound Card, picture, or replay
+  button turns sound back on (`D17`). Failed playback shows a calm non-blocking
+  retry message (`D16`, `D24`).
+- **Privacy:** no accounts, ads, analytics, cookies, or third-party runtime
+  requests (`I3`). Only `letterCase` persists in `localStorage`; blocking storage
+  falls back silently to lowercase.
 
 The interface supports touch, keyboard focus, screen readers, system reduced
 motion, phones and tablets in both orientations, and device safe areas. The
@@ -148,23 +92,23 @@ the exploration mode also presents the letter, word and illustration visually.
 
 ## Human-recorded audio
 
-All **18 audio clips** come from the supplied `abecedario-recording.m4a`.
+All **18 audio clips** come from supplied human recordings (`abecedario-recording.m4a`
+for vowels and example words, and `Consonantes.m4a` for isolated consonant phonemes).
 No synthesized voices, generated tones or browser speech synthesis remain.
 
-The complete spoken readings are preserved. As approved for this version,
-**m, p, s and l say “eme,” “pe,” “ese” and “ele”**, not isolated consonant
-phonemes. Both exploration and the listening activity use these recordings.
-The family note explains this; isolated sounds can be recorded later.
-Human recording does not imply that the audio has been reviewed by an educator.
+All letters—including **m, p, s and l**—play isolated Spanish **phonemes**
+(“mmm,” “p,” “sss,” “lll”), not letter names. Both exploration and the listening
+activity use these recordings. Human recording does not imply that the audio has
+been reviewed by an educator.
 
 Each clip is cut at surrounding pauses, peak-matched to -6 dBFS before encoding,
 and given 5 ms edge fades in the pauses to avoid clicks. Export is mono, 44.1 kHz,
 128 kbps MP3. There are no pitch changes, time stretching or synthesized
 replacements. Source-device metadata is not copied into the exported clips.
 
-The original recording stays **outside the repository**, unchanged. Only the
-selected clips are shipped. `scripts/audio-sources/recording.json` records its
-SHA-256, the transcripts and cut times in decoded PCM seconds.
+Original recordings stay **outside the repository**, unchanged. Only the
+selected clips are shipped. `scripts/audio-sources/recording.json` records each
+source's SHA-256, transcripts and cut times in decoded PCM seconds.
 `recording-checksums.json` records the recipe fingerprint and exported clip
 hashes, durations and peaks so tests catch missing, stale or mismatched audio.
 
@@ -175,18 +119,22 @@ hashes, durations and peaks so tests catch missing, stale or mismatched audio.
 | i | `i.mp3` | `iglu.mp3` (spoken “iglú”) |
 | o | `o.mp3` | `oso.mp3` |
 | u | `u.mp3` | `uvas.mp3` |
-| m | `m.mp3` (“eme”) | `manzana.mp3` |
-| p | `p.mp3` (“pe”) | `pato.mp3` |
-| s | `s.mp3` (“ese”) | `sol.mp3` |
-| l | `l.mp3` (“ele”) | `luna.mp3` |
+| m | `m.mp3` (“mmm”) | `manzana.mp3` |
+| p | `p.mp3` (“p”) | `pato.mp3` |
+| s | `s.mp3` (“sss”) | `sol.mp3` |
+| l | `l.mp3` (“lll”) | `luna.mp3` |
 
 ### Regenerating the clips
 
 From `abecedario/`, with Python 3 and `ffmpeg` installed:
 
 ```sh
-python3 scripts/split-recording.py /path/to/abecedario-recording.m4a
+python3 scripts/split-recording.py /path/to/Consonantes.m4a
 ```
+
+Pass one or more source M4A files; each file is matched by SHA-256 against
+`recording.json`, only its clips are re-exported (leaving clips from other sources
+intact and verified), and `recording-checksums.json` is updated atomically.
 
 The script verifies the source fingerprint, renders and checks all clips in a
 temporary directory, then replaces `public/audio/*.mp3` and updates the clip
@@ -194,7 +142,7 @@ checksums. It does not modify or copy the original recording. A different source
 file is rejected before any app audio changes. Recheck the cuts and update the
 recipe deliberately when a new recording is supplied; do not reuse timestamps
 blindly. Commit the recipe, generated checksums and exported clips together.
-Raw M4A recordings are excluded from Git in this app and from Vercel uploads.
+Raw M4A recordings are excluded from Git in this app.
 
 The source recording and conversion tools are **not** needed to run, test,
 build or deploy the app. The former placeholder generator and synthetic source
@@ -227,10 +175,12 @@ avoid those complications.
 ## Validation
 
 ```sh
-bun run build                  # Strict TypeScript and production bundle
-bun run test                   # Content, activity rules, audio lifecycle
+bun run typecheck               # Strict TypeScript check
+bun run build                   # TypeScript + production bundle
+bun run test                    # Domain, content, audio lifecycle & harness scenarios
+bun run harness run scenarios   # Replay domain harness scenarios
 bunx playwright install chromium webkit
-bun run test:e2e               # Desktop Chromium, iPad WebKit, phone Chromium
+bun run test:e2e                # Desktop Chromium, iPad WebKit, phone Chromium
 bun audit
 ```
 

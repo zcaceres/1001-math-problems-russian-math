@@ -1,10 +1,12 @@
-"""Export the app's 18 human-recorded clips. Requires Python 3 and ffmpeg.
+"""Export human-recorded clips from one or more source M4A files. Requires Python 3 and ffmpeg.
 
-Usage: python3 scripts/split-recording.py /path/to/abecedario-recording.m4a
+Usage: python3 scripts/split-recording.py /path/to/source.m4a [more-sources.m4a ...]
 
-The original recording is read-only and stays outside the repository. Cut times
-refer to decoded PCM seconds, not the M4A container's encoder-delay timestamps.
-We retain complete letter names and words, with no pitch or tempo changes.
+Original recordings are read-only and stay outside the repository. Cut times refer
+to decoded PCM seconds, not the M4A container's encoder-delay timestamps. Each
+supplied file is matched by SHA-256 against `recording.json`'s `sources` map; only
+clips from the supplied source(s) are re-exported, while clips from other sources
+are verified unchanged against `recording-checksums.json`.
 """
 
 import argparse
@@ -45,43 +47,37 @@ def peak_db(samples):
     return 20 * math.log10(max(peak, 1e-12))
 
 
-def prepare_clips(recipe, samples):
-    rate = recipe["source"]["decodedSampleRate"]
+def prepare_source_clips(source_id, source_spec, clips, processing, samples):
+    rate = source_spec["decodedSampleRate"]
     duration = len(samples) / rate
-    if abs(duration - recipe["source"]["decodedDurationSeconds"]) > 0.01:
-        raise ValueError("Decoded duration changed; recheck the cut boundaries.")
-    if recipe["processing"]["targetPeakDbfs"] > -6:
+    if abs(duration - source_spec["decodedDurationSeconds"]) > 0.01:
+        raise ValueError(f"{source_id}: decoded duration changed; recheck the cut boundaries.")
+    if processing["targetPeakDbfs"] > -6:
         raise ValueError("Keep at least 6 dB of headroom before MP3 encoding.")
     prepared = []
-    ids = set()
     previous_end = 0
-    for clip in recipe["clips"]:
+    for clip in clips:
         name, start, end = clip["id"], clip["start"], clip["end"]
-        if not re.fullmatch(r"[a-z][a-z0-9-]*", name) or name in ids:
-            raise ValueError(f"Invalid or duplicate clip ID: {name}")
         if not all(math.isfinite(value) for value in [start, end]):
             raise ValueError(f"{name}: cut times must be finite")
         if not 0 <= previous_end <= start < end <= duration:
             raise ValueError(f"{name}: overlapping or out-of-range cut")
         if end - start < 0.1 or end - start > 3:
             raise ValueError(f"{name}: unexpected utterance duration")
-        ids.add(name)
         previous_end = end
         segment = samples[round(start * rate):round(end * rate)]
-        gain = recipe["processing"]["targetPeakDbfs"] - peak_db(segment)
-        if gain > recipe["processing"]["maxGainDb"]:
+        gain = processing["targetPeakDbfs"] - peak_db(segment)
+        if gain > processing["maxGainDb"]:
             raise ValueError(f"{name}: clip is too quiet; check the source/cut")
-        # Cuts should land in pauses, not on a syllable or word ending.
+        # Cuts should land in pauses, not on speech.
         edge = round(0.02 * rate)
         if max(peak_db(segment[:edge]), peak_db(segment[-edge:])) > peak_db(segment) - 26:
             raise ValueError(f"{name}: speech may touch a cut boundary")
-        prepared.append((clip, segment, gain))
+        prepared.append((clip, rate, segment, gain))
     return prepared
 
 
-def encode(segment, gain, recipe, destination):
-    source_rate = recipe["source"]["decodedSampleRate"]
-    settings = recipe["processing"]
+def encode(segment, source_rate, gain, settings, destination):
     duration = len(segment) / source_rate
     fade = settings["fadeSeconds"]
     if sys.byteorder != "little":
@@ -104,26 +100,72 @@ def encode(segment, gain, recipe, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="Original M4A recording (not copied into the repo)")
+    parser.add_argument(
+        "sources",
+        type=Path,
+        nargs="+",
+        help="One or more original M4A recordings (not copied into the repo)",
+    )
     args = parser.parse_args()
-    source = args.source.expanduser().resolve(strict=True)
     recipe = json.loads(RECIPE.read_text())
-    if sha256(source) != recipe["source"]["sha256"]:
-        raise ValueError("Source checksum mismatch. Recheck the recording and recipe before exporting.")
-    samples = decode(source, recipe["source"]["decodedSampleRate"])
-    prepared = prepare_clips(recipe, samples)
+    existing_checksums = json.loads(CHECKSUMS.read_text()) if CHECKSUMS.exists() else {"clips": {}}
+
+    ids = set()
+    for clip in recipe["clips"]:
+        name = clip["id"]
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", name) or name in ids:
+            raise ValueError(f"Invalid or duplicate clip ID: {name}")
+        if clip["source"] not in recipe["sources"]:
+            raise ValueError(f"{name}: unknown source {clip['source']!r}")
+        ids.add(name)
+
+    by_sha = {spec["sha256"]: source_id for source_id, spec in recipe["sources"].items()}
+    matched_sources = {}
+    for raw_path in args.sources:
+        path = raw_path.expanduser().resolve(strict=True)
+        digest = sha256(path)
+        source_id = by_sha.get(digest)
+        if source_id is None:
+            raise ValueError(
+                f"{path.name}: source checksum {digest} does not match any source in recording.json."
+            )
+        matched_sources[source_id] = (path, digest)
+
+    prepared = []
+    for source_id, (path, _) in matched_sources.items():
+        source_spec = recipe["sources"][source_id]
+        source_clips = [clip for clip in recipe["clips"] if clip["source"] == source_id]
+        samples = decode(path, source_spec["decodedSampleRate"])
+        prepared.extend(prepare_source_clips(source_id, source_spec, source_clips, recipe["processing"], samples))
+
     checksums = {
-        "sourceSha256": recipe["source"]["sha256"],
+        "sourcesSha256": {source_id: spec["sha256"] for source_id, spec in recipe["sources"].items()},
         "recipeSha256": sha256(RECIPE),
         "clips": {},
     }
-    # Render and validate everything before replacing any of the app's audio.
+
+    # Verify untouched clips from sources not passed on this run still exist and match.
+    for clip in recipe["clips"]:
+        if clip["source"] in matched_sources:
+            continue
+        name = clip["id"]
+        prior = existing_checksums.get("clips", {}).get(name)
+        existing_file = OUTPUT / f"{name}.mp3"
+        if prior is None or not existing_file.exists():
+            raise ValueError(
+                f"{name}: missing existing clip/checksum from source {clip['source']!r}; pass that source file too."
+            )
+        if sha256(existing_file) != prior["sha256"]:
+            raise ValueError(f"{name}: existing MP3 does not match recorded checksum.")
+        checksums["clips"][name] = prior
+
+    # Render and validate all new clips before replacing any app audio.
     with tempfile.TemporaryDirectory(prefix=".recording-", dir=OUTPUT.parent) as temporary:
         temporary = Path(temporary)
-        for clip, segment, gain in prepared:
+        for clip, source_rate, segment, gain in prepared:
             name = clip["id"]
             output = temporary / f"{name}.mp3"
-            encode(segment, gain, recipe, output)
+            encode(segment, source_rate, gain, recipe["processing"], output)
             decoded = decode(output, recipe["processing"]["outputSampleRate"])
             duration = len(decoded) / recipe["processing"]["outputSampleRate"]
             peak = peak_db(decoded)
@@ -137,16 +179,23 @@ def main():
                 "peakDbfs": round(peak, 2),
                 "gainDb": round(gain, 2),
             }
-            print(f"{name:9} {clip['start']:5.2f}–{clip['end']:5.2f}s  {duration:.2f}s  peak {peak:.1f} dBFS")
+            print(f"{name:9} [{clip['source']}] {clip['start']:5.2f}–{clip['end']:5.2f}s  {duration:.2f}s  peak {peak:.1f} dBFS")
+
         if sha256(RECIPE) != checksums["recipeSha256"]:
             raise ValueError("The recipe changed during export; no app audio was replaced.")
-        if sha256(source) != checksums["sourceSha256"]:
-            raise ValueError("The source changed during export; no app audio was replaced.")
+        for source_id, (path, digest) in matched_sources.items():
+            if sha256(path) != digest:
+                raise ValueError(f"{source_id}: source changed during export; no app audio was replaced.")
+
+        # Preserve recipe clip order in recording-checksums.json.
+        checksums["clips"] = {clip["id"]: checksums["clips"][clip["id"]] for clip in recipe["clips"]}
+
         OUTPUT.mkdir(parents=True, exist_ok=True)
-        for clip, _, _ in prepared:
+        for clip, _, _, _ in prepared:
             (temporary / f"{clip['id']}.mp3").replace(OUTPUT / f"{clip['id']}.mp3")
         CHECKSUMS.write_text(json.dumps(checksums, indent=2) + "\n")
-    print(f"Exported {len(prepared)} human-recorded clips. Original recording unchanged.")
+
+    print(f"Exported {len(prepared)} human-recorded clips ({len(checksums['clips'])} total verified). Original recordings unchanged.")
 
 
 if __name__ == "__main__":

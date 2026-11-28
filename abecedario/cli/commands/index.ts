@@ -1,0 +1,42 @@
+import type { Command } from '../command.ts'
+import { audio } from './audio.ts'
+import { clock } from './clock.ts'
+import {
+  cardStatusCommand,
+  enterAppCommand,
+  navigateCardCommand,
+  playPhonemeCommand,
+  playWordCommand,
+  stopAudioCommand,
+  switchCollectionCommand,
+  toggleMuteCommand,
+} from './explore.ts'
+import {
+  activateOfflineCacheCommand,
+  cacheStatusCommand,
+  installOfflineCacheCommand,
+  serveAssetCommand,
+} from './offline.ts'
+import { page } from './page.ts'
+import { storage } from './storage.ts'
+import { swNet } from './sw-net.ts'
+
+export const commands: Readonly<Record<string, Command>> = {
+  'enter-app': enterAppCommand,
+  'navigate-card': navigateCardCommand,
+  'switch-collection': switchCollectionCommand,
+  'play-phoneme': playPhonemeCommand,
+  'play-word': playWordCommand,
+  'stop-audio': stopAudioCommand,
+  'toggle-mute': toggleMuteCommand,
+  'card-status': cardStatusCommand,
+  'install-offline-cache': installOfflineCacheCommand,
+  'activate-offline-cache': activateOfflineCacheCommand,
+  'serve-asset': serveAssetCommand,
+  'cache-status': cacheStatusCommand,
+  audio,
+  clock,
+  page,
+  storage,
+  'sw-net': swNet,
+}

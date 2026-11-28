@@ -1,6 +1,9 @@
 {
-  "sourceSha256": "8d00095c67929fc59ac83ac0bdf86f25c8420aa95d20290c109d0b6d415574d6",
-  "recipeSha256": "bad55611c3f0505d12add3c4c9180898afd61796bf4c7e97b4318548b6d6412a",
+  "sourcesSha256": {
+    "original": "8d00095c67929fc59ac83ac0bdf86f25c8420aa95d20290c109d0b6d415574d6",
+    "consonants": "debf96a9b8abba3249b26372d2af412f81c7c822b285a457931d722b29e9754b"
+  },
+  "recipeSha256": "1605acbc95325c351e9e560da9439a1ee2121ecb10ed50579f5e942c6d0145f0",
   "clips": {
     "a": {
       "sha256": "dfd7dbc673142d09fb30525c9354104540af18e88eec6da6061d75fac060a787",
@@ -63,10 +66,10 @@
       "gainDb": 14.04
     },
     "m": {
-      "sha256": "ba35650cec9794fa6bd44c212a452d4b474979d0bbd040b270f94fcfbc6845e7",
-      "durationSeconds": 0.82,
-      "peakDbfs": -6.35,
-      "gainDb": 6.94
+      "sha256": "836c2ef73ef42ee5a309852a473810db69d39f468e29c1a6e62bcd3e99cba2ad",
+      "durationSeconds": 1.27,
+      "peakDbfs": -6.43,
+      "gainDb": 14.72
     },
     "manzana": {
       "sha256": "985b2536703130cfbc4d068f30bd22a25623be61356003b0ae1f1a41a329c475",
@@ -75,10 +78,10 @@
       "gainDb": 13.31
     },
     "p": {
-      "sha256": "0cca42d9bcdb8fff6e3cb57cea6429a4569881ff4b683bc7a7275808c9373588",
-      "durationSeconds": 0.58,
-      "peakDbfs": -6.48,
-      "gainDb": 3.83
+      "sha256": "9ecd3009784f6e81f9937771f25cb86ffe08c92889287d84568f40d48610d717",
+      "durationSeconds": 0.45,
+      "peakDbfs": -6.34,
+      "gainDb": 5.84
     },
     "pato": {
       "sha256": "501521b354e80f87af1ab217415afead8d400e863e966717420ae2465fa3be4f",
@@ -87,10 +90,10 @@
       "gainDb": 5.75
     },
     "s": {
-      "sha256": "ef22014d931d1ecb228a99970c98efc7468a1454097fad85d5d840b16c7f4426",
-      "durationSeconds": 0.83,
-      "peakDbfs": -6.52,
-      "gainDb": 8.15
+      "sha256": "329ac3ff5bd42017a730b3c4c243a42b26b7788633060cd9023a098bef7a24f8",
+      "durationSeconds": 1.2,
+      "peakDbfs": -6.04,
+      "gainDb": 12.82
     },
     "sol": {
       "sha256": "ba977b5e79b7bc640886b0301bf853c5105b78f1990e06538ce776af4e4d6603",
@@ -99,10 +102,10 @@
       "gainDb": 9.06
     },
     "l": {
-      "sha256": "7a4ad0e05509d6c7f14ec6ea6a8a962074ae3f22f72d3c8531a7927d077f3728",
-      "durationSeconds": 0.78,
-      "peakDbfs": -6.46,
-      "gainDb": 8.29
+      "sha256": "0533db117a52a821ab66d40655dc6cadfd255c12929416d6710651ad0e6d9da6",
+      "durationSeconds": 1.960249,
+      "peakDbfs": -6.42,
+      "gainDb": 14.9
     },
     "luna": {
       "sha256": "ddcb298fdec6c53f852039e4c6c2cd85fd6fdf4b3cc552c622a7fcdafa9ce3aa",
