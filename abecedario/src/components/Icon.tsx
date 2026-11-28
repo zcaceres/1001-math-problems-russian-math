@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react'
 
-export type IconName = 'sprout' | 'sound' | 'muted' | 'ear' | 'arrow-left' | 'arrow-right' | 'lock' | 'close' | 'check' | 'heart' | 'leaf' | 'hand' | 'more'
+export type IconName = 'tile' | 'sound' | 'muted' | 'ear' | 'arrow-left' | 'arrow-right' | 'lock' | 'close' | 'check' | 'heart' | 'leaf' | 'hand' | 'more'
 
 const paths: Record<IconName, React.ReactNode> = {
-  sprout: <><path d="M12 21v-9M12 15C3 16 3 6 3 6s10-1 9 9ZM12 11C11 2 21 3 21 3s0 9-9 8Z" /></>,
+  tile: <><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="4.5" /><circle cx="12.4" cy="10.8" r="3.2" /><path d="M9.2 7.6v9.2" /></>,
   sound: <><path d="m11 5-6 4H2v6h3l6 4V5Z" /><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" /></>,
   muted: <><path d="m11 5-6 4H2v6h3l6 4V5Z" /><path d="m16 9 6 6m0-6-6 6" /></>,
   ear: <><path d="M6 9a7 7 0 0 1 14 0c0 6-6 6-6 10a3 3 0 0 1-6 0M10 9a3 3 0 0 1 6 0c0 3-3 3-3 5M3 6a12 12 0 0 0 0 8" /></>,

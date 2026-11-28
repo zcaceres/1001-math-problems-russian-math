@@ -29,7 +29,7 @@ bun run harness run scenarios/explore-sound-cards
 
 ## By hand (real browser / physical iPad Safari)
 
-Start the app locally (`bun run dev`) or open `abecedario.zach.dev` on an iPad in Safari.
+Start the app locally (`bun run dev`) or open `penelope.zach.dev` on an iPad in Safari.
 
 ### 1. Enter app & unlock Safari audio
 

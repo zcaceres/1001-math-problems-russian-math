@@ -1,6 +1,6 @@
 # El abecedario de Penélope
 
-A calm, Spanish-first, offline-capable phonics web app for toddlers and their families, hosted at `abecedario.zach.dev`.
+A calm, Spanish-first, offline-capable phonics web app for toddlers and their families, hosted at `penelope.zach.dev`.
 
 What the system must do lives in `REQUIREMENTS.md` and the journeys' acceptance criteria, not here. Don't change
 either unilaterally: propose and ask. This file is how we work.
@@ -103,7 +103,9 @@ src/
   shared/                 shared kernel: Result, Brand and domain ids
   content/                platform-independent Sound Cards and Collections
   domain/                 pure domain rules (Listening Round, Session, Preferences)
-  integrations/<system>/  in-memory mocks for external systems (clock, audio, storage, randomness)
+  explore/                Explorar Sound Card domain core (nouns, verbs, queries)
+  offline/                Offline PWA domain core (Build Manifest, Offline Cache, Range slicing)
+  integrations/<system>/  in-memory mocks for external systems (clock, audio, storage, randomness, SW cache)
   audio/                  Browser Audio adapter implementing the audio port
   platform/               web-specific asset resolution
   components/             React UI components

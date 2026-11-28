@@ -1,0 +1,27 @@
+# Slice 02: Manifest and Icons (PW-3, D29)
+
+# Install and activate a Build Manifest including the Web App Manifest and Montessori letter-tile PNG icons (PW-3, D29)
+> install-offline-cache v1 index.html manifest.webmanifest icons/apple-touch-icon.png icons/icon-192.png icons/icon-512.png icons/icon-512-maskable.png
+installed offline cache: v1 (6 assets)
+
+> activate-offline-cache v1
+activated offline cache: v1 (evicted: none)
+
+# Offline serving returns proper PWA manifest and PNG content types (PW-3, PW-4, D29)
+> sw-net offline
+network: offline
+
+> serve-asset manifest.webmanifest
+200 OK | manifest.webmanifest (application/manifest+json, 512 bytes)
+
+> serve-asset icons/apple-touch-icon.png
+200 OK | icons/apple-touch-icon.png (image/png, 4096 bytes)
+
+> serve-asset icons/icon-192.png
+200 OK | icons/icon-192.png (image/png, 4096 bytes)
+
+> serve-asset icons/icon-512.png
+200 OK | icons/icon-512.png (image/png, 12288 bytes)
+
+> serve-asset icons/icon-512-maskable.png
+200 OK | icons/icon-512-maskable.png (image/png, 12288 bytes)

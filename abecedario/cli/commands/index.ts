@@ -11,8 +11,15 @@ import {
   switchCollectionCommand,
   toggleMuteCommand,
 } from './explore.ts'
+import {
+  activateOfflineCacheCommand,
+  cacheStatusCommand,
+  installOfflineCacheCommand,
+  serveAssetCommand,
+} from './offline.ts'
 import { page } from './page.ts'
 import { storage } from './storage.ts'
+import { swNet } from './sw-net.ts'
 
 export const commands: Readonly<Record<string, Command>> = {
   'enter-app': enterAppCommand,
@@ -23,8 +30,13 @@ export const commands: Readonly<Record<string, Command>> = {
   'stop-audio': stopAudioCommand,
   'toggle-mute': toggleMuteCommand,
   'card-status': cardStatusCommand,
+  'install-offline-cache': installOfflineCacheCommand,
+  'activate-offline-cache': activateOfflineCacheCommand,
+  'serve-asset': serveAssetCommand,
+  'cache-status': cacheStatusCommand,
   audio,
   clock,
   page,
   storage,
+  'sw-net': swNet,
 }

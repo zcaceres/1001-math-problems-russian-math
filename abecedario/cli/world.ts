@@ -3,6 +3,10 @@ import { type BrowserAudioMock, createBrowserAudioMock } from '../src/integratio
 import { type ClockMock, createClockMock } from '../src/integrations/clock/mock.ts'
 import { createLocalStorageMock, type LocalStorageMock } from '../src/integrations/local-storage/mock.ts'
 import { createPageVisibilityMock, type PageVisibilityMock } from '../src/integrations/page-visibility/mock.ts'
+import {
+  createServiceWorkerCacheMock,
+  type ServiceWorkerCacheMock,
+} from '../src/integrations/service-worker-cache/mock.ts'
 
 /**
  * The outside world, as the harness plays it: one in-memory mock per external system, each in
@@ -14,6 +18,7 @@ export type World = {
   readonly audio: BrowserAudioMock
   readonly storage: LocalStorageMock
   readonly pageVisibility: PageVisibilityMock
+  readonly swCache: ServiceWorkerCacheMock
   exploreSession: ExploreSession
 }
 
@@ -22,5 +27,6 @@ export const createWorld = (): World => ({
   audio: createBrowserAudioMock(),
   storage: createLocalStorageMock(),
   pageVisibility: createPageVisibilityMock(),
+  swCache: createServiceWorkerCacheMock(),
   exploreSession: initialExploreSession(),
 })

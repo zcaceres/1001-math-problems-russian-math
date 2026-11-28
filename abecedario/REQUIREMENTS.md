@@ -9,6 +9,7 @@ Ids never move: a number is never reused, a resolved question points to its deci
 What each journey's users can do and see is in its acceptance criteria, which cite these rules:
 
 - **Explore Sound Cards:** Child enters via the tap-to-enter screen and explores Sound Cards, human-recorded phonemes, and example words across Collections ([acceptance criteria](docs/journeys/explore-sound-cards/acceptance-criteria.md)).
+- **Offline PWA:** Family Member loads `penelope.zach.dev` online (and optionally installs it to the Home Screen) so a Child can use every activity completely offline and receive quiet updates ([acceptance criteria](docs/journeys/offline-pwa/acceptance-criteria.md)).
 
 ## Sources
 
@@ -42,6 +43,8 @@ noun marked *(derived)* is computed from others, never stored, and its entry say
 - **Displayed Word** *(derived)*: the visual text rendered for a Sound Card's example word, derived from the Sound Card and the current `letterCase` using Spanish (`es`) casing rules (D11, D23, D25).
 - **Playback Status** *(derived)*: the audio adapter's current state (`idle` | `playing` | `unavailable`), observed from Browser Audio rather than stored (D12, D13).
 - **Card Position** *(derived)*: the 1-based position of the current Sound Card within the active Collection (`index + 1` of `collection.length`) (D13).
+- **Build Manifest:** the build-time version identifier and complete list of same-origin bundled assets (HTML, JS, CSS, fonts, Web App Manifest, PNG/SVG icons and illustrations, and MP3 clips) to precache (D10, D27, D31).
+- **Offline Cache:** a versioned browser cache storing all precached assets for one Build Manifest (D10, D30, D31).
 
 ### Verbs
 
@@ -57,6 +60,9 @@ noun marked *(derived)* is computed from others, never stored, and its entry say
 - **toggle mute:** mute or unmute audio output for the current Session (D11, D12, D17).
 - **unlock family settings:** complete the 2-second press-and-hold adult gate to access family preferences (D12).
 - **set letter case:** change and persist the `letterCase` Preference (`lower` or `upper`) (D11).
+- **install offline cache:** atomically precache every same-origin asset listed in a Build Manifest into a new versioned Offline Cache (D10, D27, D30, D31).
+- **activate offline cache:** promote a newly installed Offline Cache to active and evict superseded Offline Cache versions on next launch (D26, D30, D31).
+- **serve asset:** fulfill a same-origin asset or navigation request from the active Offline Cache, returning `206 Partial Content` slices for HTTP `Range` requests on cached MP3s (D10, D30, D31).
 
 ## External Systems
 
@@ -70,8 +76,8 @@ domain harness. When a system computes a value for us, its rule for it is record
 | Clock | measure elapsed time for the 2-second adult-gate hold | D12 |
 | Randomness | supply mockable random numbers for selecting a Listening Round's target, distractor, and choice order | D5 |
 | Page Visibility & Media Preferences | notify when the page becomes hidden (to stop audio) and report `prefers-reduced-motion` | D12, D16 |
-| Service Worker Cache | precache and serve bundled static assets (HTML, JS, CSS, fonts, SVGs, MP3s) offline | D10 |
-| GitHub Pages | host the static production bundle at `abecedario.zach.dev` | D6 |
+| Service Worker Cache | precache and serve bundled static assets (HTML, JS, CSS, fonts, Web App Manifest, icons/illustrations, MP3s) offline | D10 |
+| GitHub Pages | host the static production bundle at `penelope.zach.dev` | D6 |
 
 ## Functional Requirements
 
@@ -97,7 +103,7 @@ domain harness. When a system computes a value for us, its rule for it is record
 - **Privacy & Zero External Runtime Dependencies:** Zero accounts, ads, analytics, cookies, or third-party runtime network requests; unavailable or blocked Local Storage never prevents use (D11, I3).
 - **Language:** All child-facing content and UI copy, as well as family-facing controls, are in Spanish (D15, I6).
 - **Audio Provenance:** Every shipped audio clip is human-recorded in natural Latin American Spanish and pinned by checksum to its source recipe; educator review is optional rather than a release gate (D8, I2).
-- **Offline & Hosting:** Deployed statically on GitHub Pages at `abecedario.zach.dev` as an offline-capable PWA (service worker + web app manifest) with all fonts, illustrations, and audio bundled; domain logic and assets remain portable for a future native iPad app (D6, D10).
+- **Offline & Hosting:** Deployed statically on GitHub Pages at `penelope.zach.dev` as an offline-capable PWA (service worker + web app manifest) with all fonts, illustrations, and audio bundled; domain logic and assets remain portable for a future native iPad app (D6, D10).
 - **Devices, Ergonomics & Accessibility:** Full-viewport, scroll-free canvas in portrait and landscape across iPad, iPhone, and desktop; touch, keyboard, and screen-reader accessible (WCAG AA); respects `prefers-reduced-motion`; targets iPadOS/Safari 17+ and current Chromium; shows a non-blocking retry message when user-triggered playback fails (D16).
 
 ## Invariants
@@ -118,6 +124,7 @@ for an undecided rule and will change with it.
 | I5 | Family preferences are inaccessible until the 2-second press-and-hold adult gate completes. | D12 | Decided |
 | I6 | All child-facing content and UI copy are in Spanish. | D15 | Decided |
 | I7 | Entering the main activity from the opening screen requires an explicit user gesture so browser audio is unlocked before initial autoplay. | D14, D18 | Decided |
+| I8 | A failed or partial precache install never evicts or corrupts an already-active Offline Cache, and Service Worker caching only ever stores same-origin bundled assets. | D30, I3 | Decided |
 
 ## Not Yet in Scope
 
@@ -147,9 +154,9 @@ for an undecided rule and will change with it.
 
 - **Decided (2026-11-27):** The system provides two learning activities: *Explorar* (tap a Sound Card to hear its phoneme, tap its illustration to hear its example word, and browse within a collection) and *Escuchar y encontrar* (hear a target phoneme and choose the matching Sound Card without scores, timers, or punishment). Other activities (tracing, blending, matching) are out of scope for now.
 
-### D6. Web-first on GitHub Pages (`abecedario.zach.dev`)
+### D6. Web-first on GitHub Pages (`penelope.zach.dev`)
 
-- **Decided (2026-11-27):** The system ships first as a static web app hosted on GitHub Pages at the custom domain `abecedario.zach.dev`. A native iPad app is deferred to a later phase, while keeping domain logic and assets portable.
+- **Decided (2026-11-28):** The system ships first as a static web app hosted on GitHub Pages at the custom domain `penelope.zach.dev`. A native iPad app is deferred to a later phase, while keeping domain logic and assets portable.
 
 ### D7. Runtime actors (Child and Family Member)
 
@@ -165,7 +172,7 @@ for an undecided rule and will change with it.
 
 ### D10. Offline PWA support on GitHub Pages
 
-- **Decided (2026-11-27):** The static web app hosted at `abecedario.zach.dev` includes PWA offline support (service worker and web app manifest) so bundled fonts, illustrations, and audio work reliably without network connectivity once loaded.
+- **Decided (2026-11-28):** The static web app hosted at `penelope.zach.dev` includes PWA offline support (service worker and web app manifest) so bundled fonts, illustrations, and audio work reliably without network connectivity once loaded.
 
 ### D11. Minimal local persistence and zero data collection
 
@@ -226,6 +233,30 @@ for an undecided rule and will change with it.
 ### D25. Separate Displayed Word derived noun
 
 - **Decided (2026-11-27):** **Displayed Word** *(derived)* represents a Sound Card's example word formatted with the active `letterCase` using Spanish (`es`) locale rules (D11, D23), and **Displayed Symbol** *(derived)* is narrowed to the Sound Card's written symbol only (D13, D23).
+
+### D26. Quiet background PWA updates with invisible caching
+
+- **Decided (2026-11-28):** Service Worker precaching and updates are completely invisible in the UI—no offline badges or update popups appear anywhere, including *Para familias*. When a new build deploys, the updated Service Worker precaches in the background and activates cleanly on the next cold launch/reload without interrupting an active session.
+
+### D27. Hand-written Service Worker with build-time precache manifest
+
+- **Decided (2026-11-28):** Offline caching uses a zero-dependency hand-written Service Worker paired with a build-time Vite precache manifest plugin (rather than adding Workbox/`vite-plugin-pwa`), keeping exact control over versioned precaching, atomic old-cache eviction, and Safari MP3 byte-Range responses.
+
+### D28. GitHub Actions deployment for `penelope.zach.dev`
+
+- **Decided (2026-11-28):** Production deployments run via `.github/workflows/pages.yml` on pushes to `main` and `workflow_dispatch` (Bun + tests + Vite build + `actions/configure-pages` / `upload-pages-artifact` / `deploy-pages` serving `abecedario/dist`). Legacy Vercel configuration files (`abecedario/vercel.json`, `.vercelignore`) are removed.
+
+### D29. Standalone PWA identity and Montessori letter-tile icons
+
+- **Decided (2026-11-28):** The app's brand mark is a calm Montessori letter tile (a warm rounded paper tile featuring a friendly lowercase `p` for Penélope in terracotta `#b76b53` on warm linen `#f4e9df` with a subtle sage baseline `#8a9161`). The Web App Manifest declares `name: "El abecedario de Penélope"`, `short_name: "Abecedario"`, `display: "standalone"`, `lang: "es-419"`, `theme_color` and `background_color` `#f7f7ef`, and PNG icons (`180×180` `apple-touch-icon`, `192×192`, `512×512`, and `512×512` maskable) derived from the Montessori letter tile in `public/favicon.svg`.
+
+### D30. Atomic offline caching, silent degradation, and Safari MP3 Range support
+
+- **Decided (2026-11-28):** Unsupported or failing Service Worker registration degrades silently online without breaking the app. Precache installation is atomic: if downloading a new Build Manifest fails mid-way, the prior complete Offline Cache remains active and untouched (I8). Serving cached MP3 audio honors HTTP `Range` requests with valid `206 Partial Content` responses for iPad/iOS Safari offline playback.
+
+### D31. Offline caching vocabulary
+
+- **Decided (2026-11-28):** Adds domain nouns **Build Manifest** and **Offline Cache**, and verbs **install offline cache**, **activate offline cache**, and **serve asset**, restricted strictly to same-origin bundled assets (I3, I8).
 
 ## Undecided Questions
 

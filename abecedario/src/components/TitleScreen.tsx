@@ -18,7 +18,13 @@ export function TitleScreen({ onEnter }: { onEnter: (restoreFocus: boolean) => v
   return (
     <main ref={screen} className="title-screen" aria-labelledby="opening-title">
       <div className="title-composition">
-        <span className="title-sprout" aria-hidden="true"><Icon name="sprout" size={52} /></span>
+        <span className="title-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M16 39.5h32" stroke="#8a9161" strokeWidth="2.2" strokeLinecap="round" opacity="0.48" />
+            <circle cx="32.5" cy="25.5" r="9.5" stroke="#b76b53" strokeWidth="5.8" />
+            <path d="M23 16v30" stroke="#b76b53" strokeWidth="5.8" strokeLinecap="round" />
+          </svg>
+        </span>
         <h1 id="opening-title" aria-label="El abecedario de Penélope">
           <span className="title-prefix" aria-hidden="true">El abecedario de</span>
           <span className="title-name" aria-hidden="true">

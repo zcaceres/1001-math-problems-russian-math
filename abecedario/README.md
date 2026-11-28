@@ -32,10 +32,12 @@ runtime service is needed; fonts, artwork and audio are bundled.
 
 ## Hosting & Offline PWA
 
-The web app targets **GitHub Pages** at `abecedario.zach.dev` with offline PWA
-support (service worker + web app manifest) planned in the `offline-pwa` journey
-(see [REQUIREMENTS.md](REQUIREMENTS.md) `D6`, `D10`). A native iPad app is
-deferred to a later phase while keeping domain logic and assets portable.
+The web app deploys to **GitHub Pages** at `penelope.zach.dev` via
+`.github/workflows/pages.yml` with offline PWA support (hand-written Service
+Worker, build-time precache manifest, standalone Web App Manifest, and
+Montessori letter-tile icons; see [REQUIREMENTS.md](REQUIREMENTS.md) `D6`,
+`D10`, `D26`–`D30`). A native iPad app is deferred to a later phase while
+keeping domain logic and assets portable.
 
 See [AGENTS.md](AGENTS.md) and [REQUIREMENTS.md](REQUIREMENTS.md) for the
 decision-driven development workflow, Terminology, decisions (`D#`), invariants
@@ -43,7 +45,7 @@ decision-driven development workflow, Terminology, decisions (`D#`), invariants
 
 ## The experience
 
-- **Tap-to-enter opening:** the app name appears with a growing sprout and gently
+- **Tap-to-enter opening:** the app name appears with a Montessori letter-tile emblem and gently
   staggered letters alongside a clear "Entrar" button. Tapping anywhere (or
   activating with keyboard Enter/Space) unlocks browser audio and enters
   *Explorar* immediately on the first Sound Card with its phoneme playing
@@ -54,8 +56,8 @@ decision-driven development workflow, Terminology, decisions (`D#`), invariants
   shelf, decorative copy, or scrolling through the main activity.
 - **Explorar:** one large Sound Card symbol and one familiar illustration with
   its Displayed Word underneath. Tap the symbol to hear its isolated phoneme, or
-  the picture to hear the word. Arrows (and planned horizontal swipe gestures,
-  `D21`) wrap around the active Collection; small dots indicate Card Position.
+  the picture to hear the word. Arrows and horizontal swipe gestures (`D21`)
+  wrap around the active Collection; small dots indicate Card Position.
 - **Collapsible options:** the subtle three-dot button opens a native popover
   for activities, collections, direct Sound Card selection, sound, and family
   controls. Selecting an option, tapping outside, or pressing Escape closes it.
@@ -138,7 +140,7 @@ checksums. It does not modify or copy the original recording. A different source
 file is rejected before any app audio changes. Recheck the cuts and update the
 recipe deliberately when a new recording is supplied; do not reuse timestamps
 blindly. Commit the recipe, generated checksums and exported clips together.
-Raw M4A recordings are excluded from Git in this app and from Vercel uploads.
+Raw M4A recordings are excluded from Git in this app.
 
 The source recording and conversion tools are **not** needed to run, test,
 build or deploy the app. The former placeholder generator and synthetic source
