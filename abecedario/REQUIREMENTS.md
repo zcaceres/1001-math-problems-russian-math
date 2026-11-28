@@ -18,6 +18,7 @@ something they cover.
 
 - [README](README.md): existing app documentation, experience overview, human-recorded audio spec, and deployment notes (read 2026-11-27).
 - [Existing codebase](src/): React + TypeScript + Vite implementation (`src/content/letters.ts`, `src/domain/listening.ts`, `src/audio/player.ts`, `src/App.tsx`, `src/components/`, `scripts/audio-sources/recording.json`) (read 2026-11-27).
+- [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): canonical visual design system (82 Tailwind v4 design tokens and 4 artboards: Foundations, Components & States, Sound Cards & Illustrations, Core Screens) (authored 2026-11-28).
 - [ABC Mágico Abecedario (App Store, Preschool University)](https://apps.apple.com/us/app/abc-m%C3%A1gico-abecedario/id418049164): loose inspiration (Montessori-influenced Spanish phonics iPad app; outdated UX to improve upon) (checked 2026-11-27).
 
 ## Terminology
@@ -105,6 +106,7 @@ domain harness. When a system computes a value for us, its rule for it is record
 - **Audio Provenance:** Every shipped audio clip is human-recorded in natural Latin American Spanish and pinned by checksum to its source recipe; educator review is optional rather than a release gate (D8, I2).
 - **Offline & Hosting:** Deployed statically on GitHub Pages at `penelope.zach.dev` as an offline-capable PWA (service worker + web app manifest) with all fonts, illustrations, and audio bundled; domain logic and assets remain portable for a future native iPad app (D6, D10).
 - **Devices, Ergonomics & Accessibility:** Full-viewport, scroll-free canvas in portrait and landscape across iPad, iPhone, and desktop; touch, keyboard, and screen-reader accessible (WCAG AA); respects `prefers-reduced-motion`; targets iPadOS/Safari 17+ and current Chromium; shows a non-blocking retry message when user-triggered playback fails (D16).
+- **Visual Design System:** The Paper canvas *penelopes alphabet* (`Design System` page) is the canonical source of truth for visual tokens, typography, iconography, Sound Card palettes, component states, and screen layouts (D29, D32).
 
 ## Invariants
 
@@ -257,6 +259,10 @@ for an undecided rule and will change with it.
 ### D31. Offline caching vocabulary
 
 - **Decided (2026-11-28):** Adds domain nouns **Build Manifest** and **Offline Cache**, and verbs **install offline cache**, **activate offline cache**, and **serve asset**, restricted strictly to same-origin bundled assets (I3, I8).
+
+### D32. Paper design system as visual source of truth
+
+- **Decided (2026-11-28):** The Paper canvas *penelopes alphabet* (`Design System` page, `https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0`, file ID `01M8HH2FAMMTRZQS9MS0MT4A7X`) is the canonical source of truth for visual design—covering design tokens (colors, typography, spacing, radii, containers), iconography, Sound Card palettes, component states, and core screen layouts (D16, D23, D29).
 
 ## Undecided Questions
 

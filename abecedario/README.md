@@ -41,7 +41,9 @@ keeping domain logic and assets portable.
 
 See [AGENTS.md](AGENTS.md) and [REQUIREMENTS.md](REQUIREMENTS.md) for the
 decision-driven development workflow, Terminology, decisions (`D#`), invariants
-(`I#`), and journey plans under `docs/journeys/`.
+(`I#`), and journey plans under `docs/journeys/`. Visual tokens, components, and
+screen layouts are maintained in the [Paper Design System](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0)
+(`D32`).
 
 ## The experience
 

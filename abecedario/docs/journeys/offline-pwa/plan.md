@@ -8,7 +8,8 @@ How the journey is built, slice by slice. What it must do is in its
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [REQUIREMENTS.md](../../../REQUIREMENTS.md): `D6`, `D10`, `D26`–`D31`, `I3`, `I8`.
+- [REQUIREMENTS.md](../../../REQUIREMENTS.md): `D6`, `D10`, `D26`–`D32`, `I3`, `I8`.
+- [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): canonical visual design system and Montessori `p` letter-tile brand mark (`D29`, `D32`).
 - `~/claudem-ipsum/.github/workflows/pages.yml` and `~/spotify-cli/.github/workflows/docs.yml`: reference GitHub Actions Pages workflows using `oven-sh/setup-bun@v2`, `actions/configure-pages@v5`, `actions/upload-pages-artifact@v3`, and `actions/deploy-pages@v4`.
 - [index.html](../../../index.html), [vite.config.ts](../../../vite.config.ts), and [public/favicon.svg](../../../public/favicon.svg): existing app entry, Vite config, and Montessori letter-tile mark.
 

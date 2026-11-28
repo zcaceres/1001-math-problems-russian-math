@@ -45,6 +45,11 @@ silently: use a named placeholder (below), say so, and propose a U#.
 - `scenarios/<journey>/<nn>-<slice>.txt`: each slice's journey as harness commands and what they print.
 - `notes/`: dated working notes, including `/dd-review` and `/dd-verify` reports. They're disposable: delete one once
   its findings are acted on.
+- **Design System (Paper, `D32`):** [penelopes alphabet — Design System](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0)
+  (Paper file ID `01M8HH2FAMMTRZQS9MS0MT4A7X`) is the canonical source of truth for visual design (tokens, typography,
+  iconography, Sound Card palettes, component states, and screen layouts). Read exact values via the Paper MCP
+  (`get_tokens`, `get_jsx`, `get_computed_styles`) when implementing or changing UI, and keep the Paper canvas in sync
+  when visual design changes.
 
 Rules for every document:
 
