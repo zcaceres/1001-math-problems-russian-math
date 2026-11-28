@@ -1,8 +1,7 @@
 /**
  * Platform-independent learning content.
- * All audio comes from the user's human recording. Letter clips preserve the
- * spoken names (including eme, pe, ese, ele), not isolated consonant phonemes.
- * Exploration and the listening game intentionally use the same recordings.
+ * All audio comes from human recordings. Letter clips play isolated Spanish
+ * phonemes (never letter names), and both exploration and listening use them.
  */
 export interface Letter {
   id: string

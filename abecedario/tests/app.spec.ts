@@ -117,7 +117,7 @@ test('family controls require a hold and preserve case preferences', async ({ pa
   await page.getByRole('button', { name: 'Cerrar espacio para familias' }).click()
   await unlockFamilies(page)
   await expect(page.getByText('Grabaciones de voz', { exact: true })).toBeVisible()
-  await expect(page.locator('.audio-note')).toContainText('«eme», «pe», «ese» y «ele»')
+  await expect(page.locator('.audio-note')).toContainText('sonidos aislados (fonemas)')
   await page.getByRole('button', { name: /ABC Mayúsculas/ }).click()
   await page.getByRole('button', { name: 'Volver a descubrir' }).click()
   await expect(page.locator('.hero-letter')).toHaveText('A')
