@@ -1,6 +1,6 @@
 import { initialExploreSession, type ExploreSession, type LetterCase } from '../src/explore/nouns.ts'
 import { readLetterCasePreference } from '../src/explore/preferences.ts'
-import { initialFamilyGate, type FamilyGateState } from '../src/family/nouns.ts'
+import { initialFamilyGate, type FamilyGate } from '../src/family/nouns.ts'
 import { type BrowserAudioMock, createBrowserAudioMock } from '../src/integrations/browser-audio/mock.ts'
 import { type ClockMock, createClockMock } from '../src/integrations/clock/mock.ts'
 import { createLocalStorageMock, type LocalStorageMock } from '../src/integrations/local-storage/mock.ts'
@@ -10,7 +10,7 @@ import {
   createServiceWorkerCacheMock,
   type ServiceWorkerCacheMock,
 } from '../src/integrations/service-worker-cache/mock.ts'
-import type { Activity, ListeningRoundState } from '../src/listen/nouns.ts'
+import type { Activity, ListeningRound } from '../src/listen/nouns.ts'
 
 /**
  * The outside world, as the harness plays it: one in-memory mock per external system, each in
@@ -26,8 +26,8 @@ export type World = {
   readonly swCache: ServiceWorkerCacheMock
   exploreSession: ExploreSession
   activity: Activity
-  listeningRound: ListeningRoundState | null
-  familyGate: FamilyGateState
+  listeningRound: ListeningRound | null
+  familyGate: FamilyGate
   letterCaseOverride: LetterCase | null
 }
 

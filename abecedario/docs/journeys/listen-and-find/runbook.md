@@ -36,9 +36,9 @@ Start the app locally (`bun run dev`) or open `https://penelope.zach.dev` on an 
 
 ### 2. Gentle retry, match, and post-match replays
 
-1. Deliberately tap the non-matching letter card.
+1. Deliberately tap the non-matching Sound Card.
    - No red flash, shake, buzzer, or penalty; the target phoneme calmly plays again. [LF-3]
-2. Tap the matching letter card.
+2. Tap the matching Sound Card.
    - The human-recorded example word plays, the sage border and checkmark appear, and the quiet Next arrow appears below without auto-advancing. [LF-4]
 3. Before tapping Next, tap the matched card again (word replays), tap the distractor (calmly ignored), and tap the top speaker (target phoneme replays). Then tap Next.
    - A fresh round starts with a different target phoneme autoplaying. [LF-5]

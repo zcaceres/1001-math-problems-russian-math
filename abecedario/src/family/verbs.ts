@@ -3,13 +3,13 @@ import type { LocalStoragePort } from '../explore/ports.ts'
 import { LETTER_CASE_STORAGE_KEY } from '../explore/preferences.ts'
 import type { Now } from '../integrations/clock/mock.ts'
 import { err, ok, type Result } from '../shared/types.ts'
-import type { FamilyActionResult, FamilyGateState, SetLetterCaseResult } from './nouns.ts'
+import type { FamilyActionResult, FamilyGate, FamilyHoldAction, SetLetterCaseResult } from './nouns.ts'
 
 export const HOLD_DURATION_MS = 2000
 
-export const openFamilyGate = (
+export const openFamilySettings = (
   session: ExploreSession,
-  gate: FamilyGateState,
+  gate: FamilyGate,
 ): Result<FamilyActionResult, string> => {
   if (session.screen === 'opening') {
     return err('enter the app before opening family settings')
@@ -23,27 +23,23 @@ export const openFamilyGate = (
   })
 }
 
-export const beginFamilyHold = (
-  gate: FamilyGateState,
-  now: Now,
-): Result<FamilyGateState, string> => {
-  if (gate.status !== 'locked') {
-    return err('open locked family settings before starting hold')
-  }
-  return ok({ status: 'locked', holdStartedAt: now() })
-}
-
-export const cancelFamilyHold = (gate: FamilyGateState): Result<FamilyGateState, string> => {
-  if (gate.status !== 'locked') {
-    return err('open locked family settings before cancelling hold')
-  }
-  return ok({ status: 'locked', holdStartedAt: null })
-}
-
 export const unlockFamilySettings = (
-  gate: FamilyGateState,
+  gate: FamilyGate,
+  action: FamilyHoldAction,
   now: Now,
-): Result<FamilyGateState, string> => {
+): Result<FamilyGate, string> => {
+  if (action === 'hold') {
+    if (gate.status !== 'locked') {
+      return err('open locked family settings before starting hold')
+    }
+    return ok({ status: 'locked', holdStartedAt: now() })
+  }
+  if (action === 'cancel') {
+    if (gate.status !== 'locked') {
+      return err('open locked family settings before cancelling hold')
+    }
+    return ok({ status: 'locked', holdStartedAt: null })
+  }
   if (gate.status === 'closed') {
     return err('open family settings before unlocking')
   }
@@ -61,7 +57,7 @@ export const unlockFamilySettings = (
 }
 
 export const setLetterCase = (
-  gate: FamilyGateState,
+  gate: FamilyGate,
   letterCase: LetterCase,
   storage: LocalStoragePort,
 ): Result<SetLetterCaseResult, string> => {
@@ -72,7 +68,7 @@ export const setLetterCase = (
   return ok({ letterCase, persisted: written.ok })
 }
 
-export const closeFamilyGate = (gate: FamilyGateState): Result<FamilyActionResult, string> => {
+export const closeFamilySettings = (gate: FamilyGate): Result<FamilyActionResult, string> => {
   if (gate.status === 'closed') {
     return err('family settings are already closed')
   }

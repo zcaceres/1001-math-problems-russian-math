@@ -1,18 +1,18 @@
 # Slice 01: Gate and Letter Case (FS-1 to FS-6)
 
-# Opening Para familias is refused before enter app (FS-1, D18, I7)
-> open-family-gate
+# Opening Para familias is refused before enter app (FS-1, D18, D36, I7)
+> open-family-settings
 error: enter the app before opening family settings
 
 > family-status
 family gate: closed | letterCase: lower
 
-# Enter Explorar (autoplaying a.mp3), then open Para familias — stops audio and starts locked (FS-1, D12, I1, I5)
+# Enter Explorar (autoplaying a.mp3), then open Para familias — stops audio and starts locked (FS-1, D12, D36, I1, I5)
 > enter-app
 entered explore: Las vocales 1/5 (a — abeja)
 playing phoneme: a.mp3
 
-> open-family-gate
+> open-family-settings
 family gate: locked
 stopped: a.mp3
 
@@ -67,8 +67,8 @@ letterCase: lower (in-memory only; storage unavailable)
 > card-status
 Las vocales 1/5 | a (abeja) | audio: idle
 
-# Closing Para familias re-locks the adult gate and leaves audio quiet without autoplay (FS-6, D12, D35, I1, I5)
-> close-family-gate
+# Closing Para familias re-locks Family Gate and leaves audio quiet without autoplay (FS-6, D12, D35, D36, I1, I5)
+> close-family-settings
 family gate: closed (re-locked; audio idle)
 
 > family-status
@@ -77,8 +77,8 @@ family gate: closed | letterCase: lower
 > card-status
 Las vocales 1/5 | a (abeja) | audio: idle
 
-# Reopening requires another 2-second hold (FS-6, D35, I5)
-> open-family-gate
+# Reopening requires another 2-second hold (FS-6, D35, D36, I5)
+> open-family-settings
 family gate: locked
 
 > set-letter-case upper

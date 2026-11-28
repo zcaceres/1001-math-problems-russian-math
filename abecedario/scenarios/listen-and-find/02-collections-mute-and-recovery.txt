@@ -86,3 +86,26 @@ Primeras consonantes | choices: P, M | target: P | state: found | audio: playing
 stopped: pato.mp3
 returned explore: Primeras consonantes 1/4 (M — MANZANA)
 playing phoneme: m.mp3
+
+# In listen, play-word and step/swipe navigate-card are refused, while direct card jump switches to explore (LF-6, D21, D34, D37)
+> rng queue 0 0 0.1
+rng queued: 0, 0, 0.1
+
+> switch-activity listen
+stopped: m.mp3
+started listen: Primeras consonantes | choices: M, P | target: M | state: waiting
+playing phoneme: m.mp3
+
+> play-word
+error: switch to explore activity before playing a Sound Card word
+
+> navigate-card next
+error: switch to explore activity before navigating cards
+
+> navigate-card to s
+card: Primeras consonantes 3/4 (S — SOL)
+stopped: m.mp3
+playing phoneme: s.mp3
+
+> round-status
+activity: explore (no active Listening Round)

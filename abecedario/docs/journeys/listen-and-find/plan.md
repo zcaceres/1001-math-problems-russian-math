@@ -8,7 +8,7 @@ How the journey is built, slice by slice. What it must do is in its
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [REQUIREMENTS.md](../../../REQUIREMENTS.md): `D1`, `D2`, `D4`, `D5`, `D8`, `D12`, `D14`, `D16`, `D17`, `D18`, `D22`, `D23`, `D24`, `D25`, `D32`, `D33`, `D34`, `I1`–`I7`.
+- [REQUIREMENTS.md](../../../REQUIREMENTS.md): `D1`, `D2`, `D4`, `D5`, `D8`, `D12`, `D14`, `D16`, `D17`, `D18`, `D21`, `D22`, `D23`, `D24`, `D25`, `D32`, `D33`, `D34`, `D37`, `I1`–`I7`.
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): `02 · Components & Interaction States` (Listening Round choice states) and `04 · Core Screens` (*Escuchar y encontrar*) (`D32`).
 - [Existing listening logic & UI](../../../src/domain/listening.ts), [App.tsx](../../../src/App.tsx), and [app.spec.ts](../../../tests/app.spec.ts).
 
@@ -31,7 +31,7 @@ Where this journey lives in the code. Each noun is a type in the context's `noun
 
 | Context | Nouns | Verbs | Queries | Harness commands |
 |---|---|---|---|---|
-| `src/listen/` | `ListeningRoundState`, `ListeningAnswer`, `ListenActionResult` | `switchActivity`, `startRound`, `chooseCard`, `replayTargetPhoneme` | `roundChoicesDisplay` | `switch-activity`, `start-round`, `choose-card`, `round-status` |
+| `src/listen/` | `ListeningRound`, `ListeningAnswer`, `ListenActionResult` | `switchActivity`, `startRound`, `chooseCard`, `playPhoneme` | *(uses `displayedSymbol`)* | `switch-activity`, `start-round`, `choose-card`, `round-status` |
 
 *(Reuses `SoundCard`, `Collection`, `Preference`, `displayedSymbol`, `stopAudio`, `switchCollection`, `toggleMute`, and `playPhoneme` across the shared session in `cli/` and `src/App.tsx`.)*
 
@@ -53,7 +53,7 @@ scenario, React UI, and Playwright E2E). The first is the **tracer bullet**.
 
 ### Done
 
-1. **01-round-and-autoplay (tracer bullet).** Pure `src/listen/` domain core (`switchActivity`, `startRound`, `chooseCard`, `replayTargetPhoneme`), deterministic `src/integrations/randomness/mock.ts` + `rng` world command, CLI commands (`switch-activity`, `start-round`, `choose-card`, `round-status`), wiring `D14`/`D33`/`D34` in `src/App.tsx` (removing the `hasListened` lock so choice cards are immediately tappable and rounds autoplay), and Playwright coverage. Covers LF-1 to LF-5.
+1. **01-round-and-autoplay (tracer bullet).** Pure `src/listen/` domain core (`switchActivity`, `startRound`, `chooseCard`, `playPhoneme`), deterministic `src/integrations/randomness/mock.ts` + `rng` world command, CLI commands (`switch-activity`, `start-round`, `choose-card`, `round-status`), wiring `D14`/`D33`/`D34` in `src/App.tsx` (removing the `hasListened` lock so choice cards are immediately tappable and rounds autoplay), and Playwright coverage. Covers LF-1 to LF-5.
    (`scenarios/listen-and-find/01-round-and-autoplay.txt`)
 2. **02-collections-mute-and-recovery.** Collection switching in `listen` (isolated consonant phonemes `m/p/s/l` with autoplay), returning to `explore` with autoplay, mute suppressing autoplay while card/speaker taps unmute (`D17`, `D33`), page-hide stop, audio failure recovery, and `letterCase` uppercase rendering on choice cards. Covers LF-6 to LF-9.
    (`scenarios/listen-and-find/02-collections-mute-and-recovery.txt`)

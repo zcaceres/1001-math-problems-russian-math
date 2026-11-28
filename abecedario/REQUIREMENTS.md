@@ -40,7 +40,8 @@ noun marked *(derived)* is computed from others, never stored, and its entry say
 - **Collection:** an ordered, named group of at least two Sound Cards introduced together, such as *Las vocales* or *Primeras consonantes* (D4, D13).
 - **Activity:** the active learning mode — either `explore` (*Explorar*) or `listen` (*Escuchar y encontrar*) (D5, D13).
 - **Listening Round:** one turn of *Escuchar y encontrar* containing a target Sound Card, two distinct choice Sound Cards (including the target), and an answer state (`waiting` | `again` | `found`) (D5, D13).
-- **Session:** ephemeral in-memory runtime state for the current page load: active Activity, active Collection, current Sound Card index, mute flag, active Listening Round, opening-screen visibility, and family-gate open/unlocked state (D11, D13).
+- **Session:** ephemeral in-memory runtime state for the current page load: active Activity, active Collection, current Sound Card index, mute flag, active Listening Round, opening-screen visibility, and Family Gate state (D11, D13, D36).
+- **Family Gate:** ephemeral 2-second press-and-hold adult guard state for *Para familias* (`closed` | `locked` with optional hold start timestamp | `unlocked`) (D12, D35, D36, I5).
 - **Preference:** persisted local browser configuration; currently only `letterCase` (`lower` | `upper`, defaulting to `lower`) (D11, D13).
 - **Displayed Symbol** *(derived)*: the visual text rendered for a Sound Card's written symbol, derived from the Sound Card and the current `letterCase` using Spanish (`es`) casing rules (D11, D13, D23, D25).
 - **Displayed Word** *(derived)*: the visual text rendered for a Sound Card's example word, derived from the Sound Card and the current `letterCase` using Spanish (`es`) casing rules (D11, D23, D25).
@@ -55,13 +56,15 @@ noun marked *(derived)* is computed from others, never stored, and its entry say
 - **play phoneme:** play a Sound Card's human-recorded phoneme clip, stopping any active clip first (D1, D8, D12, D14).
 - **play word:** play a Sound Card's human-recorded example-word clip, stopping any active clip first (D5, D8, D12).
 - **stop audio:** immediately halt any currently playing audio clip (D12).
-- **navigate card:** move to the next, previous, or a directly chosen Sound Card within the active Collection (D5, D14).
+- **navigate card:** move to the next, previous, or a directly chosen Sound Card within the active Collection; direct card selection from *Escuchar y encontrar* switches Activity to `explore` (D5, D14, D37).
 - **switch activity:** change the Session's active Activity between `explore` and `listen`, stopping audio and resetting round state (D5, D12).
 - **switch collection:** change the Session's active Collection, stopping audio and resetting position and round state (D4, D12).
 - **start round:** generate a new Listening Round from the active Collection without repeating the previous target Sound Card (D5, D14).
 - **choose card:** select one of the two Sound Cards in a Listening Round, either confirming a match (playing the word) or gently repeating the target phoneme (D5, D12).
 - **toggle mute:** mute or unmute audio output for the current Session (D11, D12, D17).
-- **unlock family settings:** complete the 2-second press-and-hold adult gate to access family preferences (D12).
+- **open family settings:** open *Para familias* in its locked Family Gate state, stopping any playing audio immediately (D12, D36, I1, I5, I7).
+- **unlock family settings:** drive the 2-second press-and-hold Family Gate lifecycle (`hold` | `cancel` | `complete`) to access family preferences (D12, D36, I5).
+- **close family settings:** close *Para familias*, re-locking the Family Gate and leaving audio idle without autoplay (D12, D35, D36, I1, I5).
 - **set letter case:** change and persist the `letterCase` Preference (`lower` or `upper`) (D11).
 - **install offline cache:** atomically precache every same-origin asset listed in a Build Manifest into a new versioned Offline Cache (D10, D27, D30, D31).
 - **activate offline cache:** promote a newly installed Offline Cache to active and evict superseded Offline Cache versions on next launch (D26, D30, D31).
@@ -277,6 +280,14 @@ for an undecided rule and will change with it.
 ### D35. Family gate re-lock, silent storage degradation, and quiet close
 
 - **Decided (2026-11-28):** Closing *Para familias* (via *Volver a descubrir*, the close button, or `Escape`) always re-locks the 2-second adult gate (I5), restores focus to the menu trigger, and keeps audio quiet without triggering autoplay (D12, I1). Changing `letterCase` while Local Storage is blocked updates the active Session immediately in memory and degrades silently without error banners, falling back to lowercase on reload (D3, D11, I3).
+
+### D36. Family Settings vocabulary and hold lifecycle
+
+- **Decided (2026-11-28):** Adds **Family Gate** (`closed` | `locked` with optional hold start timestamp | `unlocked`) to Terminology → Nouns, adds **open family settings** and **close family settings** to Terminology → Verbs (matching **unlock family settings**), and models the 2-second press-and-hold lifecycle (`hold` | `cancel` | `complete`) as the single verb **unlock family settings** (`D12`, `D13`, `D35`, `I1`, `I5`, `I7`).
+
+### D37. Direct Sound Card jump switches from Listen and Find to Explorar
+
+- **Decided (2026-11-28):** Selecting a specific Sound Card directly from the menu (`navigate card` to a card id) while Activity is `listen` switches Activity to `explore`, clears the active Listening Round, and presents that Sound Card with phoneme autoplay when unmuted (`D5`, `D14`, `D22`). Step/swipe card navigation (`next`, `previous`, `swipe`) and `play word` remain `explore`-only and are refused while Activity is `listen` (`D5`, `D21`, `D34`).
 
 ## Undecided Questions
 

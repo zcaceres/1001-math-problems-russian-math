@@ -5,7 +5,6 @@ import {
 } from '../../src/explore/nouns.ts'
 import { cardPosition, displayedSymbol, displayedWord, playbackStatus } from '../../src/explore/queries.ts'
 import type { Activity } from '../../src/listen/nouns.ts'
-import { roundChoicesDisplay } from '../../src/listen/queries.ts'
 import { chooseCard, startRound, switchActivity } from '../../src/listen/verbs.ts'
 import { err, ok } from '../../src/shared/types.ts'
 import type { Command } from '../command.ts'
@@ -60,7 +59,8 @@ export const switchActivityCommand: Command = {
     if (result.value.activity === 'listen') {
       world.activity = 'listen'
       world.listeningRound = result.value.round
-      const [first, second] = roundChoicesDisplay(result.value.round, letterCase)
+      const first = displayedSymbol(result.value.round.choices[0], letterCase)
+      const second = displayedSymbol(result.value.round.choices[1], letterCase)
       const targetSymbol = displayedSymbol(result.value.round.target, letterCase)
       lines.push(
         `started listen: ${collection.label} | choices: ${first}, ${second} | target: ${targetSymbol} | state: ${result.value.round.answer}`,
@@ -111,7 +111,8 @@ export const startRoundCommand: Command = {
 
     world.listeningRound = result.value.round
     const letterCase = currentLetterCase(world)
-    const [first, second] = roundChoicesDisplay(result.value.round, letterCase)
+    const first = displayedSymbol(result.value.round.choices[0], letterCase)
+    const second = displayedSymbol(result.value.round.choices[1], letterCase)
     const targetSymbol = displayedSymbol(result.value.round.target, letterCase)
     lines.push(
       `started listen: ${collection.label} | choices: ${first}, ${second} | target: ${targetSymbol} | state: ${result.value.round.answer}`,
@@ -185,7 +186,8 @@ export const roundStatusCommand: Command = {
     }
     const collection = getSoundCardCollection(world.exploreSession.collectionId)
     const letterCase = currentLetterCase(world)
-    const [first, second] = roundChoicesDisplay(world.listeningRound, letterCase)
+    const first = displayedSymbol(world.listeningRound.choices[0], letterCase)
+    const second = displayedSymbol(world.listeningRound.choices[1], letterCase)
     const targetSymbol = displayedSymbol(world.listeningRound.target, letterCase)
     const status = playbackStatus(audioState)
     const clipSuffix = audioState.currentClip === null ? '' : ` (${audioState.currentClip}.mp3)`

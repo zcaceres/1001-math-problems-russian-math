@@ -1,9 +1,7 @@
 import { LETTER_CASE_STORAGE_KEY } from '../../src/explore/preferences.ts'
 import {
-  beginFamilyHold,
-  cancelFamilyHold,
-  closeFamilyGate,
-  openFamilyGate,
+  closeFamilySettings,
+  openFamilySettings,
   setLetterCase,
   unlockFamilySettings,
 } from '../../src/family/verbs.ts'
@@ -14,13 +12,13 @@ import { currentLetterCase } from '../world.ts'
 const UNLOCK_USAGE = 'unlock-family-settings <hold|cancel|complete>'
 const SET_CASE_USAGE = 'set-letter-case <lower|upper>'
 
-export const openFamilyGateCommand: Command = {
+export const openFamilySettingsCommand: Command = {
   kind: 'domain',
-  usage: 'open-family-gate',
-  summary: 'open Para familias (stops audio and starts the 2-second adult gate locked)',
+  usage: 'open-family-settings',
+  summary: 'open Para familias (stops audio and starts Family Gate locked)',
   run: async (args, world) => {
-    if (args.length > 0) return err('usage: open-family-gate')
-    const result = openFamilyGate(world.exploreSession, world.familyGate)
+    if (args.length > 0) return err('usage: open-family-settings')
+    const result = openFamilySettings(world.exploreSession, world.familyGate)
     if (!result.ok) return err(result.error)
     world.familyGate = result.value.gate
     const lines = ['family gate: locked']
@@ -35,27 +33,21 @@ export const openFamilyGateCommand: Command = {
 export const unlockFamilySettingsCommand: Command = {
   kind: 'domain',
   usage: UNLOCK_USAGE,
-  summary: 'start, cancel, or complete the 2-second press-and-hold adult gate',
+  summary: 'start, cancel, or complete the 2-second press-and-hold Family Gate',
   run: async ([action, extra], world) => {
     if ((action !== 'hold' && action !== 'cancel' && action !== 'complete') || extra !== undefined) {
       return err(`usage: ${UNLOCK_USAGE}`)
     }
+    const res = unlockFamilySettings(world.familyGate, action, world.clock.now)
+    if (!res.ok) return err(res.error)
+    world.familyGate = res.value
     if (action === 'hold') {
-      const res = beginFamilyHold(world.familyGate, world.clock.now)
-      if (!res.ok) return err(res.error)
-      world.familyGate = res.value
       const started = res.value.status === 'locked' ? res.value.holdStartedAt?.toISOString() : ''
       return ok([`hold started: ${started}`])
     }
     if (action === 'cancel') {
-      const res = cancelFamilyHold(world.familyGate)
-      if (!res.ok) return err(res.error)
-      world.familyGate = res.value
       return ok(['hold cancelled (gate still locked)'])
     }
-    const res = unlockFamilySettings(world.familyGate, world.clock.now)
-    if (!res.ok) return err(res.error)
-    world.familyGate = res.value
     return ok(['family gate: unlocked (Crecer a su ritmo.)'])
   },
 }
@@ -79,13 +71,13 @@ export const setLetterCaseCommand: Command = {
   },
 }
 
-export const closeFamilyGateCommand: Command = {
+export const closeFamilySettingsCommand: Command = {
   kind: 'domain',
-  usage: 'close-family-gate',
-  summary: 'close Para familias, re-locking the adult gate quietly without autoplay',
+  usage: 'close-family-settings',
+  summary: 'close Para familias, re-locking Family Gate quietly without autoplay',
   run: async (args, world) => {
-    if (args.length > 0) return err('usage: close-family-gate')
-    const res = closeFamilyGate(world.familyGate)
+    if (args.length > 0) return err('usage: close-family-settings')
+    const res = closeFamilySettings(world.familyGate)
     if (!res.ok) return err(res.error)
     world.familyGate = res.value.gate
     return ok(['family gate: closed (re-locked; audio idle)'])
@@ -95,7 +87,7 @@ export const closeFamilyGateCommand: Command = {
 export const familyStatusCommand: Command = {
   kind: 'domain',
   usage: 'family-status',
-  summary: 'inspect Para familias gate state and active letterCase Preference',
+  summary: 'inspect Para familias Family Gate state and active letterCase Preference',
   run: async (args, world) => {
     if (args.length > 0) return err('usage: family-status')
     return ok([`family gate: ${world.familyGate.status} | letterCase: ${currentLetterCase(world)}`])

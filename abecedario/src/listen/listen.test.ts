@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { getSoundCardCollection, initialExploreSession, SoundCardId, type ExploreSession } from '../explore/nouns.ts'
+import { displayedSymbol } from '../explore/queries.ts'
 import { createRandomnessMock } from '../integrations/randomness/mock.ts'
-import { roundChoicesDisplay } from './queries.ts'
-import { chooseCard, replayTargetPhoneme, startRound, switchActivity } from './verbs.ts'
+import { chooseCard, playPhoneme, startRound, switchActivity } from './verbs.ts'
 
 const activeSession = (overrides?: Partial<Extract<ExploreSession, { screen: 'active' }>>): ExploreSession => ({
   screen: 'active',
@@ -113,7 +113,7 @@ describe('src/listen domain core (LF-1 to LF-5, D14, D33, D34)', () => {
       expect(ignored.value.effect).toEqual({ kind: 'none' })
     }
 
-    const speaker = replayTargetPhoneme(activeSession(), 'listen', found.value.round)
+    const speaker = playPhoneme(activeSession(), 'listen', found.value.round)
     expect(speaker.ok).toBe(true)
     if (speaker.ok) {
       expect(speaker.value.effect).toEqual({ kind: 'play', clip: 'a', clipKind: 'phoneme' })
@@ -128,8 +128,8 @@ describe('src/listen domain core (LF-1 to LF-5, D14, D33, D34)', () => {
     expect(next.value.round.choices.map((c) => c.id)).toEqual([SoundCardId('e'), SoundCardId('a')])
     expect(next.value.effect).toEqual({ kind: 'play', clip: 'e', clipKind: 'phoneme' })
 
-    // Derived query formats choice symbols in Spanish locale
-    expect(roundChoicesDisplay(next.value.round, 'lower')).toEqual(['e', 'a'])
-    expect(roundChoicesDisplay(next.value.round, 'upper')).toEqual(['E', 'A'])
+    // Derived query formats choice symbols in Spanish locale (Displayed Symbol)
+    expect(next.value.round.choices.map((c) => displayedSymbol(c, 'lower'))).toEqual(['e', 'a'])
+    expect(next.value.round.choices.map((c) => displayedSymbol(c, 'upper'))).toEqual(['E', 'A'])
   })
 })

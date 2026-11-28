@@ -1,4 +1,4 @@
-import type { Collection, PlaybackEffect, SoundCard } from '../explore/nouns.ts'
+import type { PlaybackEffect, SoundCard } from '../explore/nouns.ts'
 
 export type Activity = 'explore' | 'listen'
 
@@ -6,7 +6,7 @@ export type ListeningAnswer = 'waiting' | 'again' | 'found'
 
 export type RandomnessPort = () => number
 
-export type ListeningRoundState = {
+export type ListeningRound = {
   readonly target: SoundCard
   readonly choices: readonly [SoundCard, SoundCard]
   readonly answer: ListeningAnswer
@@ -19,12 +19,12 @@ export type SwitchActivityResult =
     }
   | {
       readonly activity: 'listen'
-      readonly round: ListeningRoundState
+      readonly round: ListeningRound
       readonly effect: PlaybackEffect
     }
 
 export type ListenActionResult = {
-  readonly round: ListeningRoundState
+  readonly round: ListeningRound
   readonly muted: boolean
   readonly effect: PlaybackEffect
 }
@@ -32,9 +32,7 @@ export type ListenActionResult = {
 export type ChooseCardOutcome = {
   readonly kind: 'again' | 'found' | 'replay-word' | 'ignored'
   readonly card: SoundCard
-  readonly round: ListeningRoundState
+  readonly round: ListeningRound
   readonly muted: boolean
   readonly effect: PlaybackEffect
 }
-
-export type ListeningCollection = Collection

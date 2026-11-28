@@ -8,7 +8,7 @@ How the journey is built, slice by slice. What it must do is in its
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [REQUIREMENTS.md](../../../REQUIREMENTS.md): `D3`, `D7`, `D8`, `D11`, `D12`, `D15`, `D16`, `D23`, `D25`, `D32`, `D35`, `I1`–`I3`, `I5`–`I7`.
+- [REQUIREMENTS.md](../../../REQUIREMENTS.md): `D3`, `D7`, `D8`, `D11`, `D12`, `D15`, `D16`, `D23`, `D25`, `D32`, `D35`, `D36`, `I1`–`I3`, `I5`–`I7`.
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): `02 · Components & Interaction States` (locked & unlocked *Para familias* dialogs) (`D32`).
 - [FamilyDialog.tsx](../../../src/components/FamilyDialog.tsx), [preferences.ts](../../../src/explore/preferences.ts), and [app.spec.ts](../../../tests/app.spec.ts).
 
@@ -29,7 +29,7 @@ Where this journey lives in the code. Each noun is a type in the context's `noun
 
 | Context | Nouns | Verbs | Queries | Harness commands |
 |---|---|---|---|---|
-| `src/family/` | `FamilyGateState`, `FamilyActionResult` | `openFamilyGate`, `beginFamilyHold`, `cancelFamilyHold`, `unlockFamilySettings`, `setLetterCase`, `closeFamilyGate` | *(none)* | `open-family-gate`, `unlock-family-settings`, `set-letter-case`, `close-family-gate`, `family-status` |
+| `src/family/` | `FamilyGate`, `FamilyHoldAction`, `FamilyActionResult` | `openFamilySettings`, `unlockFamilySettings`, `setLetterCase`, `closeFamilySettings` | *(none)* | `open-family-settings`, `unlock-family-settings`, `set-letter-case`, `close-family-settings`, `family-status` |
 
 ## External systems
 
@@ -48,7 +48,7 @@ scenario, and UI/Playwright verification).
 
 ### Done
 
-1. **01-gate-and-letter-case.** Pure `src/family/` domain core (`HOLD_DURATION_MS = 2000`, `openFamilyGate`, `beginFamilyHold`, `cancelFamilyHold`, `unlockFamilySettings`, `setLetterCase`, `closeFamilyGate`), CLI harness commands wired to `Clock`, `Local Storage`, and `Browser Audio`, `HOLD_DURATION_MS` shared with `FamilyDialog.tsx`, unit tests, and Playwright verification. Covers FS-1 to FS-6.
+1. **01-gate-and-letter-case.** Pure `src/family/` domain core (`HOLD_DURATION_MS = 2000`, `FamilyGate`, `openFamilySettings`, `unlockFamilySettings`, `setLetterCase`, `closeFamilySettings`), CLI harness commands wired to `Clock`, `Local Storage`, and `Browser Audio`, `HOLD_DURATION_MS` shared with `FamilyDialog.tsx`, unit tests, and Playwright verification. Covers FS-1 to FS-6 (`D35`, `D36`).
    (`scenarios/family-settings/01-gate-and-letter-case.txt`)
 
 ### Next

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { createWorld } from '../world.ts'
 import {
-  closeFamilyGateCommand,
+  closeFamilySettingsCommand,
   familyStatusCommand,
-  openFamilyGateCommand,
+  openFamilySettingsCommand,
   setLetterCaseCommand,
   unlockFamilySettingsCommand,
 } from './family.ts'
@@ -11,9 +11,9 @@ import {
 describe('family CLI command argument parsing', () => {
   it('validates arguments across all family commands', async () => {
     const world = createWorld()
-    expect(await openFamilyGateCommand.run(['extra'], world)).toEqual({
+    expect(await openFamilySettingsCommand.run(['extra'], world)).toEqual({
       ok: false,
-      error: 'usage: open-family-gate',
+      error: 'usage: open-family-settings',
     })
     expect(await unlockFamilySettingsCommand.run([], world)).toEqual({
       ok: false,
@@ -27,9 +27,9 @@ describe('family CLI command argument parsing', () => {
       ok: false,
       error: 'usage: set-letter-case <lower|upper>',
     })
-    expect(await closeFamilyGateCommand.run(['extra'], world)).toEqual({
+    expect(await closeFamilySettingsCommand.run(['extra'], world)).toEqual({
       ok: false,
-      error: 'usage: close-family-gate',
+      error: 'usage: close-family-settings',
     })
     expect(await familyStatusCommand.run(['extra'], world)).toEqual({
       ok: false,

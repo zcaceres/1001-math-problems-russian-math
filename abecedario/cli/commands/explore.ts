@@ -18,8 +18,7 @@ import {
   switchCollection,
   toggleMute,
 } from '../../src/explore/verbs.ts'
-import { roundChoicesDisplay } from '../../src/listen/queries.ts'
-import { createListeningRound, replayTargetPhoneme } from '../../src/listen/verbs.ts'
+import { playPhoneme as playListenPhoneme, switchActivity } from '../../src/listen/verbs.ts'
 import { err, ok, type Result } from '../../src/shared/types.ts'
 import type { Command } from '../command.ts'
 import { currentLetterCase, type World } from '../world.ts'
@@ -91,7 +90,7 @@ export const playPhonemeCommand: Command = {
     if (!parsed.ok) return parsed
     if (world.exploreSession.screen === 'active' && world.activity === 'listen') {
       const wasMuted = world.exploreSession.muted
-      const result = replayTargetPhoneme(world.exploreSession, world.activity, world.listeningRound)
+      const result = playListenPhoneme(world.exploreSession, world.activity, world.listeningRound)
       if (!result.ok) return err(result.error)
       world.exploreSession = { ...world.exploreSession, muted: result.value.muted }
       const prefix = wasMuted && !result.value.muted ? ['unmuted'] : []
@@ -119,6 +118,9 @@ export const playWordCommand: Command = {
   run: async (args, world) => {
     const parsed = requireNoArgs(args, 'play-word')
     if (!parsed.ok) return parsed
+    if (world.exploreSession.screen === 'active' && world.activity !== 'explore') {
+      return err('switch to explore activity before playing a Sound Card word')
+    }
     const fallbackCard = getSoundCardCollection('vowels').cards[0]
     const card = currentCard(world) ?? fallbackCard
     if (card === undefined) return err('collection must contain at least one Sound Card')
@@ -226,6 +228,14 @@ export const navigateCardCommand: Command = {
     const parsed = parseNavigateArgs(args)
     if (!parsed.ok) return parsed
 
+    if (
+      world.exploreSession.screen === 'active' &&
+      world.activity !== 'explore' &&
+      parsed.value.kind !== 'card'
+    ) {
+      return err('switch to explore activity before navigating cards')
+    }
+
     const collectionId = world.exploreSession.screen === 'active' ? world.exploreSession.collectionId : 'vowels'
     const collection = getSoundCardCollection(collectionId)
 
@@ -250,6 +260,10 @@ export const navigateCardCommand: Command = {
 
     const result = navigateCard(world.exploreSession, collection, target)
     if (!result.ok) return err(result.error)
+    if (parsed.value.kind === 'card' && world.activity !== 'explore') {
+      world.activity = 'explore'
+      world.listeningRound = null
+    }
     world.exploreSession = result.value.session
     const nextCard = currentCard(world)
     const pos = cardPosition(world.exploreSession, collection)
@@ -278,27 +292,22 @@ export const switchCollectionCommand: Command = {
     world.exploreSession = result.value.session
     const letterCase = currentLetterCase(world)
     if (world.activity === 'listen') {
-      const created = createListeningRound(collection, undefined, world.rng.next)
-      if (!created.ok) return err(created.error)
-      world.listeningRound = created.value
+      const switched = switchActivity(world.exploreSession, 'listen', collection, world.rng.next)
+      if (!switched.ok || switched.value.activity !== 'listen') {
+        return err(switched.ok ? 'unable to start Listening Round' : switched.error)
+      }
+      world.listeningRound = switched.value.round
       const { stoppedClip } = world.audio.stop()
       const lines: string[] = []
       if (stoppedClip !== null) lines.push(`stopped: ${stoppedClip}.mp3`)
-      const [first, second] = roundChoicesDisplay(created.value, letterCase)
-      const targetSymbol = displayedSymbol(created.value.target, letterCase)
+      const first = displayedSymbol(switched.value.round.choices[0], letterCase)
+      const second = displayedSymbol(switched.value.round.choices[1], letterCase)
+      const targetSymbol = displayedSymbol(switched.value.round.target, letterCase)
       lines.push(
-        `started listen: ${collection.label} | choices: ${first}, ${second} | target: ${targetSymbol} | state: ${created.value.answer}`,
+        `started listen: ${collection.label} | choices: ${first}, ${second} | target: ${targetSymbol} | state: ${switched.value.round.answer}`,
       )
-      if (world.exploreSession.screen === 'active' && !world.exploreSession.muted) {
-        lines.push(
-          ...applyEffect(
-            {
-              session: world.exploreSession,
-              effect: { kind: 'play', clip: created.value.target.phonemeClip, clipKind: 'phoneme' },
-            },
-            world,
-          ),
-        )
+      if (switched.value.effect.kind === 'play') {
+        lines.push(...applyEffect({ session: world.exploreSession, effect: switched.value.effect }, world))
       }
       return ok(lines)
     }

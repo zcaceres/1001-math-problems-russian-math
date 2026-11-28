@@ -1,12 +1,14 @@
 import type { LetterCase, PlaybackEffect } from '../explore/nouns.ts'
 
-export type FamilyGateState =
+export type FamilyGate =
   | { readonly status: 'closed' }
   | { readonly status: 'locked'; readonly holdStartedAt: Date | null }
   | { readonly status: 'unlocked' }
 
+export type FamilyHoldAction = 'hold' | 'cancel' | 'complete'
+
 export type FamilyActionResult = {
-  readonly gate: FamilyGateState
+  readonly gate: FamilyGate
   readonly effect: PlaybackEffect
 }
 
@@ -15,4 +17,4 @@ export type SetLetterCaseResult = {
   readonly persisted: boolean
 }
 
-export const initialFamilyGate = (): FamilyGateState => ({ status: 'closed' })
+export const initialFamilyGate = (): FamilyGate => ({ status: 'closed' })

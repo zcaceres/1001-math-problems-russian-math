@@ -4,7 +4,7 @@ import type {
   Activity,
   ChooseCardOutcome,
   ListenActionResult,
-  ListeningRoundState,
+  ListeningRound,
   RandomnessPort,
   SwitchActivityResult,
 } from './nouns.ts'
@@ -15,11 +15,11 @@ const pickIndex = (length: number, random: RandomnessPort): number => {
   return Math.floor(clamped * length)
 }
 
-export const createListeningRound = (
+const createListeningRound = (
   collection: Collection,
   previousId: SoundCardId | undefined,
   random: RandomnessPort,
-): Result<ListeningRoundState, string> => {
+): Result<ListeningRound, string> => {
   if (collection.cards.length < 2) {
     return err('a Listening Round requires a Collection with at least two Sound Cards')
   }
@@ -68,7 +68,7 @@ export const switchActivity = (
 export const startRound = (
   session: ExploreSession,
   activeActivity: Activity,
-  currentRound: ListeningRoundState | null,
+  currentRound: ListeningRound | null,
   collection: Collection,
   random: RandomnessPort,
 ): Result<ListenActionResult, string> => {
@@ -92,7 +92,7 @@ export const startRound = (
 export const chooseCard = (
   session: ExploreSession,
   activeActivity: Activity,
-  currentRound: ListeningRoundState | null,
+  currentRound: ListeningRound | null,
   cardId: SoundCardId,
 ): Result<ChooseCardOutcome, string> => {
   if (session.screen === 'opening') {
@@ -141,16 +141,16 @@ export const chooseCard = (
   })
 }
 
-export const replayTargetPhoneme = (
+export const playPhoneme = (
   session: ExploreSession,
   activeActivity: Activity,
-  currentRound: ListeningRoundState | null,
+  currentRound: ListeningRound | null,
 ): Result<ListenActionResult, string> => {
   if (session.screen === 'opening') {
     return err('enter the app before interacting with Listening Rounds')
   }
   if (activeActivity !== 'listen' || currentRound === null) {
-    return err('switch to listen activity before replaying target phoneme')
+    return err('switch to listen activity before playing the target phoneme')
   }
   return ok({
     round: currentRound,
