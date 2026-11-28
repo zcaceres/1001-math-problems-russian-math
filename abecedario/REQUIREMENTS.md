@@ -10,6 +10,7 @@ What each journey's users can do and see is in its acceptance criteria, which ci
 
 - **Explore Sound Cards:** Child enters via the tap-to-enter screen and explores Sound Cards, human-recorded phonemes, and example words across Collections ([acceptance criteria](docs/journeys/explore-sound-cards/acceptance-criteria.md)).
 - **Listen and Find:** Child hears a human-recorded target phoneme and calmly chooses the matching Sound Card from two choices without scores, timers, or punishment ([acceptance criteria](docs/journeys/listen-and-find/acceptance-criteria.md)).
+- **Family Settings:** Family Member unlocks *Para familias* through the 2-second press-and-hold adult gate to review the human-recording note and change the persisted `letterCase` Preference ([acceptance criteria](docs/journeys/family-settings/acceptance-criteria.md)).
 - **Offline PWA:** Family Member loads `penelope.zach.dev` online (and optionally installs it to the Home Screen) so a Child can use every activity completely offline and receive quiet updates ([acceptance criteria](docs/journeys/offline-pwa/acceptance-criteria.md)).
 
 ## Sources
@@ -272,6 +273,10 @@ for an undecided rule and will change with it.
 ### D34. Post-match Listening Round interactions
 
 - **Decided (2026-11-28):** After a Child selects the matching Sound Card (`found` state), tapping the matched card again replays its human-recorded example word, tapping the distractor card is calmly ignored, tapping the top speaker replays the target phoneme, and only tapping the Next arrow starts a new Listening Round (D12, I4).
+
+### D35. Family gate re-lock, silent storage degradation, and quiet close
+
+- **Decided (2026-11-28):** Closing *Para familias* (via *Volver a descubrir*, the close button, or `Escape`) always re-locks the 2-second adult gate (I5), restores focus to the menu trigger, and keeps audio quiet without triggering autoplay (D12, I1). Changing `letterCase` while Local Storage is blocked updates the active Session immediately in memory and degrades silently without error banners, falling back to lowercase on reload (D3, D11, I3).
 
 ## Undecided Questions
 

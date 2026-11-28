@@ -3,14 +3,13 @@ import {
   SoundCardId,
   type PlaybackEffect,
 } from '../../src/explore/nouns.ts'
-import { readLetterCasePreference } from '../../src/explore/preferences.ts'
 import { cardPosition, displayedSymbol, displayedWord, playbackStatus } from '../../src/explore/queries.ts'
 import type { Activity } from '../../src/listen/nouns.ts'
 import { roundChoicesDisplay } from '../../src/listen/queries.ts'
 import { chooseCard, startRound, switchActivity } from '../../src/listen/verbs.ts'
 import { err, ok } from '../../src/shared/types.ts'
 import type { Command } from '../command.ts'
-import type { World } from '../world.ts'
+import { currentLetterCase, type World } from '../world.ts'
 
 const SWITCH_USAGE = 'switch-activity <explore|listen>'
 const CHOOSE_USAGE = 'choose-card <card-id>'
@@ -57,7 +56,7 @@ export const switchActivityCommand: Command = {
     const lines: string[] = []
     if (stoppedClip !== null) lines.push(`stopped: ${stoppedClip}.mp3`)
 
-    const letterCase = readLetterCasePreference(world.storage)
+    const letterCase = currentLetterCase(world)
     if (result.value.activity === 'listen') {
       world.activity = 'listen'
       world.listeningRound = result.value.round
@@ -111,7 +110,7 @@ export const startRoundCommand: Command = {
     if (stoppedClip !== null) lines.push(`stopped: ${stoppedClip}.mp3`)
 
     world.listeningRound = result.value.round
-    const letterCase = readLetterCasePreference(world.storage)
+    const letterCase = currentLetterCase(world)
     const [first, second] = roundChoicesDisplay(result.value.round, letterCase)
     const targetSymbol = displayedSymbol(result.value.round.target, letterCase)
     lines.push(
@@ -144,7 +143,7 @@ export const chooseCardCommand: Command = {
     if (world.exploreSession.screen === 'active') {
       world.exploreSession = { ...world.exploreSession, muted: outcome.muted }
     }
-    const letterCase = readLetterCasePreference(world.storage)
+    const letterCase = currentLetterCase(world)
     const symbol = displayedSymbol(outcome.card, letterCase)
     const word = displayedWord(outcome.card, letterCase)
     const lines: string[] = []
@@ -185,7 +184,7 @@ export const roundStatusCommand: Command = {
       return ok(['activity: explore (no active Listening Round)'])
     }
     const collection = getSoundCardCollection(world.exploreSession.collectionId)
-    const letterCase = readLetterCasePreference(world.storage)
+    const letterCase = currentLetterCase(world)
     const [first, second] = roundChoicesDisplay(world.listeningRound, letterCase)
     const targetSymbol = displayedSymbol(world.listeningRound.target, letterCase)
     const status = playbackStatus(audioState)

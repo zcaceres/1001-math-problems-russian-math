@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { LetterCase } from '../content/letters'
+import { HOLD_DURATION_MS } from '../family/verbs'
 import { Icon } from './Icon'
 
 export function FamilyDialog({ letterCase, onCaseChange, onClose }: {
@@ -44,7 +45,7 @@ export function FamilyDialog({ letterCase, onCaseChange, onClose }: {
     timer.current = setTimeout(() => {
       setUnlocked(true)
       setHolding(false)
-    }, 2000)
+    }, HOLD_DURATION_MS)
   }
 
   return (

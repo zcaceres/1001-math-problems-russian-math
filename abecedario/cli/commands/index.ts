@@ -12,6 +12,13 @@ import {
   toggleMuteCommand,
 } from './explore.ts'
 import {
+  closeFamilyGateCommand,
+  familyStatusCommand,
+  openFamilyGateCommand,
+  setLetterCaseCommand,
+  unlockFamilySettingsCommand,
+} from './family.ts'
+import {
   chooseCardCommand,
   roundStatusCommand,
   startRoundCommand,
@@ -41,6 +48,11 @@ export const commands: Readonly<Record<string, Command>> = {
   'stop-audio': stopAudioCommand,
   'toggle-mute': toggleMuteCommand,
   'card-status': cardStatusCommand,
+  'open-family-gate': openFamilyGateCommand,
+  'unlock-family-settings': unlockFamilySettingsCommand,
+  'set-letter-case': setLetterCaseCommand,
+  'close-family-gate': closeFamilyGateCommand,
+  'family-status': familyStatusCommand,
   'install-offline-cache': installOfflineCacheCommand,
   'activate-offline-cache': activateOfflineCacheCommand,
   'serve-asset': serveAssetCommand,

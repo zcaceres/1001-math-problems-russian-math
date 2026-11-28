@@ -1,4 +1,6 @@
-import { initialExploreSession, type ExploreSession } from '../src/explore/nouns.ts'
+import { initialExploreSession, type ExploreSession, type LetterCase } from '../src/explore/nouns.ts'
+import { readLetterCasePreference } from '../src/explore/preferences.ts'
+import { initialFamilyGate, type FamilyGateState } from '../src/family/nouns.ts'
 import { type BrowserAudioMock, createBrowserAudioMock } from '../src/integrations/browser-audio/mock.ts'
 import { type ClockMock, createClockMock } from '../src/integrations/clock/mock.ts'
 import { createLocalStorageMock, type LocalStorageMock } from '../src/integrations/local-storage/mock.ts'
@@ -25,7 +27,12 @@ export type World = {
   exploreSession: ExploreSession
   activity: Activity
   listeningRound: ListeningRoundState | null
+  familyGate: FamilyGateState
+  letterCaseOverride: LetterCase | null
 }
+
+export const currentLetterCase = (world: World): LetterCase =>
+  world.letterCaseOverride ?? readLetterCasePreference(world.storage)
 
 export const createWorld = (): World => ({
   clock: createClockMock(),
@@ -37,4 +44,6 @@ export const createWorld = (): World => ({
   exploreSession: initialExploreSession(),
   activity: 'explore',
   listeningRound: null,
+  familyGate: initialFamilyGate(),
+  letterCaseOverride: null,
 })

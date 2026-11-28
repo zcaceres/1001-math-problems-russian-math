@@ -7,7 +7,6 @@ import {
   type NavigateTarget,
   type SoundCard,
 } from '../../src/explore/nouns.ts'
-import { readLetterCasePreference } from '../../src/explore/preferences.ts'
 import { cardPosition, displayedSymbol, displayedWord, playbackStatus } from '../../src/explore/queries.ts'
 import { parseSwipeGesture } from '../../src/explore/swipe.ts'
 import {
@@ -23,7 +22,7 @@ import { roundChoicesDisplay } from '../../src/listen/queries.ts'
 import { createListeningRound, replayTargetPhoneme } from '../../src/listen/verbs.ts'
 import { err, ok, type Result } from '../../src/shared/types.ts'
 import type { Command } from '../command.ts'
-import type { World } from '../world.ts'
+import { currentLetterCase, type World } from '../world.ts'
 
 const requireNoArgs = (args: readonly string[], usage: string): Result<void, string> =>
   args.length === 0 ? ok(undefined) : err(`usage: ${usage}`)
@@ -72,7 +71,7 @@ export const enterAppCommand: Command = {
     if (firstCard === undefined) return err('collection must contain at least one Sound Card')
     world.audio.unlock()
     world.exploreSession = result.value.session
-    const letterCase = readLetterCasePreference(world.storage)
+    const letterCase = currentLetterCase(world)
     const pos = cardPosition(world.exploreSession, collection)
     const symbol = displayedSymbol(firstCard, letterCase)
     const word = displayedWord(firstCard, letterCase)
@@ -176,7 +175,7 @@ export const cardStatusCommand: Command = {
     const card = collection.cards[world.exploreSession.index]
     const pos = cardPosition(world.exploreSession, collection)
     if (card === undefined || pos === null) return err('current Sound Card is unavailable')
-    const letterCase = readLetterCasePreference(world.storage)
+    const letterCase = currentLetterCase(world)
     const symbol = displayedSymbol(card, letterCase)
     const word = displayedWord(card, letterCase)
     const status = playbackStatus(audioState)
@@ -255,7 +254,7 @@ export const navigateCardCommand: Command = {
     const nextCard = currentCard(world)
     const pos = cardPosition(world.exploreSession, collection)
     if (nextCard === undefined || pos === null) return err('current Sound Card is unavailable')
-    const letterCase = readLetterCasePreference(world.storage)
+    const letterCase = currentLetterCase(world)
     const symbol = displayedSymbol(nextCard, letterCase)
     const word = displayedWord(nextCard, letterCase)
     return ok([
@@ -277,7 +276,7 @@ export const switchCollectionCommand: Command = {
     const result = switchCollection(world.exploreSession, collection)
     if (!result.ok) return err(result.error)
     world.exploreSession = result.value.session
-    const letterCase = readLetterCasePreference(world.storage)
+    const letterCase = currentLetterCase(world)
     if (world.activity === 'listen') {
       const created = createListeningRound(collection, undefined, world.rng.next)
       if (!created.ok) return err(created.error)
