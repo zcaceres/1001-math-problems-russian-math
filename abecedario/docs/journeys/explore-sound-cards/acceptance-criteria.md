@@ -1,0 +1,147 @@
+# Explore Sound Cards: Acceptance Criteria
+
+A Child opens El abecedario de Penélope, unlocks Browser Audio through the tap-to-enter opening screen, and explores
+Sound Cards—hearing human-recorded Spanish phonemes and example words across staged Collections—at their own calm pace.
+Planned as a domain harness backed by the React web app ([plan](plan.md)).
+
+Rules that hold whichever journey is involved, and the decisions (D#), questions (U#) and invariants (I#) cited here,
+are in [`REQUIREMENTS.md`](../../../REQUIREMENTS.md). These criteria say what Child and Family Member can do and see;
+they cite rules rather than restate them. The [plan](plan.md) says which slice covers each.
+
+Each criterion is one or more Gherkin scenarios tagged with its id (`@EX-1`) and the decisions, questions and
+invariants it cites. Scenarios that share an id make up one criterion. A criterion that cites an open question (U#)
+holds only for the prototype's stand-in until that question is decided.
+
+## Steps
+
+1. **Enter app.** Child activates the tap-to-enter opening screen to unlock Browser Audio and land on the first Sound Card of *Las vocales* with its phoneme autoplaying.
+2. **Hear phoneme and example word.** Child taps the Sound Card's symbol to play its phoneme or its illustration to play its example word, with single-channel cancellation on rapid taps.
+3. **Browse the Collection.** Child moves through Sound Cards using wrap-around arrows or horizontal swipe gestures, seeing updated Card Position and hearing each new phoneme automatically when unmuted.
+4. **Switch Collection.** Child or Family Member jumps directly to a Sound Card or switches between staged Collections, stopping active audio, resetting position, and autoplaying the newly shown phoneme when unmuted.
+5. **Handle interruptions and audio failures.** Mute, menu open, page backgrounding, Browser Audio failures, and blocked Local Storage degrade calmly without trapping the Child.
+
+## 1. Enter app
+
+```gherkin
+@EX-1 @D14 @D18 @D19 @I7
+Scenario: Activating the opening screen unlocks Browser Audio and opens Explorar on card 1
+  Given a fresh Session on the opening screen with Browser Audio locked
+  When Child performs enter app via the "Entrar" button or by tapping anywhere on the opening screen
+  Then Browser Audio is unlocked
+  And Activity is explore on Collection "Las vocales" at Card Position 1 of 5 ("a")
+  And play phoneme starts "a.mp3" automatically (D14, D18, D19, I7)
+
+@EX-1 @D18 @D19 @I7
+Scenario: Opening screen never auto-dismisses without a user gesture
+  Given a fresh Session on the opening screen
+  When time passes without any user tap or keyboard activation
+  Then the opening screen remains shown and Browser Audio remains locked (D18, I7)
+
+@EX-2 @D18 @I7
+Scenario: Sound Card interactions are refused while the opening screen is shown
+  Given a fresh Session on the opening screen
+  When Child attempts play phoneme, play word, or navigate card before enter app
+  Then the action is refused and no audio plays (D18, I7)
+```
+
+## 2. Hear phoneme and example word
+
+```gherkin
+@EX-3 @D1 @D5 @D8 @D13 @D23 @D25 @I2
+Scenario: Tapping symbol plays human-recorded phoneme and tapping illustration plays example word
+  Given Child has entered explore on Sound Card "a" ("abeja") with letterCase "lower"
+  Then Displayed Symbol shows "a" alongside its illustration and accented Displayed Word "abeja" (D23, D25)
+  When Child performs play phoneme
+  Then Browser Audio plays human-recorded clip "a.mp3" (D1, D8, I2)
+  When Child performs play word
+  Then Browser Audio plays human-recorded clip "abeja.mp3" (D5, D8, I2)
+
+@EX-4 @D12 @D24 @I1
+Scenario: Rapid repeated taps cancel active playback and ignore stale callbacks
+  Given Child is in explore and "a.mp3" is currently playing
+  When Child immediately performs play word ("abeja.mp3") and then play phoneme ("a.mp3")
+  Then each new request stops the previous clip before starting the next (D12, I1)
+  And Playback Status reflects only the latest clip, ignoring stale completion or error events (D24, I1)
+```
+
+## 3. Browse the Collection
+
+```gherkin
+@EX-5 @D5 @D20 @D22
+Scenario: Previous and next navigation wraps around within the active Collection and autoplays phonemes
+  Given Child is in explore on "Las vocales" at Card Position 1 of 5 ("a") and Session is unmuted
+  When Child performs navigate card previous
+  Then the active Sound Card wraps to "u" at Card Position 5 of 5 (D20)
+  And play phoneme starts "u.mp3" automatically (D22)
+  When Child performs navigate card next
+  Then the active Sound Card wraps to "a" at Card Position 1 of 5 (D20)
+  And play phoneme starts "a.mp3" automatically (D22)
+
+@EX-6 @D21 @D22
+Scenario: Horizontal swipe navigates cards without triggering an underlying tap
+  Given Child is in explore on "Las vocales" at Card Position 1 of 5 ("a")
+  When Child swipes horizontally left across the canvas past the swipe threshold
+  Then navigate card advances to "e" at Card Position 2 of 5 and plays "e.mp3" without triggering the card underneath (D21, D22)
+  When Child swipes horizontally right across the canvas past the swipe threshold
+  Then navigate card returns to "a" at Card Position 1 of 5 and plays "a.mp3" (D21, D22)
+
+@EX-6 @D21
+Scenario: Short or mostly vertical touches remain normal taps
+  Given Child is in explore on Sound Card "a"
+  When Child touches the symbol with minor jitter below the swipe threshold or drags mostly vertically
+  Then Card Position does not change and normal tap behavior applies (D21)
+```
+
+## 4. Switch Collection
+
+```gherkin
+@EX-7 @D4 @D12 @D22
+Scenario: Direct card selection in the menu stops audio, jumps to the card, and autoplays its phoneme
+  Given Child is in explore on "Las vocales" card "a" while "abeja.mp3" is playing and Session is unmuted
+  When Family Member performs navigate card directly to "o"
+  Then "abeja.mp3" stops immediately (D12, I1)
+  And active Sound Card becomes "o" at Card Position 4 of 5 and plays "o.mp3" automatically (D22)
+
+@EX-8 @D1 @D4 @D12 @D22 @I2
+Scenario: Switching Collection resets to card 1 and autoplays its isolated phoneme
+  Given Child is in explore on "Las vocales" card "o" while audio is playing and Session is unmuted
+  When Family Member performs switch collection to "Primeras consonantes"
+  Then prior audio stops immediately (D12, I1)
+  And active Collection is "Primeras consonantes" at Card Position 1 of 4 ("m")
+  And play phoneme starts human-recorded phoneme "m.mp3" ("mmm", not letter name "eme") automatically (D1, D4, D22, I2)
+```
+
+## 5. Handle interruptions and audio failures
+
+```gherkin
+@EX-9 @D12 @D17 @I1
+Scenario: Muting suppresses autoplay while direct taps unmute and play
+  Given Child is in explore on "Las vocales" card "a"
+  When Family Member performs toggle mute to mute the Session
+  Then any playing audio stops immediately (D12, I1)
+  When Child performs navigate card next to "e"
+  Then active Sound Card is "e" and no audio plays automatically (D17)
+  When Child directly performs play phoneme on "e"
+  Then Session automatically unmutes and plays "e.mp3" (D17)
+
+@EX-10 @D12 @I1
+Scenario: Opening the menu or backgrounding the page immediately stops audio
+  Given Child is in explore and "abeja.mp3" is playing
+  When the menu opens or Page Visibility becomes hidden
+  Then stop audio halts playback immediately and Playback Status becomes idle (D12, I1)
+
+@EX-11 @D16 @D24
+Scenario: Browser Audio failure shows a calm non-blocking retry message and recovers cleanly
+  Given Child is in explore on Sound Card "a" and Browser Audio fails the next playback
+  When Child performs play phoneme
+  Then Playback Status becomes unavailable and the Spanish retry message is shown (D16, D24)
+  And Sound Card exploration and navigation remain usable (D24)
+  When Browser Audio recovers and Child retries play phoneme or navigates to "e"
+  Then the retry message clears and playback succeeds (D24)
+
+@EX-12 @D3 @D11 @I3
+Scenario: Blocked Local Storage falls back silently to lowercase
+  Given Local Storage throws on read and write for key "abecedario-letter-case"
+  When Child opens the app and enters explore
+  Then Preference letterCase defaults silently to "lower" with no error shown (D3, D11, I3)
+```

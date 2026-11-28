@@ -1,0 +1,242 @@
+# El abecedario de Penélope Requirements
+
+What is true however El abecedario de Penélope is used: terminology, rules, invariants (I#), decisions (D#) and open
+questions (U#). One numbering covers every journey; a new decision, question or invariant takes the next number,
+whichever journey raised it. Everything here says what's true now; git keeps how it got there (`git log --grep D7`).
+Ids never move: a number is never reused, a resolved question points to its decision under
+[Resolved questions](#resolved-questions), and a withdrawn decision keeps its heading as one line.
+
+What each journey's users can do and see is in its acceptance criteria, which cite these rules:
+
+- **Explore Sound Cards:** Child enters via the tap-to-enter screen and explores Sound Cards, human-recorded phonemes, and example words across Collections ([acceptance criteria](docs/journeys/explore-sound-cards/acceptance-criteria.md)).
+
+## Sources
+
+Where the context came from: briefs, documents, designs, tickets, code, people. Re-read them before deciding
+something they cover.
+
+- [README](README.md): existing app documentation, experience overview, human-recorded audio spec, and deployment notes (read 2026-11-27).
+- [Existing codebase](src/): React + TypeScript + Vite implementation (`src/content/letters.ts`, `src/domain/listening.ts`, `src/audio/player.ts`, `src/App.tsx`, `src/components/`, `scripts/audio-sources/recording.json`) (read 2026-11-27).
+- [ABC Mágico Abecedario (App Store, Preschool University)](https://apps.apple.com/us/app/abc-m%C3%A1gico-abecedario/id418049164): loose inspiration (Montessori-influenced Spanish phonics iPad app; outdated UX to improve upon) (checked 2026-11-27).
+
+## Terminology
+
+The vocabulary. Documents, code and harness commands use these words and no others; a new word, or a change to one,
+is a decision. Each entry cites the decisions behind it. An entry marked *(proposed)* was inferred, not confirmed. A
+noun marked *(derived)* is computed from others, never stored, and its entry says how.
+
+### Actors
+
+- **Child:** a toddler (~1.5–4 years) exploring Sound Cards, illustrations, and spoken phonemes or playing the listening activity (D2, D7, D13).
+- **Family Member:** an adult (parent or caregiver) who switches Activities or Collections, toggles mute, unlocks family preferences, or co-plays with a Child (D2, D7, D13).
+
+### Nouns
+
+- **Sound Card:** one teachable Spanish phonics unit holding a written symbol (a single letter like `a` or `ñ`, a digraph like `ch`/`ll`/`rr`, or a sound variant of a context-dependent letter), its human-recorded phoneme clip, an example word, its human-recorded word clip, an illustration, and visual palette (D1, D8, D9, D13).
+- **Collection:** an ordered, named group of at least two Sound Cards introduced together, such as *Las vocales* or *Primeras consonantes* (D4, D13).
+- **Activity:** the active learning mode — either `explore` (*Explorar*) or `listen` (*Escuchar y encontrar*) (D5, D13).
+- **Listening Round:** one turn of *Escuchar y encontrar* containing a target Sound Card, two distinct choice Sound Cards (including the target), and an answer state (`waiting` | `again` | `found`) (D5, D13).
+- **Session:** ephemeral in-memory runtime state for the current page load: active Activity, active Collection, current Sound Card index, mute flag, active Listening Round, opening-screen visibility, and family-gate open/unlocked state (D11, D13).
+- **Preference:** persisted local browser configuration; currently only `letterCase` (`lower` | `upper`, defaulting to `lower`) (D11, D13).
+- **Displayed Symbol** *(derived)*: the visual text rendered for a Sound Card's written symbol, derived from the Sound Card and the current `letterCase` using Spanish (`es`) casing rules (D11, D13, D23, D25).
+- **Displayed Word** *(derived)*: the visual text rendered for a Sound Card's example word, derived from the Sound Card and the current `letterCase` using Spanish (`es`) casing rules (D11, D23, D25).
+- **Playback Status** *(derived)*: the audio adapter's current state (`idle` | `playing` | `unavailable`), observed from Browser Audio rather than stored (D12, D13).
+- **Card Position** *(derived)*: the 1-based position of the current Sound Card within the active Collection (`index + 1` of `collection.length`) (D13).
+
+### Verbs
+
+- **enter app:** dismiss the opening screen via an explicit user gesture, unlocking Browser Audio and starting *Explorar* on the active Collection's first Sound Card (D14, D18).
+- **play phoneme:** play a Sound Card's human-recorded phoneme clip, stopping any active clip first (D1, D8, D12, D14).
+- **play word:** play a Sound Card's human-recorded example-word clip, stopping any active clip first (D5, D8, D12).
+- **stop audio:** immediately halt any currently playing audio clip (D12).
+- **navigate card:** move to the next, previous, or a directly chosen Sound Card within the active Collection (D5, D14).
+- **switch activity:** change the Session's active Activity between `explore` and `listen`, stopping audio and resetting round state (D5, D12).
+- **switch collection:** change the Session's active Collection, stopping audio and resetting position and round state (D4, D12).
+- **start round:** generate a new Listening Round from the active Collection without repeating the previous target Sound Card (D5, D14).
+- **choose card:** select one of the two Sound Cards in a Listening Round, either confirming a match (playing the word) or gently repeating the target phoneme (D5, D12).
+- **toggle mute:** mute or unmute audio output for the current Session (D11, D12, D17).
+- **unlock family settings:** complete the 2-second press-and-hold adult gate to access family preferences (D12).
+- **set letter case:** change and persist the `letterCase` Preference (`lower` or `upper`) (D11).
+
+## External Systems
+
+Everything outside the system that it talks to, time included. Each is mocked in `src/integrations/<system>/` for the
+domain harness. When a system computes a value for us, its rule for it is recorded here, as that system's, not as a D#.
+
+| System | What we need from it | Source |
+|---|---|---|
+| Browser Audio | play a bundled MP3 clip, stop playback, report `idle` / `playing` / `unavailable` status, and enforce platform audio-unlock rules | D8, D12, D14, D16, D18 |
+| Local Storage | read and write the persisted `letterCase` Preference; may throw or be unavailable in private browsing | D3, D11 |
+| Clock | measure elapsed time for the 2-second adult-gate hold | D12 |
+| Randomness | supply mockable random numbers for selecting a Listening Round's target, distractor, and choice order | D5 |
+| Page Visibility & Media Preferences | notify when the page becomes hidden (to stop audio) and report `prefers-reduced-motion` | D12, D16 |
+| Service Worker Cache | precache and serve bundled static assets (HTML, JS, CSS, fonts, SVGs, MP3s) offline | D10 |
+| GitHub Pages | host the static production bundle at `abecedario.zach.dev` | D6 |
+
+## Functional Requirements
+
+### Content & Audio
+- Every Sound Card plays an isolated human-recorded Latin American Spanish phoneme and a human-recorded example word, never letter names or synthesized speech (D1, D8, D9, I2).
+- Learning content is organized into small, staged Collections starting with unambiguous vowels (`a, e, i, o, u`) and simple consonants (`m, p, s, l`), expanding up to the full Spanish alphabet including `ñ`, digraphs (`ch`, `ll`, `rr`), and context-dependent letters (`c`, `g`, `r`, `h`) (D4, D9, U1).
+- At most one audio clip plays at a time; navigating, opening menus or settings, muting, or backgrounding the page stops playback immediately (D12, I1).
+- When unmuted, every new Sound Card in *Explorar* and every new Listening Round in *Escuchar y encontrar* automatically plays its target phoneme (D14).
+- Muting suppresses automatic playback on view changes, while directly tapping a Sound Card's symbol, illustration, or replay button unmutes the Session and plays the clip (D17).
+
+### Opening & Activities
+- Opening the app presents a tap-to-enter screen ("Entrar") that requires an explicit user gesture to unlock Browser Audio before entering *Explorar* (D14, D18, I7).
+- In *Explorar*, a Child can tap a Sound Card's symbol to hear its phoneme, tap its illustration to hear its example word, and navigate across the active Collection (D5, D14).
+- In *Escuchar y encontrar*, a Child hears a target phoneme and chooses between two distinct Sound Cards from the active Collection, with no consecutive repeated target, no scores, no timers, no punitive feedback, and no forced auto-advance (D2, D5, D12, I4, U2).
+
+### Family Controls & Persistence
+- A Family Member can switch Activities, switch Collections, jump directly to a Sound Card, toggle mute, or open family settings from the collapsible menu (D5, D7, D12).
+- Family preferences are gated behind a 2-second press-and-hold adult guard supporting touch, pointer, and keyboard (D12, I5).
+- Only `letterCase` (defaulting to lowercase) persists in browser Local Storage under an `abecedario`-scoped key (retiring legacy `semilla` identifiers); mute, active Activity, and active Collection reset on reload (D3, D11).
+
+## Non-Functional Requirements
+
+- **Privacy & Zero External Runtime Dependencies:** Zero accounts, ads, analytics, cookies, or third-party runtime network requests; unavailable or blocked Local Storage never prevents use (D11, I3).
+- **Language:** All child-facing content and UI copy, as well as family-facing controls, are in Spanish (D15, I6).
+- **Audio Provenance:** Every shipped audio clip is human-recorded in natural Latin American Spanish and pinned by checksum to its source recipe; educator review is optional rather than a release gate (D8, I2).
+- **Offline & Hosting:** Deployed statically on GitHub Pages at `abecedario.zach.dev` as an offline-capable PWA (service worker + web app manifest) with all fonts, illustrations, and audio bundled; domain logic and assets remain portable for a future native iPad app (D6, D10).
+- **Devices, Ergonomics & Accessibility:** Full-viewport, scroll-free canvas in portrait and landscape across iPad, iPhone, and desktop; touch, keyboard, and screen-reader accessible (WCAG AA); respects `prefers-reduced-motion`; targets iPadOS/Safari 17+ and current Chromium; shows a non-blocking retry message when user-triggered playback fails (D16).
+
+## Invariants
+
+Statements that must always be true, however the system is used, in whatever order things happen, and whatever data
+the outside world sends.
+
+**Status:** *Decided* invariants follow from a decision or requirement (the source column), or were confirmed
+directly. *Proposed* ones were inferred while building and need confirming. *Placeholder* ones describe a stand-in
+for an undecided rule and will change with it.
+
+| # | Invariant | Source | Status |
+|---|---|---|---|
+| I1 | At most one audio clip plays at any time; navigating, opening the menu or family dialog, muting, or backgrounding the page stops playback immediately. | D12 | Decided |
+| I2 | Every shipped audio clip is a human recording; no synthesized speech, TTS, or generated tone is ever played. | D8 | Decided |
+| I3 | The runtime app makes zero third-party network requests and collects no personal data; only `letterCase` may be written to local storage, and unavailable/blocked storage never prevents use. | D11 | Decided |
+| I4 | No activity displays scores, streaks, countdown timers, or punitive failure feedback, and no round auto-advances without user action. | D2, D12 | Decided |
+| I5 | Family preferences are inaccessible until the 2-second press-and-hold adult gate completes. | D12 | Decided |
+| I6 | All child-facing content and UI copy are in Spanish. | D15 | Decided |
+| I7 | Entering the main activity from the opening screen requires an explicit user gesture so browser audio is unlocked before initial autoplay. | D14, D18 | Decided |
+
+## Not Yet in Scope
+
+- **Native iPad / iOS app** (Capacitor, React Native, or SwiftUI): deferred until after the web app is established; domain logic and assets remain platform-independent (D6).
+- **Additional activities** (letter tracing, syllable/word blending, matching/memory games): deferred in favor of *Explorar* and *Escuchar y encontrar* (D5).
+- **Bilingual / English family controls:** menu and *Para familias* UI remain Spanish-only for now (D15).
+
+## Decision Log
+
+### D1. Phoneme-first letter audio
+
+- **Decided (2026-11-27):** Letter audio teaches isolated spoken Spanish **phonemes** (e.g., `mmm`, `p`, `sss`, `lll`), never letter names (`eme`, `pe`, `ese`, `ele`). Both *Explorar* and *Escuchar y encontrar* use these human-recorded phonemes.
+
+### D2. Calm, pressure-free toddler Spanish phonics
+
+- **Decided (2026-11-27):** The primary audience is toddlers (~1.5–4 years) and their Spanish-speaking or bilingual families. The system supports calm, pressure-free Spanish phonics exploration and listening recognition with zero gamification, scores, streaks, or timers.
+
+### D3. Retire legacy `semilla` identifiers
+
+- **Decided (2026-11-27):** Legacy working-name identifiers (such as the `semilla-letter-case` localStorage key) are retired in favor of `abecedario`-scoped identifiers (`abecedario-letter-case`) matching the canonical product name *El abecedario de Penélope*.
+
+### D4. Staged Spanish alphabet collections
+
+- **Decided (2026-11-27):** Learning content expands in small, staged collections up to the full Spanish alphabet (including `ñ` and explicit handling of context-dependent letters like `c`, `g`, `r`, `h` and digraphs `ch`, `ll`, `rr`), starting with vowels and simple consonants rather than exposing every letter at once.
+
+### D5. Core learning activities
+
+- **Decided (2026-11-27):** The system provides two learning activities: *Explorar* (tap a Sound Card to hear its phoneme, tap its illustration to hear its example word, and browse within a collection) and *Escuchar y encontrar* (hear a target phoneme and choose the matching Sound Card without scores, timers, or punishment). Other activities (tracing, blending, matching) are out of scope for now.
+
+### D6. Web-first on GitHub Pages (`abecedario.zach.dev`)
+
+- **Decided (2026-11-27):** The system ships first as a static web app hosted on GitHub Pages at the custom domain `abecedario.zach.dev`. A native iPad app is deferred to a later phase, while keeping domain logic and assets portable.
+
+### D7. Runtime actors (Child and Family Member)
+
+- **Decided (2026-11-27):** The system has two runtime actors: **Child** (a toddler exploring and listening) and **Family Member** (an adult configuring preferences, switching collections or activities, or co-playing). Offline recording and content curation are build-time workflows, not runtime actors.
+
+### D8. Human-recorded Latin American Spanish audio only
+
+- **Decided (2026-11-27):** All phoneme and word clips are human-recorded in natural Latin American Spanish (seseo/yeísmo); synthesized voices, TTS, and generated tones are never used. Formal review by an early-childhood Spanish educator is helpful but not a hard release gate.
+
+### D9. Flexible sound-unit content model
+
+- **Decided (2026-11-27):** The core content unit can represent a single letter (`a`, `m`, `ñ`), a digraph (`ch`, `ll`, `rr`), or a specific sound variant of a context-dependent letter (such as hard vs. soft `c`). Exact pedagogical grouping and ordering of context-dependent letters and digraphs is deferred to collection design (U1).
+
+### D10. Offline PWA support on GitHub Pages
+
+- **Decided (2026-11-27):** The static web app hosted at `abecedario.zach.dev` includes PWA offline support (service worker and web app manifest) so bundled fonts, illustrations, and audio work reliably without network connectivity once loaded.
+
+### D11. Minimal local persistence and zero data collection
+
+- **Decided (2026-11-27):** Only `letterCase` (defaulting to lowercase) persists in browser `localStorage`; mute state, active Activity, and active Collection reset to defaults on page load. The system has no accounts, analytics, cookies, ads, or third-party runtime network requests.
+
+### D12. Calm, single-channel, adult-gated interaction rules
+
+- **Decided (2026-11-27):** Audio is strictly single-channel (at most one clip plays at a time; navigation, opening menus/settings, muting, or backgrounding stops playback immediately). Family preferences are protected behind a 2-second press-and-hold adult gate supporting touch, pointer, and keyboard. No activity uses timers, scores, streaks, failure buzzers, or forced auto-advance.
+
+### D13. Canonical domain vocabulary
+
+- **Decided (2026-11-27):** The teachable phonics unit is named **Sound Card** (covering single letters, digraphs, and context-dependent sound variants). Stored/session nouns are **Sound Card**, **Collection**, **Activity**, **Listening Round**, **Session**, and **Preference**; derived nouns are **Displayed Symbol**, **Displayed Word** (D25), **Playback Status**, and **Card Position**.
+
+### D14. Autoplay phoneme on every new view
+
+- **Decided (2026-11-27):** Whenever a new Sound Card appears in *Explorar* or a new Listening Round starts in *Escuchar y encontrar*, the app automatically plays the target phoneme when unmuted (subject to browser audio-unlock rules).
+
+### D15. Spanish-only interface
+
+- **Decided (2026-11-27):** All child-facing content and UI copy, as well as family-facing controls (menu and *Para familias*), are in Spanish. Bilingual or English family UI is deferred.
+
+### D16. Device, accessibility, and resilience baseline
+
+- **Decided (2026-11-27):** The app renders a full-viewport, scroll-free canvas in portrait and landscape across iPad, iPhone, and desktop; supports touch, keyboard, and screen readers (WCAG AA); respects `prefers-reduced-motion`; targets modern browsers (iPadOS/Safari 17+ and current Chromium); and displays a non-blocking retry message when user-triggered audio playback fails.
+
+### D17. Direct tap unmutes; mute suppresses autoplay
+
+- **Decided (2026-11-27):** While a Session is muted, automatic phoneme playback on view changes is suppressed. Directly tapping a Sound Card's symbol, illustration, or replay button automatically unmutes the Session and plays the clip so a Child never hits a silent dead end.
+
+### D18. Tap-to-enter opening screen unlocks browser audio
+
+- **Decided (2026-11-27):** The opening screen requires an explicit single tap/activation ("Entrar") before entering *Explorar*, guaranteeing that Browser Audio is unlocked by a user gesture before the first Sound Card appears and autoplays its phoneme (D14).
+
+### D19. Tap-anywhere opening screen with clear "Entrar" button
+
+- **Decided (2026-11-27):** The opening screen displays a clear "Entrar" button and allows tapping anywhere on the screen (or activating via keyboard) to enter *Explorar* immediately—even while the opening animation is still playing—unlocking Browser Audio and landing on the first Sound Card with its phoneme autoplaying (D14, D18, I7).
+
+### D20. Wrap-around Collection browsing
+
+- **Decided (2026-11-27):** Navigating forward past the last Sound Card of a Collection wraps to the first Sound Card, and navigating backward before the first Sound Card wraps to the last Sound Card.
+
+### D21. Horizontal swipe navigation in Explorar
+
+- **Decided (2026-11-27):** In addition to previous/next arrows and direct selection in the menu, *Explorar* supports horizontal swipe gestures on the canvas to navigate Sound Cards (swipe left for next, swipe right for previous). A mostly-horizontal gesture past ~48px navigates without triggering a tap on the card underneath; shorter or vertical touches remain normal taps.
+
+### D22. Autoplay on every Explorar card presentation
+
+- **Decided (2026-11-27):** Whenever *Explorar* presents a Sound Card while unmuted—on initial entry, arrow or swipe navigation, direct menu jump, switching Collection, or returning from *Escuchar y encontrar*—its phoneme autoplays (D14, D17).
+
+### D23. Sound Card visual presentation
+
+- **Decided (2026-11-27):** In *Explorar*, each Sound Card displays its large `Displayed Symbol`, its illustration, and its `Displayed Word` underneath with the initial symbol highlighted in the card's accent color, both formatted with the active `letterCase` using Spanish (`es`) locale rules (D25).
+
+### D24. Rapid-tap cancellation and non-blocking audio error recovery
+
+- **Decided (2026-11-27):** Rapid repeated taps cancel any in-flight or playing clip and restart playback cleanly from the beginning while ignoring stale ended or error callbacks (I1). If Browser Audio fails to play a clip, the app displays a calm, non-blocking Spanish retry message while keeping exploration and navigation usable, and clears the message on the next successful playback or navigation (D16).
+
+### D25. Separate Displayed Word derived noun
+
+- **Decided (2026-11-27):** **Displayed Word** *(derived)* represents a Sound Card's example word formatted with the active `letterCase` using Spanish (`es`) locale rules (D11, D23), and **Displayed Symbol** *(derived)* is narrowed to the Sound Card's written symbol only (D13, D23).
+
+## Undecided Questions
+
+| # | Question | Meanwhile |
+|---|---|---|
+| U1 | How should context-dependent Spanish letters (`c`, `g`, `r`, `h`, `y`) and digraphs (`ch`, `ll`, `rr`) be split, labeled, and ordered into staged collections? | Keep the first two unambiguous collections (`Las vocales`: `a e i o u`, `Primeras consonantes`: `m p s l`). |
+| U2 | In `listen-and-find`, now that a new Listening Round autoplays the target phoneme (D14), are choice cards immediately tappable on round entry or gated until playback starts/finishes? | Choice cards are immediately tappable as soon as the round appears, and the speaker button replays the target phoneme. |
+
+### Resolved questions
+
+Pointers only, so an old reference to a U# still leads somewhere. The decision says what was decided.
+
+| # | Resolved by |
+|---|---|

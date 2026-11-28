@@ -1,0 +1,69 @@
+# Explore Sound Cards: Plan
+
+How the journey is built, slice by slice. What it must do is in its
+[acceptance criteria](acceptance-criteria.md); decisions (D#) and questions (U#) are in
+[`REQUIREMENTS.md`](../../../REQUIREMENTS.md).
+
+## Sources
+
+The designs, flows, tickets and documents behind this journey, from its design session.
+
+- [REQUIREMENTS.md](../../../REQUIREMENTS.md): system-wide rules, Terminology, D1–D24, I1–I7, U1.
+- [Existing web app](../../../src/App.tsx): current Explore UI, [TitleScreen](../../../src/components/TitleScreen.tsx), [ActivityMenu](../../../src/components/ActivityMenu.tsx), [letters.ts](../../../src/content/letters.ts), and [player.ts](../../../src/audio/player.ts).
+- [Multi-source audio recipe](../../../scripts/audio-sources/recording.json): verified human-recorded vowel, word, and isolated consonant phoneme clips (`m`, `p`, `s`, `l`).
+
+## Shape
+
+A Child opens El abecedario de Penélope onto a calm tap-to-enter opening screen ("Entrar"). Tapping anywhere (or
+activating via keyboard) unlocks Browser Audio and enters *Explorar* on Card Position 1 of *Las vocales* (`a`),
+autoplaying its human-recorded phoneme. The Child taps the Displayed Symbol to hear its phoneme, taps the illustration
+to hear its example word, and browses within the active Collection using wrap-around previous/next arrows or horizontal
+left/right swipes on the canvas, hearing each newly shown Sound Card's phoneme automatically when unmuted. A Family
+Member (or Child via the menu) can jump directly to a Sound Card, switch to *Primeras consonantes* (`m, p, s, l`), or
+toggle mute. Interruptions (menu open, page hidden, mute) stop audio immediately, direct taps unmute, Browser Audio
+failures show a calm non-blocking Spanish retry message, and blocked Local Storage falls back silently to lowercase.
+
+## Contexts, verbs and queries
+
+Where this journey lives in the code. Each noun is a type in the context's `nouns.ts`. Each verb is a function in its
+`verbs.ts`, and each derived noun a function in its `queries.ts`, each with a harness command of the same name.
+
+| Context | Nouns | Verbs | Queries | Harness commands |
+|---|---|---|---|---|
+| `src/explore/` | `SoundCard`, `Collection`, `ExploreSession`, `Preference` | `enterApp`, `playPhoneme`, `playWord`, `stopAudio`, `navigateCard`, `switchCollection`, `toggleMute` | `displayedSymbol`, `displayedWord`, `cardPosition`, `playbackStatus` | `enter-app`, `play-phoneme`, `play-word`, `stop-audio`, `navigate-card`, `switch-collection`, `toggle-mute`, `card-status` |
+
+## External systems
+
+Every system outside ours is mocked in `src/integrations/<system>/`; world commands make it do what the journey needs.
+
+| System | What we need from it | World commands |
+|---|---|---|
+| `browser-audio` | track audio unlock state, play/stop a single clip at a time, report `idle` / `playing` / `unavailable`, simulate clip end or failure | `audio finish`, `audio fail-next`, `audio status` |
+| `local-storage` | read and write `abecedario-letter-case`; simulate blocked/throwing storage | `storage set-case <lower\|upper>`, `storage block`, `storage unblock` |
+| `page-visibility` | signal when the page becomes hidden to stop playback | `page hide`, `page show` |
+| `clock` | deterministic time (shared harness world mock) | `clock`, `clock advance <duration>`, `clock set <time>` |
+
+## Slices
+
+Each slice is one capability, wired through every part of the system (domain core, ports, mocks, harness commands,
+scenario, and React UI + Playwright alignment). The first is the **tracer bullet**: the narrowest path a user would
+recognize, and nothing else.
+
+### Done
+
+1. **01-enter-and-hear (tracer bullet).** Tap-to-enter opening screen unlocking Browser Audio, entering *Explorar* on *Las vocales* card 1 (`a`) with initial phoneme autoplay, playing phoneme & example word, single-channel cancellation, and `Sound Card` domain core. Covers EX-1 to EX-4.
+   (`scenarios/explore-sound-cards/01-enter-and-hear.txt`)
+2. **02-browse-and-swipe.** Wrap-around previous/next card navigation, `Card Position`, horizontal left/right swipe gestures with tap suppression, autoplay on every presented card, and pre-entry `navigate-card` refusal. Covers EX-2, EX-5, EX-6.
+   (`scenarios/explore-sound-cards/02-browse-and-swipe.txt`)
+3. **03-switch-collection.** Direct Sound Card jump in the menu and switching between *Las vocales* and *Primeras consonantes* with audio stop, position reset, and isolated phoneme autoplay (including returning from *Escuchar y encontrar* per `D22`). Covers EX-7, EX-8.
+   (`scenarios/explore-sound-cards/03-switch-collection.txt`)
+4. **04-interruptions-and-recovery.** Mute suppressing autoplay while direct taps unmute, menu-open and page-hidden audio stop, non-blocking Browser Audio retry recovery, and blocked Local Storage fallback using `abecedario-letter-case`. Covers EX-9 to EX-12.
+   (`scenarios/explore-sound-cards/04-interruptions-and-recovery.txt`)
+
+### Next
+
+*(All planned slices for `explore-sound-cards` are Done.)*
+
+## Deferred
+
+- **Additional Spanish alphabet Collections beyond *Las vocales* (`a e i o u`) and *Primeras consonantes* (`m p s l`)** — including remaining consonants, `ñ`, digraphs (`ch`, `ll`, `rr`), and context-dependent letters (`c`, `g`, `r`, `h`, `y`): waits on `U1` (pedagogical grouping, labeling, and ordering) plus matching human recordings and illustrations.
