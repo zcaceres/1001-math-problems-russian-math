@@ -25,6 +25,11 @@ async function unlockFamilies(page: Page) {
   await page.keyboard.up('Space')
 }
 
+async function enterApp(page: Page) {
+  await page.getByRole('button', { name: 'Entrar al abecedario' }).click()
+  await expect(page.locator('.title-screen')).toHaveCount(0)
+}
+
 test.beforeEach(async ({ page }) => {
   // Observe real media playback; do not mock audio or bypass autoplay policies.
   await page.addInitScript(() => {
@@ -37,7 +42,7 @@ test.beforeEach(async ({ page }) => {
     }
   })
   await page.goto('/')
-  await expect(page.locator('.title-screen')).toHaveCount(0)
+  await enterApp(page)
 })
 
 test('opens with only the core interaction, navigation and a collapsed menu', async ({ page }) => {
@@ -51,7 +56,7 @@ test('opens with only the core interaction, navigation and a collapsed menu', as
   await expect(page.getByRole('img', { name: 'abeja', exact: true })).toBeVisible()
   await expect.poll(() => page.locator('img').evaluateAll((images: HTMLImageElement[]) => images.every((image) => image.complete && image.naturalWidth > 0))).toBe(true)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
-  expect(await page.evaluate(() => sessionStorage.getItem('last-audio'))).toBeNull()
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/a.mp3')
 })
 
 test('plays separate human letter and word recordings on deliberate taps', async ({ page }) => {
@@ -68,17 +73,28 @@ test('navigates both ways and changes the letter collection', async ({ page }) =
   await page.getByRole('button', { name: 'Letra anterior' }).click()
   await page.getByRole('button', { name: 'Letra anterior' }).click()
   await expect(page.getByRole('img', { name: 'uvas', exact: true })).toBeVisible()
+  await page.evaluate(() => sessionStorage.removeItem('last-audio'))
   await selectMenuOption(page, 'Primeras consonantes')
   await expect(page.getByRole('img', { name: 'Letra 1 de 4' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Escuchar la letra m', exact: true })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/m.mp3')
+  await page.evaluate(() => sessionStorage.removeItem('last-audio'))
   await selectMenuOption(page, 'Explorar s, sol')
   await expect(page.getByRole('img', { name: 'sol', exact: true })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/s.mp3')
+  await page.evaluate(() => sessionStorage.removeItem('last-audio'))
   await selectMenuOption(page, 'Las vocales')
   await expect(page.getByRole('button', { name: 'Escuchar la letra a', exact: true })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/a.mp3')
+  await selectMenuOption(page, 'Escuchar y encontrar')
+  await page.evaluate(() => sessionStorage.removeItem('last-audio'))
+  await selectMenuOption(page, 'Explorar')
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/a.mp3')
 })
 
 test('mute stops audio and an explicit listen action restores it', async ({ page }) => {
   await selectMenuOption(page, 'Silenciar sonido')
+  await page.evaluate(() => sessionStorage.removeItem('last-audio'))
   await openMenu(page)
   await expect(page.getByRole('button', { name: 'Activar sonido' })).toBeVisible()
   await page.getByRole('button', { name: 'Cerrar menú' }).click()
@@ -94,6 +110,7 @@ test('listening activity allows retry and advances without scores or timers', as
   await selectMenuOption(page, 'Escuchar y encontrar')
   await expect(page.locator('.choice-card')).toHaveCount(2)
   await expect(page.locator('.choice-card').first()).toHaveAttribute('aria-disabled', 'true')
+  await page.evaluate(() => sessionStorage.removeItem('last-audio'))
   await page.getByRole('button', { name: 'Escuchar la letra que buscamos' }).click()
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toMatch(/\/audio\/[aeiou]\.mp3$/)
   const target = await page.evaluate(() => sessionStorage.getItem('last-audio')!.match(/\/([aeiou])\.mp3$/)![1])
@@ -106,8 +123,10 @@ test('listening activity allows retry and advances without scores or timers', as
   await page.getByRole('button', { name: 'Otro sonido' }).click()
   await expect(page.locator('.found-check')).toHaveCount(0)
   await expect(page.locator('.listen-content [aria-live]')).toHaveText('Primero, toca para escuchar')
+  await page.evaluate(() => sessionStorage.removeItem('last-audio'))
   await page.getByRole('button', { name: 'Escuchar la letra que buscamos' }).click()
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).not.toContain(`/audio/${target}.mp3`)
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toMatch(/\/audio\/[aeiou]\.mp3$/)
+  expect(await page.evaluate(() => sessionStorage.getItem('last-audio'))).not.toContain(`/audio/${target}.mp3`)
 })
 
 test('family controls require a hold and preserve case preferences', async ({ page }) => {
@@ -122,8 +141,10 @@ test('family controls require a hold and preserve case preferences', async ({ pa
   await page.getByRole('button', { name: 'Volver a descubrir' }).click()
   await expect(page.locator('.hero-letter')).toHaveText('A')
   await expect(page.getByRole('button', { name: 'Menú de actividades' })).toBeFocused()
+  expect(await page.evaluate(() => localStorage.getItem('abecedario-letter-case'))).toBe('upper')
+  expect(await page.evaluate(() => localStorage.getItem('semilla-letter-case'))).toBeNull()
   await page.reload()
-  await expect(page.locator('.title-screen')).toHaveCount(0)
+  await enterApp(page)
   await expect(page.locator('.hero-letter')).toHaveText('A')
   await selectMenuOption(page, 'Para familias')
   await expect(page.getByRole('heading', { name: 'Un espacio para familias.' })).toBeVisible()
@@ -139,6 +160,16 @@ test('shows a retryable message when audio cannot load', async ({ page }) => {
   await page.unroute('**/audio/a.mp3')
   await page.getByRole('button', { name: 'Escuchar la letra a', exact: true }).click()
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/a.mp3')
+  await expect(page.getByRole('status')).not.toContainText('No pudimos')
+
+  // Navigating to another Sound Card also clears an audio error banner (EX-11, D24)
+  await page.route('**/audio/a.mp3', (route) => route.abort())
+  await page.getByRole('button', { name: 'Escuchar la letra a', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('No pudimos reproducir')
+  await page.unroute('**/audio/a.mp3')
+  await page.getByRole('button', { name: 'Letra siguiente' }).click()
+  await expect(page.locator('.hero-letter')).toHaveText('e')
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/e.mp3')
   await expect(page.getByRole('status')).not.toContainText('No pudimos')
 })
 
@@ -170,7 +201,7 @@ test('remains usable when preference storage is unavailable', async ({ page }) =
     Object.defineProperty(window, 'localStorage', { get() { throw new Error('Storage is blocked') } })
   })
   await page.reload()
-  await expect(page.locator('.title-screen')).toHaveCount(0)
+  await enterApp(page)
   await expect(page.locator('.hero-letter')).toHaveText('a')
   await unlockFamilies(page)
   await page.getByRole('button', { name: /ABC Mayúsculas/ }).click()
@@ -263,4 +294,43 @@ test('the full Spanish app name fits the menu on narrow screens', async ({ page 
   const close = await page.getByRole('button', { name: 'Cerrar menú' }).boundingBox()
   expect(title!.x + title!.width).toBeLessThanOrEqual(close!.x)
   expect(close!.width).toBeGreaterThanOrEqual(44)
+})
+
+test('horizontal swipes wrap around cards without triggering the card underneath', async ({ page }) => {
+  const drag = async (dx: number, dy: number) => {
+    const box = await page.locator('.picture-panel').boundingBox()
+    expect(box).not.toBeNull()
+    const startX = box!.x + box!.width / 2
+    const startY = box!.y + box!.height / 2
+    await page.mouse.move(startX, startY)
+    await page.mouse.down()
+    await page.mouse.move(startX + dx, startY + dy, { steps: 6 })
+    await page.mouse.up()
+  }
+
+  // Swipe left on picture panel: advances a -> e and plays e.mp3 (never abeja.mp3)
+  await page.evaluate(() => sessionStorage.removeItem('last-audio'))
+  await drag(-100, 8)
+  await expect(page.locator('.hero-letter')).toHaveText('e')
+  await expect(page.getByRole('img', { name: 'Letra 2 de 5' })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/e.mp3')
+
+  // Swipe right returns e -> a and plays a.mp3 (never elefante.mp3)
+  await page.evaluate(() => sessionStorage.removeItem('last-audio'))
+  await drag(100, -8)
+  await expect(page.locator('.hero-letter')).toHaveText('a')
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/a.mp3')
+
+  // Swipe right from first card wraps a -> u (5 of 5)
+  await page.evaluate(() => sessionStorage.removeItem('last-audio'))
+  await drag(100, 0)
+  await expect(page.locator('.hero-letter')).toHaveText('u')
+  await expect(page.getByRole('img', { name: 'Letra 5 de 5' })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/u.mp3')
+
+  // Short jitter and mostly-vertical drags stay on u
+  await drag(-20, 4)
+  await expect(page.locator('.hero-letter')).toHaveText('u')
+  await drag(-50, 110)
+  await expect(page.locator('.hero-letter')).toHaveText('u')
 })

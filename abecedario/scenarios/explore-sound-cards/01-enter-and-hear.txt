@@ -1,0 +1,58 @@
+# Slice 01: Enter and Hear (EX-1 to EX-4)
+
+# Fresh session starts on the opening screen with Browser Audio locked (EX-1, D18, I7)
+> card-status
+opening screen (audio locked)
+
+> audio status
+unlocked: false | status: idle | clip: none
+
+# Time passing never auto-dismisses the opening screen (EX-1, D18, I7)
+> clock advance 5s
+2026-01-05T09:00:05.000Z
+
+> card-status
+opening screen (audio locked)
+
+# Premature Sound Card actions are refused before enter app (EX-2, D18, I7)
+> play-phoneme
+error: enter the app before interacting with Sound Cards
+
+> play-word
+error: enter the app before interacting with Sound Cards
+
+# Child activates the opening screen, unlocking audio and autoplaying card 1 (EX-1, D14, D18, D19, I7)
+> enter-app
+entered explore: Las vocales 1/5 (a — abeja)
+playing phoneme: a.mp3
+
+> audio status
+unlocked: true | status: playing | clip: a.mp3
+
+> card-status
+Las vocales 1/5 | a (abeja) | audio: playing (a.mp3)
+
+# Re-entering when already open is refused (EX-1)
+> enter-app
+error: app is already open
+
+# Rapid tap on illustration stops the phoneme and plays the word (EX-3, EX-4, D5, D12, D24, I1)
+> play-word
+stopped: a.mp3
+playing word: abeja.mp3
+
+# Rapid tap on symbol stops the word and restarts the phoneme (EX-3, EX-4, D1, D12, D24, I1)
+> play-phoneme
+stopped: abeja.mp3
+playing phoneme: a.mp3
+
+# Clip finishes naturally and returns Browser Audio to idle (EX-3)
+> audio finish
+finished: a.mp3 (audio idle)
+
+> card-status
+Las vocales 1/5 | a (abeja) | audio: idle
+
+# Explicit stop when already idle stays calm (D12, I1)
+> stop-audio
+audio idle

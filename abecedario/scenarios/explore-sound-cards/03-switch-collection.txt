@@ -1,0 +1,49 @@
+# Slice 03: Switch Collection (EX-7, EX-8)
+
+# Premature Collection switch is refused before enter app (D18, I7)
+> switch-collection consonants
+error: enter the app before interacting with Sound Cards
+
+# Invalid Collection id is rejected cleanly at the edge
+> switch-collection numbers
+error: usage: switch-collection <vowels|consonants>
+
+# Enter Explorar on Las vocales card 1 (EX-1)
+> enter-app
+entered explore: Las vocales 1/5 (a — abeja)
+playing phoneme: a.mp3
+
+# Play example word, then jump directly to "o": word audio stops and "o.mp3" autoplays (EX-7, D12, D22, I1)
+> play-word
+stopped: a.mp3
+playing word: abeja.mp3
+
+> navigate-card to o
+card: Las vocales 4/5 (o — oso)
+stopped: abeja.mp3
+playing phoneme: o.mp3
+
+# Jumping to a Sound Card outside the active Collection is refused cleanly (EX-7)
+> navigate-card to m
+error: Sound Card "m" is not in collection "Las vocales"
+
+# Switching to Primeras consonantes stops audio, resets to card 1 ("m"), and plays isolated phoneme "m.mp3" (EX-8, D1, D4, D12, D22, I2)
+> switch-collection consonants
+collection: Primeras consonantes 1/4 (m — manzana)
+stopped: o.mp3
+playing phoneme: m.mp3
+
+> card-status
+Primeras consonantes 1/4 | m (manzana) | audio: playing (m.mp3)
+
+# Direct jump inside Primeras consonantes plays "s.mp3" (EX-7, D1, D22)
+> navigate-card to s
+card: Primeras consonantes 3/4 (s — sol)
+stopped: m.mp3
+playing phoneme: s.mp3
+
+# Switching back to Las vocales resets to card 1 ("a") and plays "a.mp3" (EX-8, D22)
+> switch-collection vowels
+collection: Las vocales 1/5 (a — abeja)
+stopped: s.mp3
+playing phoneme: a.mp3

@@ -55,7 +55,7 @@ svg { flex-shrink: 0; }
   border: 0;
 }
 
-/* A quiet, one-time entrance. The activity is already loaded underneath. */
+/* A quiet, tap-to-enter opening screen (D18, D19, I7). */
 .title-screen {
   position: fixed;
   z-index: 10;
@@ -66,10 +66,9 @@ svg { flex-shrink: 0; }
   padding:
     max(24px, env(safe-area-inset-top))
     max(24px, env(safe-area-inset-right))
-    max(24px, env(safe-area-inset-bottom))
+    max(96px, env(safe-area-inset-bottom))
     max(24px, env(safe-area-inset-left));
   background: #f7f7ef;
-  animation: title-depart var(--title-exit-duration) ease-in var(--title-exit-delay) forwards;
 }
 
 .title-composition {
@@ -113,7 +112,7 @@ svg { flex-shrink: 0; }
 .title-letter:nth-child(4n + 3) { color: #b38b4a; }
 .title-letter:nth-child(4n + 4) { color: #7d95a2; }
 
-/* Tapping anywhere skips, without forwarding that tap to a letter underneath. */
+/* Tapping anywhere enters immediately without forwarding that tap to a card underneath (D19). */
 .title-skip {
   position: absolute;
   inset: 0;
@@ -125,21 +124,30 @@ svg { flex-shrink: 0; }
   background: transparent;
 }
 .title-skip:active { transform: none !important; }
-.title-skip:focus-visible { outline: 2px solid #8b9d69; outline-offset: -12px; }
+.title-skip:focus-visible { outline: none; }
 .title-skip > span {
   position: absolute;
-  bottom: max(24px, env(safe-area-inset-bottom));
+  bottom: max(28px, env(safe-area-inset-bottom));
   left: 50%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 1px solid #667952;
+  border-radius: 999px;
+  background: #677a51;
+  color: #fffef7;
+  font-size: 16px;
+  font-weight: 500;
   transform: translateX(-50%);
   white-space: nowrap;
-  color: var(--muted);
-  font-size: 13px;
-  opacity: 0;
+  box-shadow: 0 8px 24px #45513f1c;
+  animation: title-arrive 550ms ease-out 280ms both;
 }
-.title-skip:focus-visible > span { opacity: 1; }
+.title-skip:hover > span { background: #62744e; }
+.title-skip:focus-visible > span { outline: 3px solid #8b9d69; outline-offset: 5px; }
 
 /* The activity owns the viewport. Only the adult popover/dialog can scroll. */
 .app-shell {
@@ -171,7 +179,9 @@ svg { flex-shrink: 0; }
   max-width: 1200px;
   margin: 0 auto;
   animation: enter 200ms ease-out;
+  touch-action: pan-y;
 }
+.explore-content button { touch-action: pan-y; }
 
 .letter-panel,
 .picture-panel {
@@ -432,7 +442,6 @@ svg { flex-shrink: 0; }
 @keyframes title-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes title-grow { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
 @keyframes title-letter-arrive { from { opacity: 0; transform: translateY(16px) rotate(-4deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
-@keyframes title-depart { from { opacity: 1; } to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
