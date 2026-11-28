@@ -61,7 +61,6 @@ export function App() {
   const [playingKey, setPlayingKey] = useState<string>()
   const [round, setRound] = useState<ListeningRound>(() => makeRound(getCollection('vowels')))
   const [answer, setAnswer] = useState<'waiting' | 'again' | 'found'>('waiting')
-  const [hasListened, setHasListened] = useState(false)
   const audio = useMemo(() => new BrowserAudio(), [])
   const menuButton = useRef<HTMLButtonElement>(null)
   const exploreButton = useRef<HTMLButtonElement>(null)
@@ -202,14 +201,16 @@ export function App() {
 
   function changeCollection(next: CollectionId) {
     const nextSoundCardCollection = getSoundCardCollection(next)
+    const nextListeningRound = makeRound(getCollection(next))
     setCollectionId(next)
     setIndex(0)
-    setRound(makeRound(getCollection(next)))
+    setRound(nextListeningRound)
     setAnswer('waiting')
-    setHasListened(false)
     if (mode === 'explore') {
       const result = switchCollection(exploreSession, nextSoundCardCollection)
       if (result.ok) runExploreEffect(result.value)
+    } else if (!muted) {
+      play(nextListeningRound.target.sound)
     } else {
       runExploreEffect(stopAudio(exploreSession))
     }
@@ -220,9 +221,10 @@ export function App() {
     runExploreEffect(stopAudio(exploreSession))
     setMode(next)
     setAnswer('waiting')
-    setHasListened(false)
     if (next === 'listen') {
-      setRound(makeRound(collection))
+      const nextListeningRound = makeRound(collection)
+      setRound(nextListeningRound)
+      if (!muted) play(nextListeningRound.target.sound)
     } else if (!muted) {
       handlePlayPhoneme(card)
     }
@@ -230,13 +232,17 @@ export function App() {
 
   function nextRound() {
     runExploreEffect(stopAudio(exploreSession))
-    setRound(makeRound(collection, round.target.id))
+    const nextListeningRound = makeRound(collection, round.target.id)
+    setRound(nextListeningRound)
     setAnswer('waiting')
-    setHasListened(false)
+    if (!muted) play(nextListeningRound.target.sound)
   }
 
   function choose(choice: Letter) {
-    if (!hasListened || answer === 'found') return
+    if (answer === 'found') {
+      if (choice.id === round.target.id) play(choice.wordAudio)
+      return
+    }
     if (choice.id === round.target.id) {
       setAnswer('found')
       play(choice.wordAudio)
@@ -298,14 +304,14 @@ export function App() {
             </div>
           ) : (
             <div className="listen-content">
-              <button className={`listen-sound ${playing && playingKey === round.target.sound ? 'is-playing' : ''}`} aria-label="Escuchar la letra que buscamos" onClick={() => { setHasListened(true); play(round.target.sound) }}><Icon name="sound" size={44} /></button>
+              <button className={`listen-sound ${playing && playingKey === round.target.sound ? 'is-playing' : ''}`} aria-label="Escuchar la letra que buscamos" onClick={() => play(round.target.sound)}><Icon name="sound" size={44} /></button>
               <div className="listening-choices">
                 {round.choices.map((choice) => (
                   <button
                     key={choice.id}
                     className={`choice-card ${answer === 'found' && choice.id === round.target.id ? 'is-found' : ''}`}
                     aria-label={`Elegir ${displayLetter(choice, letterCase)}`}
-                    aria-disabled={!hasListened || answer === 'found'}
+                    aria-disabled={answer === 'found' && choice.id !== round.target.id}
                     onClick={() => choose(choice)}
                     style={cardStyle(choice)}
                   >
@@ -315,7 +321,7 @@ export function App() {
                 ))}
               </div>
               <div className="sr-only" aria-live="polite">
-                {answer === 'found' ? '¡La encontraste!' : answer === 'again' ? 'Escuchemos una vez más. Tú puedes.' : hasListened ? 'Toca la letra que escuchaste.' : 'Primero, toca para escuchar'}
+                {answer === 'found' ? '¡La encontraste!' : answer === 'again' ? 'Escuchemos una vez más. Tú puedes.' : 'Toca la letra que escuchaste.'}
               </div>
             </div>
           )}

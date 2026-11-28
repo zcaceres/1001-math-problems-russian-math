@@ -109,6 +109,7 @@ src/
   content/                platform-independent Sound Cards and Collections
   domain/                 pure domain rules (Listening Round, Session, Preferences)
   explore/                Explorar Sound Card domain core (nouns, verbs, queries)
+  listen/                 Escuchar y encontrar domain core (Listening Round, autoplay, post-match rules)
   offline/                Offline PWA domain core (Build Manifest, Offline Cache, Range slicing)
   integrations/<system>/  in-memory mocks for external systems (clock, audio, storage, randomness, SW cache)
   audio/                  Browser Audio adapter implementing the audio port

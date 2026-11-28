@@ -9,6 +9,7 @@ Ids never move: a number is never reused, a resolved question points to its deci
 What each journey's users can do and see is in its acceptance criteria, which cite these rules:
 
 - **Explore Sound Cards:** Child enters via the tap-to-enter screen and explores Sound Cards, human-recorded phonemes, and example words across Collections ([acceptance criteria](docs/journeys/explore-sound-cards/acceptance-criteria.md)).
+- **Listen and Find:** Child hears a human-recorded target phoneme and calmly chooses the matching Sound Card from two choices without scores, timers, or punishment ([acceptance criteria](docs/journeys/listen-and-find/acceptance-criteria.md)).
 - **Offline PWA:** Family Member loads `penelope.zach.dev` online (and optionally installs it to the Home Screen) so a Child can use every activity completely offline and receive quiet updates ([acceptance criteria](docs/journeys/offline-pwa/acceptance-criteria.md)).
 
 ## Sources
@@ -92,7 +93,7 @@ domain harness. When a system computes a value for us, its rule for it is record
 ### Opening & Activities
 - Opening the app presents a tap-to-enter screen ("Entrar") that requires an explicit user gesture to unlock Browser Audio before entering *Explorar* (D14, D18, I7).
 - In *Explorar*, a Child can tap a Sound Card's symbol to hear its phoneme, tap its illustration to hear its example word, and navigate across the active Collection (D5, D14).
-- In *Escuchar y encontrar*, a Child hears a target phoneme and chooses between two distinct Sound Cards from the active Collection, with no consecutive repeated target, no scores, no timers, no punitive feedback, and no forced auto-advance (D2, D5, D12, I4, U2).
+- In *Escuchar y encontrar*, a Child hears a target phoneme and chooses between two distinct Sound Cards from the active Collection, with no consecutive repeated target, no scores, no timers, no punitive feedback, and no forced auto-advance (D2, D5, D12, D33, D34, I4).
 
 ### Family Controls & Persistence
 - A Family Member can switch Activities, switch Collections, jump directly to a Sound Card, toggle mute, or open family settings from the collapsible menu (D5, D7, D12).
@@ -264,12 +265,19 @@ for an undecided rule and will change with it.
 
 - **Decided (2026-11-28):** The Paper canvas *penelopes alphabet* (`Design System` page, `https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0`, file ID `01M8HH2FAMMTRZQS9MS0MT4A7X`) is the canonical source of truth for visual design—covering design tokens (colors, typography, spacing, radii, containers), iconography, Sound Card palettes, component states, and core screen layouts (D16, D23, D29).
 
+### D33. Immediately tappable Listening Round cards with autoplay
+
+- **Decided (2026-11-28):** Every new Listening Round (on entering *Escuchar y encontrar*, switching Collection while in it, or advancing to the next round) automatically plays its target phoneme when unmuted (D14), and both choice Sound Cards are immediately tappable with no pre-listen lock or dimming. When muted (D17), directly tapping either a choice card or the replay speaker automatically unmutes the Session and plays the appropriate clip.
+
+### D34. Post-match Listening Round interactions
+
+- **Decided (2026-11-28):** After a Child selects the matching Sound Card (`found` state), tapping the matched card again replays its human-recorded example word, tapping the distractor card is calmly ignored, tapping the top speaker replays the target phoneme, and only tapping the Next arrow starts a new Listening Round (D12, I4).
+
 ## Undecided Questions
 
 | # | Question | Meanwhile |
 |---|---|---|
 | U1 | How should context-dependent Spanish letters (`c`, `g`, `r`, `h`, `y`) and digraphs (`ch`, `ll`, `rr`) be split, labeled, and ordered into staged collections? | Keep the first two unambiguous collections (`Las vocales`: `a e i o u`, `Primeras consonantes`: `m p s l`). |
-| U2 | In `listen-and-find`, now that a new Listening Round autoplays the target phoneme (D14), are choice cards immediately tappable on round entry or gated until playback starts/finishes? | Choice cards are immediately tappable as soon as the round appears, and the speaker button replays the target phoneme. |
 
 ### Resolved questions
 
@@ -277,3 +285,4 @@ Pointers only, so an old reference to a U# still leads somewhere. The decision s
 
 | # | Resolved by |
 |---|---|
+| U2 | D33 |

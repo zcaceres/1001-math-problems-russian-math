@@ -1,0 +1,89 @@
+# Slice 01: Round and Autoplay (LF-1 to LF-5)
+
+# Listening actions are refused while on the opening screen (LF-1, D18, I7)
+> switch-activity listen
+error: enter the app before switching activity
+
+> start-round
+error: enter the app before starting a Listening Round
+
+> choose-card a
+error: enter the app before interacting with Listening Rounds
+
+# Invalid arguments are rejected cleanly at the edge
+> switch-activity bogus
+error: usage: switch-activity <explore|listen>
+
+# Enter Explorar first (unlocking Browser Audio and autoplaying a.mp3)
+> enter-app
+entered explore: Las vocales 1/5 (a — abeja)
+playing phoneme: a.mp3
+
+# Listening-only verbs are refused while in explore
+> start-round
+error: switch to listen activity before starting a Listening Round
+
+> choose-card a
+error: switch to listen activity before choosing a card
+
+# Queue deterministic randomness: target=a, distractor=i, choices=[i, a]
+> rng queue 0 0.25 0.6
+rng queued: 0, 0.25, 0.6
+
+# Switching to Escuchar y encontrar stops prior audio, builds two choices, and autoplays target phoneme (LF-2, D14, D33, I1)
+> switch-activity listen
+stopped: a.mp3
+started listen: Las vocales | choices: i, a | target: a | state: waiting
+playing phoneme: a.mp3
+
+> round-status
+Las vocales | choices: i, a | target: a | state: waiting | audio: playing (a.mp3)
+
+# Premature Next round is refused before finding the matching card (I4)
+> start-round
+error: find the matching Sound Card before starting the next round
+
+# Unknown card id is refused cleanly
+> choose-card z
+error: sound card "z" is not in the current Listening Round
+
+# Choosing the distractor calmly replays the target phoneme with no penalty (LF-3, D2, D5, D33, I1, I4)
+> choose-card i
+answer: again (i)
+stopped: a.mp3
+playing phoneme: a.mp3
+
+# Choosing the target confirms the match and plays the human-recorded example word without auto-advancing (LF-4, D8, D33, I2, I4)
+> choose-card a
+answer: found (a — abeja)
+stopped: a.mp3
+playing word: abeja.mp3
+
+> round-status
+Las vocales | choices: i, a | target: a | state: found | audio: playing (abeja.mp3)
+
+# Post-match: tapping matched card replays word; distractor is ignored; speaker replays target phoneme (LF-5, D34)
+> choose-card a
+replaying word: abeja.mp3
+stopped: abeja.mp3
+playing word: abeja.mp3
+
+> choose-card i
+ignored: distractor already settled
+
+> play-phoneme
+stopped: abeja.mp3
+playing phoneme: a.mp3
+
+# Queue deterministic randomness for next round: candidates excluding a -> target=e, distractor=a, choices=[e, a]
+> rng queue 0 0 0.1
+rng queued: 0, 0, 0.1
+
+# Next round picks a non-repeating target and autoplays its phoneme (LF-5, D5, D14, D33, I4)
+> start-round
+stopped: a.mp3
+started listen: Las vocales | choices: e, a | target: e | state: waiting
+playing phoneme: e.mp3
+
+> round-status
+Las vocales | choices: e, a | target: e | state: waiting | audio: playing (e.mp3)

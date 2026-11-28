@@ -19,6 +19,8 @@ import {
   switchCollection,
   toggleMute,
 } from '../../src/explore/verbs.ts'
+import { roundChoicesDisplay } from '../../src/listen/queries.ts'
+import { createListeningRound, replayTargetPhoneme } from '../../src/listen/verbs.ts'
 import { err, ok, type Result } from '../../src/shared/types.ts'
 import type { Command } from '../command.ts'
 import type { World } from '../world.ts'
@@ -84,10 +86,21 @@ export const enterAppCommand: Command = {
 export const playPhonemeCommand: Command = {
   kind: 'domain',
   usage: 'play-phoneme',
-  summary: 'play the current Sound Card phoneme clip',
+  summary: 'play the current Sound Card phoneme clip (or replay target phoneme in listen)',
   run: async (args, world) => {
     const parsed = requireNoArgs(args, 'play-phoneme')
     if (!parsed.ok) return parsed
+    if (world.exploreSession.screen === 'active' && world.activity === 'listen') {
+      const wasMuted = world.exploreSession.muted
+      const result = replayTargetPhoneme(world.exploreSession, world.activity, world.listeningRound)
+      if (!result.ok) return err(result.error)
+      world.exploreSession = { ...world.exploreSession, muted: result.value.muted }
+      const prefix = wasMuted && !result.value.muted ? ['unmuted'] : []
+      return ok([
+        ...prefix,
+        ...applyEffect({ session: world.exploreSession, effect: result.value.effect }, world),
+      ])
+    }
     const fallbackCard = getSoundCardCollection('vowels').cards[0]
     const card = currentCard(world) ?? fallbackCard
     if (card === undefined) return err('collection must contain at least one Sound Card')
@@ -264,10 +277,35 @@ export const switchCollectionCommand: Command = {
     const result = switchCollection(world.exploreSession, collection)
     if (!result.ok) return err(result.error)
     world.exploreSession = result.value.session
+    const letterCase = readLetterCasePreference(world.storage)
+    if (world.activity === 'listen') {
+      const created = createListeningRound(collection, undefined, world.rng.next)
+      if (!created.ok) return err(created.error)
+      world.listeningRound = created.value
+      const { stoppedClip } = world.audio.stop()
+      const lines: string[] = []
+      if (stoppedClip !== null) lines.push(`stopped: ${stoppedClip}.mp3`)
+      const [first, second] = roundChoicesDisplay(created.value, letterCase)
+      const targetSymbol = displayedSymbol(created.value.target, letterCase)
+      lines.push(
+        `started listen: ${collection.label} | choices: ${first}, ${second} | target: ${targetSymbol} | state: ${created.value.answer}`,
+      )
+      if (world.exploreSession.screen === 'active' && !world.exploreSession.muted) {
+        lines.push(
+          ...applyEffect(
+            {
+              session: world.exploreSession,
+              effect: { kind: 'play', clip: created.value.target.phonemeClip, clipKind: 'phoneme' },
+            },
+            world,
+          ),
+        )
+      }
+      return ok(lines)
+    }
     const firstCard = currentCard(world)
     const pos = cardPosition(world.exploreSession, collection)
     if (firstCard === undefined || pos === null) return err('current Sound Card is unavailable')
-    const letterCase = readLetterCasePreference(world.storage)
     const symbol = displayedSymbol(firstCard, letterCase)
     const word = displayedWord(firstCard, letterCase)
     return ok([
