@@ -1,7 +1,6 @@
-import { err, ok, type Result } from '../../shared/types.ts'
+import { err, ok, type Now, type Result } from '../../shared/types.ts'
 
-/** The port every context that needs the time declares: `export type Now = () => Date`. */
-export type Now = () => Date
+export type { Now }
 
 /**
  * The world's clock. Time only moves when a scenario moves it (`clock advance 2s`), so every run of a scenario sees

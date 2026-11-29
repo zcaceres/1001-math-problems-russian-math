@@ -106,13 +106,11 @@ Functional DDD: a pure domain core with all I/O at the edges.
 ```text
 src/
   shared/                 shared kernel: Result, Brand and domain ids
-  content/                platform-independent Sound Cards and Collections
-  domain/                 pure domain rules (Listening Round, Session, Preferences)
-  explore/                Explorar Sound Card domain core (nouns, verbs, queries)
+  explore/                Explorar Sound Card domain core (catalog, Session, verbs, queries, preferences)
   listen/                 Escuchar y encontrar domain core (Listening Round, autoplay, post-match rules)
   family/                 Para familias domain core (2-second hold gate, letterCase persistence)
   offline/                Offline PWA domain core (Build Manifest, Offline Cache, Range slicing)
-  integrations/<system>/  in-memory mocks for external systems (clock, audio, storage, randomness, SW cache)
+  integrations/<system>/  in-memory mocks for external systems (clock, audio, storage, page-visibility, randomness, SW cache)
   audio/                  Browser Audio adapter implementing the audio port
   platform/               web-specific asset resolution
   components/             React UI components

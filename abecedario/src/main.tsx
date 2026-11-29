@@ -1,14 +1,19 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
-import { registerOfflineServiceWorker } from './offline/register'
+import { registerOfflineServiceWorker } from './integrations/service-worker-cache/browser'
 import './styles.css'
 
 if (import.meta.env.PROD) {
   void registerOfflineServiceWorker()
 }
 
-createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root')
+if (!rootElement) {
+  throw new Error('Root mount element #root is missing')
+}
+
+createRoot(rootElement).render(
   <StrictMode>
     <App />
   </StrictMode>,

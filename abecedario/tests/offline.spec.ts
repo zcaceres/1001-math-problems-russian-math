@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
-import { letters } from '../src/content/letters'
+import { SOUND_CARDS } from '../src/explore/nouns'
 
 test.use({ serviceWorkers: 'allow' })
 
@@ -23,10 +23,10 @@ test('production build emits a complete same-origin Build Manifest and stamped s
   expect(manifest.assets).toContain('icons/icon-512-maskable.png')
   expect(manifest.assets.every((asset) => !/^(https?:|\/\/|\.\.)/i.test(asset))).toBe(true)
 
-  for (const letter of letters) {
-    expect(manifest.assets).toContain(`images/${letter.image}.svg`)
-    expect(manifest.assets).toContain(`audio/${letter.sound}.mp3`)
-    expect(manifest.assets).toContain(`audio/${letter.wordAudio}.mp3`)
+  for (const card of SOUND_CARDS) {
+    expect(manifest.assets).toContain(`images/${card.image}.svg`)
+    expect(manifest.assets).toContain(`audio/${card.phonemeClip}.mp3`)
+    expect(manifest.assets).toContain(`audio/${card.wordClip}.mp3`)
   }
 })
 

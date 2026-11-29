@@ -1,21 +1,34 @@
-import { useEffect, useRef, useState } from 'react'
-import type { LetterCase } from '../content/letters'
-import { HOLD_DURATION_MS } from '../family/verbs'
+import { useEffect, useRef } from 'react'
+import type { LetterCase } from '../explore/nouns'
+import type { FamilyGate } from '../family/nouns'
+import { HOLD_DURATION_MS, unlockFamilySettings } from '../family/verbs'
 import { Icon } from './Icon'
 
-export function FamilyDialog({ letterCase, onCaseChange, onClose }: {
+export function FamilyDialog({
+  gate,
+  letterCase,
+  onGateChange,
+  onSetLetterCase,
+  onClose,
+}: {
+  gate: FamilyGate
   letterCase: LetterCase
-  onCaseChange: (letterCase: LetterCase) => void
+  onGateChange: (gate: FamilyGate) => void
+  onSetLetterCase: (letterCase: LetterCase) => void
   onClose: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const [unlocked, setUnlocked] = useState(false)
-  const [holding, setHolding] = useState(false)
+  const gateRef = useRef(gate)
+  gateRef.current = gate
   const title = useRef<HTMLHeadingElement>(null)
 
+  const unlocked = gate.status === 'unlocked'
+  const holding = gate.status === 'locked' && gate.holdStartedAt !== null
+
   useEffect(() => {
-    const element = dialog.current!
+    const element = dialog.current
+    if (!element) return
     element.showModal()
     return () => {
       clearTimeout(timer.current)
@@ -28,6 +41,8 @@ export function FamilyDialog({ letterCase, onCaseChange, onClose }: {
   }, [unlocked])
 
   function close() {
+    clearTimeout(timer.current)
+    timer.current = undefined
     // Remove the modal's inert state before returning focus to its opener.
     dialog.current?.close()
     onClose()
@@ -36,15 +51,21 @@ export function FamilyDialog({ letterCase, onCaseChange, onClose }: {
   function cancelHold() {
     clearTimeout(timer.current)
     timer.current = undefined
-    setHolding(false)
+    const cancelled = unlockFamilySettings(gateRef.current, 'cancel', () => new Date())
+    if (cancelled.ok) onGateChange(cancelled.value)
   }
 
   function startHold() {
     if (timer.current) return
-    setHolding(true)
+    const startedAt = new Date()
+    const held = unlockFamilySettings(gateRef.current, 'hold', () => startedAt)
+    if (!held.ok) return
+    onGateChange(held.value)
     timer.current = setTimeout(() => {
-      setUnlocked(true)
-      setHolding(false)
+      timer.current = undefined
+      const completedAt = new Date(Math.max(Date.now(), startedAt.getTime() + HOLD_DURATION_MS))
+      const result = unlockFamilySettings(held.value, 'complete', () => completedAt)
+      if (result.ok) onGateChange(result.value)
     }, HOLD_DURATION_MS)
   }
 
@@ -78,8 +99,8 @@ export function FamilyDialog({ letterCase, onCaseChange, onClose }: {
         <section className="family-section" aria-labelledby="letter-case-label">
           <h3 id="letter-case-label">Así vemos las letras</h3>
           <div className="case-options">
-            <button aria-pressed={letterCase === 'lower'} onClick={() => onCaseChange('lower')}><span>abc</span>Minúsculas <small>Recomendado para empezar</small></button>
-            <button aria-pressed={letterCase === 'upper'} onClick={() => onCaseChange('upper')}><span>ABC</span>Mayúsculas <small>Otra forma de reconocerlas</small></button>
+            <button aria-pressed={letterCase === 'lower'} onClick={() => onSetLetterCase('lower')}><span>abc</span>Minúsculas <small>Recomendado para empezar</small></button>
+            <button aria-pressed={letterCase === 'upper'} onClick={() => onSetLetterCase('upper')}><span>ABC</span>Mayúsculas <small>Otra forma de reconocerlas</small></button>
           </div>
         </section>
         <section className="audio-note">

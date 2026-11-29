@@ -1,13 +1,13 @@
-import type { AudioState, AudioStatus, ExploreAudioPort } from '../../explore/ports.ts'
+import type { AudioState, BrowserAudioPort, PlaybackStatus } from '../../explore/ports.ts'
 
-export type BrowserAudioMock = ExploreAudioPort & {
+export type BrowserAudioMock = BrowserAudioPort & {
   finish(): { readonly finishedClip: string | null }
   failNext(): void
 }
 
 export const createBrowserAudioMock = (): BrowserAudioMock => {
   let unlocked = false
-  let status: AudioStatus = 'idle'
+  let status: PlaybackStatus = 'idle'
   let currentClip: string | null = null
   let failNextPlay = false
 

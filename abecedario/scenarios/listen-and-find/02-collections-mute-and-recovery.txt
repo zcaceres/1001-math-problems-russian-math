@@ -75,7 +75,7 @@ answer: found (p — pato)
 playing word: pato.mp3
 
 # Persisted uppercase letterCase formats Listening Round choice symbols (LF-9, D3, D11, D23, D25)
-> storage set-case upper
+> storage set-letter-case upper
 stored abecedario-letter-case: upper
 
 > round-status

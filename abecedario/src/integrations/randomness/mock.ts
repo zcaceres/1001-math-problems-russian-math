@@ -1,4 +1,4 @@
-import type { RandomnessPort } from '../../listen/nouns.ts'
+import type { RandomnessPort } from '../../listen/ports.ts'
 
 export type RandomnessMock = {
   readonly next: RandomnessPort

@@ -1,21 +1,22 @@
-export type PlaybackStatus = 'idle' | 'playing' | 'unavailable'
+import type { PlaybackStatus } from '../shared/types.ts'
+
+export type { PlaybackStatus }
 export type PlaybackListener = (status: PlaybackStatus) => void
 
 /**
- * The UI only knows this port. An iPad implementation can replace BrowserAudio
- * with an AVAudioPlayer adapter without changing content or activity rules.
+ * Single-channel audio playback adapter. Session.muted owns mute state (D17);
+ * an iPad implementation can replace BrowserAudio with an AVAudioPlayer adapter
+ * without changing content or activity rules.
  */
 export interface AudioPlayer {
   play(source: string): Promise<void>
   stop(): void
-  setMuted(muted: boolean): void
   subscribe(listener: PlaybackListener): () => void
   dispose(): void
 }
 
 export class BrowserAudio implements AudioPlayer {
   private current: HTMLAudioElement | undefined
-  private muted = false
   private listeners = new Set<PlaybackListener>()
   private status: PlaybackStatus = 'idle'
   private generation = 0
@@ -33,7 +34,6 @@ export class BrowserAudio implements AudioPlayer {
 
   async play(source: string) {
     this.stop()
-    if (this.muted) return
     const generation = this.generation
     const audio = new Audio(source)
     this.current = audio
@@ -44,7 +44,7 @@ export class BrowserAudio implements AudioPlayer {
       if (generation === this.generation) this.emit('unavailable')
     }
     try {
-      // Called directly from a gesture, including on iOS. Never autoplay.
+      // Browser Audio is unlocked by the opening-screen gesture before initial autoplay (D14, D18, I7).
       await audio.play()
       if (generation === this.generation) this.emit('playing')
     } catch {
@@ -61,11 +61,6 @@ export class BrowserAudio implements AudioPlayer {
       this.current = undefined
     }
     this.emit('idle')
-  }
-
-  setMuted(muted: boolean) {
-    this.muted = muted
-    if (muted) this.stop()
   }
 
   dispose() {

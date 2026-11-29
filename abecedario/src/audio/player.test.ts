@@ -41,17 +41,6 @@ describe('audio player', () => {
     expect(FakeAudio.instances[1].play).toHaveBeenCalledOnce()
   })
 
-  it('stops and blocks playback while muted', async () => {
-    await player.play('/audio/a.mp3')
-    player.setMuted(true)
-    await player.play('/audio/e.mp3')
-    expect(FakeAudio.instances).toHaveLength(1)
-    expect(states.at(-1)).toBe('idle')
-    player.setMuted(false)
-    await player.play('/audio/e.mp3')
-    expect(FakeAudio.instances).toHaveLength(2)
-  })
-
   it('reports loading errors and allows a retry', async () => {
     await player.play('/missing.mp3')
     FakeAudio.instances[0].onerror?.()

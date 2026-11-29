@@ -1,6 +1,7 @@
 import { stopAudio } from '../../src/explore/verbs.ts'
 import { err, ok } from '../../src/shared/types.ts'
 import type { Command } from '../command.ts'
+import { applyPlaybackEffect } from '../effects.ts'
 
 const PAGE_USAGE = 'page <hide|show>'
 
@@ -13,10 +14,9 @@ export const page: Command = {
     switch (sub) {
       case 'hide': {
         world.pageVisibility.hide()
-        const result = stopAudio(world.exploreSession)
-        world.exploreSession = result.session
-        const { stoppedClip } = world.audio.stop()
-        return ok(['page hidden', stoppedClip === null ? 'audio idle' : `stopped: ${stoppedClip}.mp3`])
+        const result = stopAudio(world.session)
+        world.session = result.session
+        return ok(['page hidden', ...applyPlaybackEffect(result.effect, world)])
       }
       case 'show': {
         world.pageVisibility.show()

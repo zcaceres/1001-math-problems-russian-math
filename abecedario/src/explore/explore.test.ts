@@ -1,11 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createLocalStorageMock } from '../integrations/local-storage/mock.ts'
-import { getSoundCardCollection, initialExploreSession, SoundCardId } from './nouns.ts'
-import {
-  LETTER_CASE_STORAGE_KEY,
-  readLetterCasePreference,
-  writeLetterCasePreference,
-} from './preferences.ts'
+import { getCollection, initialSession, SoundCardId } from './nouns.ts'
+import { LETTER_CASE_STORAGE_KEY, readLetterCasePreference } from './preferences.ts'
 import { cardPosition, displayedSymbol, displayedWord, playbackStatus } from './queries.ts'
 import { parseSwipeGesture } from './swipe.ts'
 import {
@@ -19,13 +15,13 @@ import {
 } from './verbs.ts'
 
 describe('explore domain — Slice 01 (enter and hear)', () => {
-  const vowels = getSoundCardCollection('vowels')
-  const consonants = getSoundCardCollection('consonants')
+  const vowels = getCollection('vowels')
+  const consonants = getCollection('consonants')
   const cardA = vowels.cards[0]!
 
   describe('enterApp (EX-1, D14, D18, D19, I7)', () => {
     it('transitions opening to active on card 1 and requests phoneme autoplay', () => {
-      const result = enterApp(initialExploreSession(), vowels)
+      const result = enterApp(initialSession(), vowels)
       expect(result).toEqual({
         ok: true,
         value: {
@@ -42,7 +38,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
     })
 
     it('refuses re-entering when the app is already open', () => {
-      const entered = enterApp(initialExploreSession(), vowels)
+      const entered = enterApp(initialSession(), vowels)
       expect(entered.ok).toBe(true)
       if (!entered.ok) return
       expect(enterApp(entered.value.session, vowels)).toEqual({
@@ -54,7 +50,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
 
   describe('playPhoneme and playWord (EX-2, EX-3, D1, D5, I7)', () => {
     it('refuses playing a phoneme or word before enterApp', () => {
-      const opening = initialExploreSession()
+      const opening = initialSession()
       expect(playPhoneme(opening, cardA)).toEqual({
         ok: false,
         error: 'enter the app before interacting with Sound Cards',
@@ -66,7 +62,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
     })
 
     it('plays the Sound Card phoneme and word clips once active', () => {
-      const entered = enterApp(initialExploreSession(), vowels)
+      const entered = enterApp(initialSession(), vowels)
       if (!entered.ok) throw new Error('expected active session')
 
       expect(playPhoneme(entered.value.session, cardA)).toEqual({
@@ -89,7 +85,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
 
   describe('stopAudio (D12, I1)', () => {
     it('emits a stop playback effect without altering session state', () => {
-      const entered = enterApp(initialExploreSession(), vowels)
+      const entered = enterApp(initialSession(), vowels)
       if (!entered.ok) throw new Error('expected active session')
       expect(stopAudio(entered.value.session)).toEqual({
         session: entered.value.session,
@@ -108,8 +104,8 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
     })
 
     it('derives 1-based Card Position when active and null on the opening screen', () => {
-      expect(cardPosition(initialExploreSession(), vowels)).toBeNull()
-      const entered = enterApp(initialExploreSession(), vowels)
+      expect(cardPosition(initialSession(), vowels)).toBeNull()
+      const entered = enterApp(initialSession(), vowels)
       if (!entered.ok) throw new Error('expected active session')
       expect(cardPosition(entered.value.session, vowels)).toEqual({ current: 1, total: 5 })
     })
@@ -123,14 +119,14 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
 
   describe('navigateCard (EX-2, EX-5, D17, D18, D20, D22, I1, I7)', () => {
     it('refuses navigation before enterApp', () => {
-      expect(navigateCard(initialExploreSession(), vowels, 'next')).toEqual({
+      expect(navigateCard(initialSession(), vowels, 'next')).toEqual({
         ok: false,
         error: 'enter the app before interacting with Sound Cards',
       })
     })
 
     it('wraps backward from first card to last card and autoplays its phoneme', () => {
-      const entered = enterApp(initialExploreSession(), vowels)
+      const entered = enterApp(initialSession(), vowels)
       if (!entered.ok) throw new Error('expected active session')
 
       expect(navigateCard(entered.value.session, vowels, 'previous')).toEqual({
@@ -143,7 +139,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
     })
 
     it('wraps forward from last card to first card and autoplays its phoneme', () => {
-      const entered = enterApp(initialExploreSession(), vowels)
+      const entered = enterApp(initialSession(), vowels)
       if (!entered.ok || entered.value.session.screen !== 'active') throw new Error('expected active session')
       const onLast = { ...entered.value.session, index: 4 }
 
@@ -157,7 +153,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
     })
 
     it('stops audio instead of autoplaying when muted', () => {
-      const entered = enterApp(initialExploreSession(), vowels)
+      const entered = enterApp(initialSession(), vowels)
       if (!entered.ok || entered.value.session.screen !== 'active') throw new Error('expected active session')
       const mutedSession = { ...entered.value.session, muted: true }
 
@@ -190,7 +186,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
 
   describe('direct navigateCard and switchCollection (EX-7, EX-8, D1, D4, D12, D22)', () => {
     it('jumps directly to a Sound Card in the active Collection and autoplays its phoneme', () => {
-      const entered = enterApp(initialExploreSession(), vowels)
+      const entered = enterApp(initialSession(), vowels)
       if (!entered.ok) throw new Error('expected active session')
 
       expect(navigateCard(entered.value.session, vowels, { kind: 'card', id: SoundCardId('o') })).toEqual({
@@ -203,7 +199,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
     })
 
     it('refuses direct navigation to a Sound Card outside the active Collection', () => {
-      const entered = enterApp(initialExploreSession(), vowels)
+      const entered = enterApp(initialSession(), vowels)
       if (!entered.ok) throw new Error('expected active session')
 
       expect(navigateCard(entered.value.session, vowels, { kind: 'card', id: SoundCardId('m') })).toEqual({
@@ -213,14 +209,14 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
     })
 
     it('refuses switching Collection before enterApp', () => {
-      expect(switchCollection(initialExploreSession(), consonants)).toEqual({
+      expect(switchCollection(initialSession(), consonants)).toEqual({
         ok: false,
         error: 'enter the app before interacting with Sound Cards',
       })
     })
 
     it('switches Collection, resets index to 0, and autoplays card 1 phoneme when unmuted', () => {
-      const entered = enterApp(initialExploreSession(), vowels)
+      const entered = enterApp(initialSession(), vowels)
       if (!entered.ok || entered.value.session.screen !== 'active') throw new Error('expected active session')
       const onO = { ...entered.value.session, index: 3 }
 
@@ -234,7 +230,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
     })
 
     it('switches Collection silently (stop effect) when muted', () => {
-      const entered = enterApp(initialExploreSession(), vowels)
+      const entered = enterApp(initialSession(), vowels)
       if (!entered.ok || entered.value.session.screen !== 'active') throw new Error('expected active session')
       const mutedSession = { ...entered.value.session, muted: true }
 
@@ -250,14 +246,14 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
 
   describe('toggleMute, direct-tap auto-unmute, and preferences (EX-9, EX-12, D3, D11, D12, D17, I1, I3)', () => {
     it('refuses toggleMute before enterApp', () => {
-      expect(toggleMute(initialExploreSession())).toEqual({
+      expect(toggleMute(initialSession())).toEqual({
         ok: false,
         error: 'enter the app before interacting with Sound Cards',
       })
     })
 
     it('muting stops active playback and unmuting stays silent until next action', () => {
-      const entered = enterApp(initialExploreSession(), vowels)
+      const entered = enterApp(initialSession(), vowels)
       if (!entered.ok || entered.value.session.screen !== 'active') throw new Error('expected active session')
 
       const muted = toggleMute(entered.value.session)
@@ -280,7 +276,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
     })
 
     it('directly playing a phoneme or word while muted automatically unmutes the Session', () => {
-      const entered = enterApp(initialExploreSession(), vowels)
+      const entered = enterApp(initialSession(), vowels)
       if (!entered.ok || entered.value.session.screen !== 'active') throw new Error('expected active session')
       const mutedSession = { ...entered.value.session, muted: true }
 
@@ -306,14 +302,43 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
       const storage = createLocalStorageMock()
       expect(readLetterCasePreference(storage)).toBe('lower')
 
-      writeLetterCasePreference(storage, 'upper')
+      expect(storage.setItem(LETTER_CASE_STORAGE_KEY, 'upper')).toEqual({ ok: true, value: undefined })
       expect(readLetterCasePreference(storage)).toBe('upper')
       expect(storage.getItem('abecedario-letter-case')).toEqual({ ok: true, value: 'upper' })
       expect(storage.getItem('semilla-letter-case')).toEqual({ ok: true, value: null })
 
       storage.block()
       expect(readLetterCasePreference(storage)).toBe('lower')
-      expect(() => writeLetterCasePreference(storage, 'lower')).not.toThrow()
+      expect(storage.setItem(LETTER_CASE_STORAGE_KEY, 'lower').ok).toBe(false)
+    })
+  })
+
+  describe('Activity guards in pure domain verbs (D5, D21, D34, D37)', () => {
+    it('refuses playWord and step navigateCard while Activity is listen, and switches to explore on direct card jump', () => {
+      const entered = enterApp(initialSession(), vowels)
+      if (!entered.ok || entered.value.session.screen !== 'active') throw new Error('expected active session')
+      const listenSession = { ...entered.value.session, activity: 'listen' as const }
+
+      expect(playWord(listenSession, cardA)).toEqual({
+        ok: false,
+        error: 'switch to explore activity before playing a Sound Card word',
+      })
+      expect(navigateCard(listenSession, vowels, 'next')).toEqual({
+        ok: false,
+        error: 'switch to explore activity before navigating cards',
+      })
+      expect(navigateCard(listenSession, vowels, 'previous')).toEqual({
+        ok: false,
+        error: 'switch to explore activity before navigating cards',
+      })
+
+      expect(navigateCard(listenSession, vowels, { kind: 'card', id: SoundCardId('e') })).toEqual({
+        ok: true,
+        value: {
+          session: { ...listenSession, activity: 'explore', index: 1 },
+          effect: { kind: 'play', clip: 'e', clipKind: 'phoneme' },
+        },
+      })
     })
   })
 })

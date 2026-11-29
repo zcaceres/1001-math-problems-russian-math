@@ -10,7 +10,7 @@ The designs, flows, tickets and documents behind this journey, from its design s
 
 - [REQUIREMENTS.md](../../../REQUIREMENTS.md): `D1`, `D2`, `D4`, `D5`, `D8`, `D12`, `D14`, `D16`, `D17`, `D18`, `D21`, `D22`, `D23`, `D24`, `D25`, `D32`, `D33`, `D34`, `D37`, `I1`–`I7`.
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): `02 · Components & Interaction States` (Listening Round choice states) and `04 · Core Screens` (*Escuchar y encontrar*) (`D32`).
-- [Existing listening logic & UI](../../../src/domain/listening.ts), [App.tsx](../../../src/App.tsx), and [app.spec.ts](../../../tests/app.spec.ts).
+- [Listen domain & UI](../../../src/listen/verbs.ts), [App.tsx](../../../src/App.tsx), and [app.spec.ts](../../../tests/app.spec.ts).
 
 ## Shape
 
@@ -43,7 +43,7 @@ Every system outside ours is mocked in `src/integrations/<system>/`; world comma
 |---|---|---|
 | `randomness` | supply deterministic scripted numbers `[0, 1)` for selecting target, distractor, and choice order | `rng queue <n...>` |
 | `browser-audio` | play/stop single-channel phoneme and word clips, simulate completion or failure | `audio finish`, `audio fail-next`, `audio status` |
-| `local-storage` | read `abecedario-letter-case` for choice card symbol display | `storage set-case <lower\|upper>`, `storage block`, `storage unblock` |
+| `local-storage` | read `abecedario-letter-case` for choice card symbol display | `storage set-letter-case <lower\|upper>`, `storage block`, `storage unblock` |
 | `page-visibility` | signal when page becomes hidden to stop playback | `page hide`, `page show` |
 
 ## Slices

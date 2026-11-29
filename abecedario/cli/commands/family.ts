@@ -18,7 +18,7 @@ export const openFamilySettingsCommand: Command = {
   summary: 'open Para familias (stops audio and starts Family Gate locked)',
   run: async (args, world) => {
     if (args.length > 0) return err('usage: open-family-settings')
-    const result = openFamilySettings(world.exploreSession, world.familyGate)
+    const result = openFamilySettings(world.session, world.familyGate)
     if (!result.ok) return err(result.error)
     world.familyGate = result.value.gate
     const lines = ['family gate: locked']

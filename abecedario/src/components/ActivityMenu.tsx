@@ -1,21 +1,41 @@
 import { useRef, useState, type RefObject } from 'react'
-import { collections, displayLetter, type CollectionId, type Letter, type LetterCase } from '../content/letters'
+import {
+  COLLECTION_IDS,
+  getCollection,
+  type Collection,
+  type CollectionId,
+  type LetterCase,
+} from '../explore/nouns'
+import { displayedSymbol } from '../explore/queries'
+import type { Activity } from '../listen/nouns'
 import { Icon } from './Icon'
 
-export type ActivityMode = 'explore' | 'listen'
-
-export function ActivityMenu({ triggerRef, mode, collectionId, collection, index, letterCase, muted, onOpen, onModeChange, onCollectionChange, onLetterChange, onMuteChange, onFamilies }: {
+export function ActivityMenu({
+  triggerRef,
+  activity,
+  collectionId,
+  collection,
+  index,
+  letterCase,
+  muted,
+  onOpen,
+  onActivityChange,
+  onCollectionChange,
+  onSelectCard,
+  onMuteChange,
+  onFamilies,
+}: {
   triggerRef: RefObject<HTMLButtonElement | null>
-  mode: ActivityMode
+  activity: Activity
   collectionId: CollectionId
-  collection: readonly Letter[]
+  collection: Collection
   index: number
   letterCase: LetterCase
   muted: boolean
   onOpen: () => void
-  onModeChange: (mode: ActivityMode) => void
+  onActivityChange: (activity: Activity) => void
   onCollectionChange: (collection: CollectionId) => void
-  onLetterChange: (index: number) => void
+  onSelectCard: (index: number) => void
   onMuteChange: () => void
   onFamilies: () => void
 }) {
@@ -76,28 +96,28 @@ export function ActivityMenu({ triggerRef, mode, collectionId, collection, index
         </div>
         <section className="menu-section" aria-labelledby="activity-label">
           <h3 id="activity-label">Actividad</h3>
-          <button className="menu-option" aria-pressed={mode === 'explore'} onClick={() => select(() => onModeChange('explore'))}>
-            <Icon name="tile" /><span>Explorar</span>{mode === 'explore' && <Icon name="check" size={17} />}
+          <button className="menu-option" aria-pressed={activity === 'explore'} onClick={() => select(() => onActivityChange('explore'))}>
+            <Icon name="tile" /><span>Explorar</span>{activity === 'explore' && <Icon name="check" size={17} />}
           </button>
-          <button className="menu-option" aria-pressed={mode === 'listen'} onClick={() => select(() => onModeChange('listen'))}>
-            <Icon name="ear" /><span>Escuchar y encontrar</span>{mode === 'listen' && <Icon name="check" size={17} />}
+          <button className="menu-option" aria-pressed={activity === 'listen'} onClick={() => select(() => onActivityChange('listen'))}>
+            <Icon name="ear" /><span>Escuchar y encontrar</span>{activity === 'listen' && <Icon name="check" size={17} />}
           </button>
         </section>
         <section className="menu-section" aria-labelledby="letters-label">
           <h3 id="letters-label">Letras</h3>
-          {(Object.keys(collections) as CollectionId[]).map((id) => (
+          {COLLECTION_IDS.map((id) => (
             <button key={id} className="menu-option" aria-pressed={collectionId === id} onClick={() => select(() => onCollectionChange(id))}>
-              <span>{collections[id].label}</span>{collectionId === id && <Icon name="check" size={17} />}
+              <span>{getCollection(id).label}</span>{collectionId === id && <Icon name="check" size={17} />}
             </button>
           ))}
           <div className="menu-letters" aria-label="Ir a una letra">
-            {collection.map((letter, letterIndex) => (
+            {collection.cards.map((card, cardIndex) => (
               <button
-                key={letter.id}
-                aria-label={`Explorar ${displayLetter(letter, letterCase)}, ${letter.word}`}
-                aria-pressed={mode === 'explore' && letterIndex === index}
-                onClick={() => select(() => onLetterChange(letterIndex))}
-              >{displayLetter(letter, letterCase)}</button>
+                key={card.id}
+                aria-label={`Explorar ${displayedSymbol(card, letterCase)}, ${card.word}`}
+                aria-pressed={activity === 'explore' && cardIndex === index}
+                onClick={() => select(() => onSelectCard(cardIndex))}
+              >{displayedSymbol(card, letterCase)}</button>
             ))}
           </div>
         </section>

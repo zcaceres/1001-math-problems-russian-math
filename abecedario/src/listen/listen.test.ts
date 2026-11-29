@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { getSoundCardCollection, initialExploreSession, SoundCardId, type ExploreSession } from '../explore/nouns.ts'
+import { getCollection, initialSession, SoundCardId, type Session } from '../explore/nouns.ts'
 import { displayedSymbol } from '../explore/queries.ts'
 import { createRandomnessMock } from '../integrations/randomness/mock.ts'
 import { chooseCard, playPhoneme, startRound, switchActivity } from './verbs.ts'
 
-const activeSession = (overrides?: Partial<Extract<ExploreSession, { screen: 'active' }>>): ExploreSession => ({
+const activeSession = (overrides?: Partial<Extract<Session, { screen: 'active' }>>): Session => ({
   screen: 'active',
   activity: 'explore',
   collectionId: 'vowels',
@@ -14,21 +14,21 @@ const activeSession = (overrides?: Partial<Extract<ExploreSession, { screen: 'ac
 })
 
 describe('src/listen domain core (LF-1 to LF-5, D14, D33, D34)', () => {
-  const vowels = getSoundCardCollection('vowels')
+  const vowels = getCollection('vowels')
 
   it('refuses switching activity, starting a round, or choosing a card before enter app (LF-1, I7)', () => {
     const rng = createRandomnessMock()
-    const opening = initialExploreSession()
+    const opening = initialSession()
 
     expect(switchActivity(opening, 'listen', vowels, rng.next)).toEqual({
       ok: false,
       error: 'enter the app before switching activity',
     })
-    expect(startRound(opening, 'listen', null, vowels, rng.next)).toEqual({
+    expect(startRound(opening, null, vowels, rng.next)).toEqual({
       ok: false,
       error: 'enter the app before starting a Listening Round',
     })
-    expect(chooseCard(opening, 'listen', null, SoundCardId('a'))).toEqual({
+    expect(chooseCard(opening, null, SoundCardId('a'))).toEqual({
       ok: false,
       error: 'enter the app before interacting with Listening Rounds',
     })
@@ -57,11 +57,11 @@ describe('src/listen domain core (LF-1 to LF-5, D14, D33, D34)', () => {
     if (!switched.ok || switched.value.activity !== 'listen') return
     expect(switched.value.effect).toEqual({ kind: 'stop' })
 
-    const retry = chooseCard(activeSession({ muted: true }), 'listen', switched.value.round, SoundCardId('i'))
+    const retry = chooseCard(switched.value.session, switched.value.round, SoundCardId('i'))
     expect(retry.ok).toBe(true)
     if (!retry.ok) return
     expect(retry.value.kind).toBe('again')
-    expect(retry.value.muted).toBe(false)
+    expect(retry.value.session.screen === 'active' && retry.value.session.muted).toBe(false)
     expect(retry.value.effect).toEqual({ kind: 'play', clip: 'a', clipKind: 'phoneme' })
   })
 
@@ -71,21 +71,22 @@ describe('src/listen domain core (LF-1 to LF-5, D14, D33, D34)', () => {
     const switched = switchActivity(activeSession(), 'listen', vowels, rng.next)
     expect(switched.ok).toBe(true)
     if (!switched.ok || switched.value.activity !== 'listen') return
+    const listenSession = switched.value.session
 
     // Premature Next is refused before match (I4)
-    expect(startRound(activeSession(), 'listen', switched.value.round, vowels, rng.next)).toEqual({
+    expect(startRound(listenSession, switched.value.round, vowels, rng.next)).toEqual({
       ok: false,
       error: 'find the matching Sound Card before starting the next round',
     })
 
     // Unknown card is refused
-    expect(chooseCard(activeSession(), 'listen', switched.value.round, SoundCardId('z'))).toEqual({
+    expect(chooseCard(listenSession, switched.value.round, SoundCardId('z'))).toEqual({
       ok: false,
       error: 'sound card "z" is not in the current Listening Round',
     })
 
     // Distractor -> again + target phoneme replay
-    const again = chooseCard(activeSession(), 'listen', switched.value.round, SoundCardId('i'))
+    const again = chooseCard(listenSession, switched.value.round, SoundCardId('i'))
     expect(again.ok).toBe(true)
     if (!again.ok) return
     expect(again.value.kind).toBe('again')
@@ -93,7 +94,7 @@ describe('src/listen domain core (LF-1 to LF-5, D14, D33, D34)', () => {
     expect(again.value.effect).toEqual({ kind: 'play', clip: 'a', clipKind: 'phoneme' })
 
     // Target -> found + example word
-    const found = chooseCard(activeSession(), 'listen', again.value.round, SoundCardId('a'))
+    const found = chooseCard(listenSession, again.value.round, SoundCardId('a'))
     expect(found.ok).toBe(true)
     if (!found.ok) return
     expect(found.value.kind).toBe('found')
@@ -101,19 +102,19 @@ describe('src/listen domain core (LF-1 to LF-5, D14, D33, D34)', () => {
     expect(found.value.effect).toEqual({ kind: 'play', clip: 'abeja', clipKind: 'word' })
 
     // Post-match matched card replays word; distractor is ignored; speaker replays target phoneme (D34)
-    const replayWord = chooseCard(activeSession(), 'listen', found.value.round, SoundCardId('a'))
+    const replayWord = chooseCard(listenSession, found.value.round, SoundCardId('a'))
     expect(replayWord.ok && replayWord.value.kind === 'replay-word').toBe(true)
     if (replayWord.ok) {
       expect(replayWord.value.effect).toEqual({ kind: 'play', clip: 'abeja', clipKind: 'word' })
     }
 
-    const ignored = chooseCard(activeSession(), 'listen', found.value.round, SoundCardId('i'))
+    const ignored = chooseCard(listenSession, found.value.round, SoundCardId('i'))
     expect(ignored.ok && ignored.value.kind === 'ignored').toBe(true)
     if (ignored.ok) {
       expect(ignored.value.effect).toEqual({ kind: 'none' })
     }
 
-    const speaker = playPhoneme(activeSession(), 'listen', found.value.round)
+    const speaker = playPhoneme(listenSession, found.value.round)
     expect(speaker.ok).toBe(true)
     if (speaker.ok) {
       expect(speaker.value.effect).toEqual({ kind: 'play', clip: 'a', clipKind: 'phoneme' })
@@ -121,7 +122,7 @@ describe('src/listen domain core (LF-1 to LF-5, D14, D33, D34)', () => {
 
     // Next round guarantees target !== previous target ('a')
     rng.queue([0, 0, 0.1])
-    const next = startRound(activeSession(), 'listen', found.value.round, vowels, rng.next)
+    const next = startRound(listenSession, found.value.round, vowels, rng.next)
     expect(next.ok).toBe(true)
     if (!next.ok) return
     expect(next.value.round.target.id).toBe(SoundCardId('e'))
@@ -131,5 +132,55 @@ describe('src/listen domain core (LF-1 to LF-5, D14, D33, D34)', () => {
     // Derived query formats choice symbols in Spanish locale (Displayed Symbol)
     expect(next.value.round.choices.map((c) => displayedSymbol(c, 'lower'))).toEqual(['e', 'a'])
     expect(next.value.round.choices.map((c) => displayedSymbol(c, 'upper'))).toEqual(['E', 'A'])
+  })
+
+  it('offers two distinct choices, places target on either side, never repeats target, stays in Collection, and rejects <2 cards', () => {
+    const consonants = getCollection('consonants')
+    const singleCardCollection = { ...vowels, cards: [vowels.cards[0]!] }
+    const emptyCollection = { ...vowels, cards: [] }
+
+    // Two distinct choices including target across varied RNG rolls
+    for (let i = 0; i < 50; i++) {
+      const rolls = [(i * 0.17) % 1, (i * 0.31) % 1, (i * 0.43) % 1]
+      const rng = createRandomnessMock()
+      rng.queue(rolls)
+      const res = switchActivity(activeSession(), 'listen', vowels, rng.next)
+      expect(res.ok).toBe(true)
+      if (!res.ok || res.value.activity !== 'listen') continue
+      expect(new Set(res.value.round.choices.map((c) => c.id)).size).toBe(2)
+      expect(res.value.round.choices).toContain(res.value.round.target)
+      expect(vowels.cards).toContain(res.value.round.target)
+    }
+
+    // Target placed on left (<0.5) and right (>=0.5)
+    const left = switchActivity(activeSession(), 'listen', vowels, () => 0)
+    const right = switchActivity(activeSession(), 'listen', vowels, () => 0.999)
+    expect(left.ok && left.value.activity === 'listen' && left.value.round.choices[0] === left.value.round.target).toBe(true)
+    expect(right.ok && right.value.activity === 'listen' && right.value.round.choices[1] === right.value.round.target).toBe(true)
+
+    // Never repeats the previous target across every vowel at extreme rolls
+    for (const previous of vowels.cards) {
+      const foundRound = {
+        target: previous,
+        choices: [previous, vowels.cards.find((c) => c.id !== previous.id)!] as const,
+        answer: 'found' as const,
+      }
+      for (const roll of [() => 0, () => 0.999]) {
+        const res = startRound(activeSession({ activity: 'listen' }), foundRound, vowels, roll)
+        expect(res.ok).toBe(true)
+        if (res.ok) expect(res.value.round.target.id).not.toBe(previous.id)
+      }
+    }
+
+    // Consonant rounds stay within the selected Collection
+    const consonantRound = switchActivity(activeSession({ collectionId: 'consonants' }), 'listen', consonants, () => 0.3)
+    expect(consonantRound.ok).toBe(true)
+    if (consonantRound.ok && consonantRound.value.activity === 'listen') {
+      expect(consonantRound.value.round.choices.every((c) => consonants.cards.includes(c))).toBe(true)
+    }
+
+    // Rejects Collections with fewer than two Sound Cards
+    expect(switchActivity(activeSession(), 'listen', emptyCollection, () => 0).ok).toBe(false)
+    expect(switchActivity(activeSession(), 'listen', singleCardCollection, () => 0).ok).toBe(false)
   })
 })

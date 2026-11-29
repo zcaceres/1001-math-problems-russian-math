@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { initialExploreSession, type ExploreSession } from '../explore/nouns.ts'
+import { initialSession, type Session } from '../explore/nouns.ts'
 import { createClockMock } from '../integrations/clock/mock.ts'
 import { createLocalStorageMock } from '../integrations/local-storage/mock.ts'
 import { initialFamilyGate } from './nouns.ts'
@@ -11,7 +11,7 @@ import {
   unlockFamilySettings,
 } from './verbs.ts'
 
-const activeSession = (): ExploreSession => ({
+const activeSession = (): Session => ({
   screen: 'active',
   activity: 'explore',
   collectionId: 'vowels',
@@ -21,7 +21,7 @@ const activeSession = (): ExploreSession => ({
 
 describe('src/family domain core (FS-1 to FS-6, D12, D35, D36, I5)', () => {
   it('refuses opening before enter app, and stops audio when opening once active (FS-1, I1, I7)', () => {
-    expect(openFamilySettings(initialExploreSession(), initialFamilyGate())).toEqual({
+    expect(openFamilySettings(initialSession(), initialFamilyGate())).toEqual({
       ok: false,
       error: 'enter the app before opening family settings',
     })

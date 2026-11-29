@@ -2,7 +2,7 @@ import { readdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { parse, passed, render, report, run } from './scenario.ts'
-import { createSession } from './session.ts'
+import { createHarnessSession } from './session.ts'
 
 const [mode, ...rest] = process.argv.slice(2)
 
@@ -26,7 +26,7 @@ if (mode === 'run') {
   const files = (await Promise.all(paths.map(scenarioFiles))).flat()
   const failed: string[] = []
   for (const file of files) {
-    const ran = await run(parse(await readFile(file, 'utf8')), createSession())
+    const ran = await run(parse(await readFile(file, 'utf8')), createHarnessSession())
     console.log(`── ${file}`)
     console.log(report(ran))
     if (passed(ran)) continue
@@ -41,7 +41,7 @@ if (mode === 'run') {
   process.exit(failed.length === 0 ? 0 : 1)
 } else {
   console.log('The harness: every external system is mocked in memory and resets on exit. Type help for commands.')
-  const session = createSession()
+  const session = createHarnessSession()
   const rl = createInterface({ input: process.stdin, output: process.stdout, prompt: '> ' })
   rl.prompt()
   for await (const line of rl) {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createSession } from '../session.ts'
+import { createHarnessSession } from '../session.ts'
 
 describe('offline harness commands — edge argument parsing', () => {
   it.each([
@@ -16,7 +16,7 @@ describe('offline harness commands — edge argument parsing', () => {
     ['sw-net fail-asset', 'error: usage: sw-net <online|offline|fail-asset <path>>'],
     ['sw-net fail-asset a.mp3 extra', 'error: usage: sw-net <online|offline|fail-asset <path>>'],
   ])('rejects unexpected arguments for "%s"', async (command, expected) => {
-    const session = createSession()
+    const session = createHarnessSession()
     expect(await session.exec(command)).toEqual([expected])
   })
 })
