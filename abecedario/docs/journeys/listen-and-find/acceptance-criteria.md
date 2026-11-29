@@ -75,14 +75,16 @@ Scenario: Post-match taps replay the matched word or target phoneme, and Next st
 ## 4. Switch Collection, mute, and recovery
 
 ```gherkin
-@LF-6 @D1 @D4 @D12 @D14 @D21 @D22 @D33 @D34 @D37 @I1 @I2
+@LF-6 @D1 @D4 @D12 @D14 @D21 @D22 @D33 @D34 @D37 @D39 @I1 @I2
 Scenario: Switching Collection in listen starts a new round with isolated phonemes; returning to explore resumes the prior card; direct card jump exits listen into explore
   Given Child is in listen on "Las vocales" and Session is unmuted
   When Child attempts play word or step/swipe navigate card while in listen
   Then the action is refused without interrupting the Listening Round or changing Explorar position (D5, D21, D34, D37)
+  When Family Member performs switch activity to "listen" while already in listen
+  Then the action is a calm no-op preserving the active Listening Round and audio state (D39)
   When Family Member performs switch collection to "Primeras consonantes"
   Then prior audio stops immediately (D12, I1)
-  And a fresh Listening Round begins from "Primeras consonantes" and autoplays its isolated consonant phoneme (D1, D4, D14, D33, I2)
+  And a fresh Listening Round begins from "Primeras consonantes" and autoplays its isolated consonant phoneme (D1, D4, D14, D33, D39, I2)
   When Family Member performs switch activity to "explore"
   Then Activity returns to explore and autoplays the active Sound Card's phoneme (D22)
   When Child is in listen and Family Member performs navigate card directly to a specific Sound Card

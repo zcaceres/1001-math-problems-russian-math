@@ -17,7 +17,7 @@ import {
   switchCollection,
   toggleMute,
 } from '../../src/explore/verbs.ts'
-import { playPhoneme as playListenPhoneme, switchActivity } from '../../src/listen/verbs.ts'
+import { playPhoneme as playListenPhoneme, startRound } from '../../src/listen/verbs.ts'
 import { err, ok, type Result } from '../../src/shared/types.ts'
 import type { Command } from '../command.ts'
 import { applyPlaybackEffect } from '../effects.ts'
@@ -303,21 +303,19 @@ export const switchCollectionCommand: Command = {
     world.session = result.value.session
     const letterCase = currentLetterCase(world)
     if (world.session.screen === 'active' && world.session.activity === 'listen') {
-      const switched = switchActivity(world.session, 'listen', collection, world.rng.next)
-      if (!switched.ok || switched.value.activity !== 'listen') {
-        return err(switched.ok ? 'unable to start Listening Round' : switched.error)
-      }
-      world.session = switched.value.session
-      world.listeningRound = switched.value.round
+      const started = startRound(world.session, null, collection, world.rng.next)
+      if (!started.ok) return err(started.error)
+      world.session = started.value.session
+      world.listeningRound = started.value.round
       const lines = applyPlaybackEffect({ kind: 'stop' }, world, { reportIdle: false })
-      const first = displayedSymbol(switched.value.round.choices[0], letterCase)
-      const second = displayedSymbol(switched.value.round.choices[1], letterCase)
-      const targetSymbol = displayedSymbol(switched.value.round.target, letterCase)
+      const first = displayedSymbol(started.value.round.choices[0], letterCase)
+      const second = displayedSymbol(started.value.round.choices[1], letterCase)
+      const targetSymbol = displayedSymbol(started.value.round.target, letterCase)
       lines.push(
-        `started listen: ${collection.label} | choices: ${first}, ${second} | target: ${targetSymbol} | state: ${switched.value.round.answer}`,
+        `started listen: ${collection.label} | choices: ${first}, ${second} | target: ${targetSymbol} | state: ${started.value.round.answer}`,
       )
-      if (switched.value.effect.kind === 'play') {
-        lines.push(...applyPlaybackEffect(switched.value.effect, world))
+      if (started.value.effect.kind === 'play') {
+        lines.push(...applyPlaybackEffect(started.value.effect, world))
       }
       return ok(lines)
     }

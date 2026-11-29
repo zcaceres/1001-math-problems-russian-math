@@ -212,12 +212,12 @@ export function App() {
     const result = switchCollection(session, nextCollection)
     if (!result.ok || result.value.session.screen !== 'active') return
     if (activity === 'listen') {
-      const switched = switchActivity(result.value.session, 'listen', nextCollection, Math.random)
-      if (!switched.ok || switched.value.activity !== 'listen') return
+      const started = startRound(result.value.session, null, nextCollection, Math.random)
+      if (!started.ok) return
       audio.stop()
-      setSession(switched.value.session)
-      setListeningRound(switched.value.round)
-      runEffect(switched.value.effect)
+      setSession(started.value.session)
+      setListeningRound(started.value.round)
+      runEffect(started.value.effect)
       return
     }
     setSession(result.value.session)
@@ -225,9 +225,8 @@ export function App() {
   }
 
   function handleSwitchActivity(nextActivity: Activity) {
-    if (session.screen !== 'active' || nextActivity === activity) return
     const result = switchActivity(session, nextActivity, collection, Math.random)
-    if (!result.ok) return
+    if (!result.ok || result.value.activity === 'unchanged') return
     audio.stop()
     setSession(result.value.session)
     if (result.value.activity === 'listen') {

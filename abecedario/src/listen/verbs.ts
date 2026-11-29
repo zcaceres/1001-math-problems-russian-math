@@ -47,6 +47,9 @@ export const switchActivity = (
   if (session.screen === 'opening') {
     return err('enter the app before switching activity')
   }
+  if (session.activity === nextActivity) {
+    return ok({ activity: 'unchanged', session, effect: { kind: 'none' } })
+  }
   if (nextActivity === 'listen') {
     const created = createListeningRound(collection, undefined, random)
     if (!created.ok) return created
@@ -76,13 +79,13 @@ export const startRound = (
   if (session.screen === 'opening') {
     return err('enter the app before starting a Listening Round')
   }
-  if (session.activity !== 'listen' || currentRound === null) {
+  if (session.activity !== 'listen') {
     return err('switch to listen activity before starting a Listening Round')
   }
-  if (currentRound.answer !== 'found') {
+  if (currentRound !== null && currentRound.answer !== 'found') {
     return err('find the matching Sound Card before starting the next round')
   }
-  const created = createListeningRound(collection, currentRound.target.id, random)
+  const created = createListeningRound(collection, currentRound?.target.id, random)
   if (!created.ok) return created
   const effect = session.muted
     ? ({ kind: 'stop' } as const)

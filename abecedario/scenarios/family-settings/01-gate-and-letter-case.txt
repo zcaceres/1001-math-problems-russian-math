@@ -37,12 +37,30 @@ error: hold must last at least 2000ms (elapsed: 1500ms)
 > unlock-family-settings cancel
 hold cancelled (gate still locked)
 
-# Holding continuously for 2 seconds unlocks Para familias (FS-3, D12, I5)
+# Hiding the page during a hold cancels it so off-screen elapsed time cannot unlock Para familias (FS-2, D40, I5)
 > unlock-family-settings hold
 hold started: 2026-01-05T09:00:01.500Z
 
+> page hide
+page hidden
+audio idle
+hold cancelled (gate still locked)
+
+> page show
+page visible
+
 > clock advance 2s
 2026-01-05T09:00:03.500Z
+
+> unlock-family-settings complete
+error: hold for 2 seconds to unlock family settings
+
+# Holding continuously for 2 seconds unlocks Para familias (FS-3, D12, I5)
+> unlock-family-settings hold
+hold started: 2026-01-05T09:00:03.500Z
+
+> clock advance 2s
+2026-01-05T09:00:05.500Z
 
 > unlock-family-settings complete
 family gate: unlocked (Crecer a su ritmo.)

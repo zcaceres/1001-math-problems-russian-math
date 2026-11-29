@@ -1,4 +1,5 @@
 import { LETTER_CASE_STORAGE_KEY } from '../../src/explore/preferences.ts'
+import { playbackStatus } from '../../src/explore/queries.ts'
 import {
   closeFamilySettings,
   openFamilySettings,
@@ -79,7 +80,8 @@ export const closeFamilySettingsCommand: Command = {
     const res = closeFamilySettings(world.familyGate)
     if (!res.ok) return err(res.error)
     world.familyGate = res.value.gate
-    return ok(['family gate: closed (re-locked; audio idle)'])
+    const status = playbackStatus(world.audio.state())
+    return ok([`family gate: closed (re-locked; audio ${status})`])
   },
 }
 

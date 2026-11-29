@@ -63,7 +63,7 @@ recognize, and nothing else.
 
 ### Next
 
-*(All planned slices for `explore-sound-cards` are Done.)*
+- **Minor doc/test naming cleanup** *(from `notes/2026-11-28-explore-sound-cards-verify.md`)*: update historical `REQUIREMENTS.md:22` source-list paths and `tests/title-screen.spec.ts` filename if desired (`EX-10` menu-open audio-stop test added).
 
 ## Deferred
 

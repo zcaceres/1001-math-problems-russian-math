@@ -13,6 +13,11 @@ export type ListeningRound = {
 
 export type SwitchActivityResult =
   | {
+      readonly activity: 'unchanged'
+      readonly session: Session
+      readonly effect: { readonly kind: 'none' }
+    }
+  | {
       readonly activity: 'explore'
       readonly session: Session
       readonly effect: PlaybackEffect

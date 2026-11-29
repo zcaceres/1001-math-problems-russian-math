@@ -13,6 +13,13 @@ stopped: a.mp3
 started listen: Las vocales | choices: i, a | target: a | state: waiting
 playing phoneme: a.mp3
 
+# Re-selecting listen while already in listen is a calm no-op preserving round and audio (LF-6, D39)
+> switch-activity listen
+activity already listen
+
+> round-status
+Las vocales | choices: i, a | target: a | state: waiting | audio: playing (a.mp3)
+
 # Switching Collection in listen starts a fresh consonant round and autoplays isolated phoneme (LF-6, D1, D4, D14, D33)
 > rng queue 0 0.34 0.1
 rng queued: 0, 0.34, 0.1

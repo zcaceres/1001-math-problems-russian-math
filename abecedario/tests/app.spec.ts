@@ -39,6 +39,11 @@ test.beforeEach(async ({ page }) => {
         super(source)
         this.addEventListener('playing', () => sessionStorage.setItem('last-audio', this.currentSrc))
       }
+
+      override pause() {
+        if (!this.ended) sessionStorage.setItem('last-stopped-audio', this.currentSrc)
+        super.pause()
+      }
     }
   })
   await page.goto('/')
@@ -353,4 +358,34 @@ test('horizontal swipes wrap around cards without triggering the card underneath
   await expect(page.locator('.hero-letter')).toHaveText('u')
   await drag(-50, 110)
   await expect(page.locator('.hero-letter')).toHaveText('u')
+})
+
+test('opening the menu immediately stops active audio (EX-10, D12, I1)', async ({ page }) => {
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/a.mp3')
+  await page.evaluate(() => {
+    sessionStorage.removeItem('last-audio')
+    sessionStorage.removeItem('last-stopped-audio')
+  })
+  await page.getByRole('button', { name: 'Escuchar la palabra abeja' }).click()
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/abeja.mp3')
+  await openMenu(page)
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-stopped-audio'))).toContain('/audio/abeja.mp3')
+  await expect(page.locator('.hero-illustration.is-speaking')).toHaveCount(0)
+})
+
+test('hiding the page cancels an in-progress 2-second Family Gate hold (D40, FS-2, I5)', async ({ page }) => {
+  await selectMenuOption(page, 'Para familias')
+  const button = page.getByRole('button', { name: 'Mantén presionado para entrar' })
+  await button.focus()
+  await page.keyboard.down('Space')
+  await expect(page.locator('.hold-button.is-holding')).toBeVisible()
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' })
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await expect(page.locator('.hold-button.is-holding')).toHaveCount(0)
+  await page.waitForTimeout(2100)
+  await expect(page.getByRole('heading', { name: 'Un espacio para familias.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Crecer a su ritmo.' })).toHaveCount(0)
+  await page.keyboard.up('Space')
 })

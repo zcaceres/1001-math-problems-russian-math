@@ -183,4 +183,28 @@ describe('src/listen domain core (LF-1 to LF-5, D14, D33, D34)', () => {
     expect(switchActivity(activeSession(), 'listen', emptyCollection, () => 0).ok).toBe(false)
     expect(switchActivity(activeSession(), 'listen', singleCardCollection, () => 0).ok).toBe(false)
   })
+
+  it('treats switching to the already-active Activity as a calm no-op and lets startRound initialize a fresh Collection round (D39)', () => {
+    const consonants = getCollection('consonants')
+    const explore = activeSession({ activity: 'explore' })
+    expect(switchActivity(explore, 'explore', vowels, () => 0)).toEqual({
+      ok: true,
+      value: { activity: 'unchanged', session: explore, effect: { kind: 'none' } },
+    })
+
+    const listen = activeSession({ activity: 'listen' })
+    expect(switchActivity(listen, 'listen', vowels, () => 0)).toEqual({
+      ok: true,
+      value: { activity: 'unchanged', session: listen, effect: { kind: 'none' } },
+    })
+
+    const rng = createRandomnessMock()
+    rng.queue([0, 0.34, 0.1])
+    const fresh = startRound(activeSession({ activity: 'listen', collectionId: 'consonants' }), null, consonants, rng.next)
+    expect(fresh.ok).toBe(true)
+    if (!fresh.ok) return
+    expect(fresh.value.round.target.id).toBe(SoundCardId('m'))
+    expect(fresh.value.round.choices.map((c) => c.id)).toEqual([SoundCardId('m'), SoundCardId('s')])
+    expect(fresh.value.effect).toEqual({ kind: 'play', clip: 'm', clipKind: 'phoneme' })
+  })
 })

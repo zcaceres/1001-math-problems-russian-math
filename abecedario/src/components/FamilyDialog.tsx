@@ -40,6 +40,19 @@ export function FamilyDialog({
     if (unlocked) title.current?.focus()
   }, [unlocked])
 
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        clearTimeout(timer.current)
+        timer.current = undefined
+        const cancelled = unlockFamilySettings(gateRef.current, 'cancel', () => new Date())
+        if (cancelled.ok) onGateChange(cancelled.value)
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange)
+  }, [onGateChange])
+
   function close() {
     clearTimeout(timer.current)
     timer.current = undefined
