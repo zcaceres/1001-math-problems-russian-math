@@ -8,9 +8,9 @@ How the journey is built, slice by slice. What it must do is in its
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [REQUIREMENTS.md](../../../REQUIREMENTS.md): system-wide rules, Terminology, D1–D25, D32, I1–I7, U1.
+- [REQUIREMENTS.md](../../../REQUIREMENTS.md): system-wide rules, Terminology, D1–D25, D32, D38, I1–I7, U1.
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): canonical visual tokens, iconography, Sound Card specimens, and core screen layouts (`D32`).
-- [Existing web app](../../../src/App.tsx): Explore UI, [TitleScreen](../../../src/components/TitleScreen.tsx), [ActivityMenu](../../../src/components/ActivityMenu.tsx), [explore/nouns.ts](../../../src/explore/nouns.ts), and [player.ts](../../../src/audio/player.ts).
+- [Existing web app](../../../src/App.tsx): Explore UI, [OpeningScreen](../../../src/components/OpeningScreen.tsx), [ActivityMenu](../../../src/components/ActivityMenu.tsx), [explore/nouns.ts](../../../src/explore/nouns.ts), and [browser-audio/browser.ts](../../../src/integrations/browser-audio/browser.ts).
 - [Multi-source audio recipe](../../../scripts/audio-sources/recording.json): verified human-recorded vowel, word, and isolated consonant phoneme clips (`m`, `p`, `s`, `l`).
 
 ## Shape
@@ -31,7 +31,7 @@ Where this journey lives in the code. Each noun is a type in the context's `noun
 
 | Context | Nouns | Verbs | Queries | Harness commands |
 |---|---|---|---|---|
-| `src/explore/` | `SoundCard`, `Collection`, `Session`, `Preference` | `enterApp`, `playPhoneme`, `playWord`, `stopAudio`, `navigateCard`, `switchCollection`, `toggleMute` | `displayedSymbol`, `displayedWord`, `cardPosition`, `playbackStatus` | `enter-app`, `play-phoneme`, `play-word`, `stop-audio`, `navigate-card`, `switch-collection`, `toggle-mute`, `card-status` |
+| `src/explore/` | `SoundCard`, `Collection`, `Session`, `Preference` | `enterApp`, `playPhoneme`, `playWord`, `stopAudio`, `navigateCard`, `switchCollection`, `toggleMute` | `displayedSymbol`, `displayedWord`, `cardPosition`, `playbackStatus` | `enter-app`, `play-phoneme`, `play-word`, `stop-audio`, `navigate-card`, `switch-collection`, `toggle-mute`, `displayed-symbol`, `displayed-word`, `card-position`, `playback-status`, `card-status` |
 
 ## External systems
 

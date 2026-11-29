@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { BrowserAudio, type PlaybackStatus } from './player'
+import { BrowserAudio, type PlaybackStatus } from './browser'
 
 class FakeAudio {
   static instances: FakeAudio[] = []
@@ -10,7 +10,7 @@ class FakeAudio {
   constructor(public source: string) { FakeAudio.instances.push(this) }
 }
 
-describe('audio player', () => {
+describe('BrowserAudio adapter', () => {
   let player: BrowserAudio
   let states: PlaybackStatus[]
 

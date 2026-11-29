@@ -5,7 +5,7 @@ import { Icon } from './Icon'
  * Tap-to-enter opening screen (D18, D19, I7). Never auto-dismisses: an explicit
  * user gesture unlocks Browser Audio before Explorar autoplays the first Sound Card.
  */
-export function TitleScreen({ onEnter }: { onEnter: (restoreFocus: boolean) => void }) {
+export function OpeningScreen({ onEnter }: { onEnter: (restoreFocus: boolean) => void }) {
   const screen = useRef<HTMLElement>(null)
   const entered = useRef(false)
 

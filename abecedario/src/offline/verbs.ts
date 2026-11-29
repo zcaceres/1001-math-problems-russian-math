@@ -9,7 +9,7 @@ import type {
 } from './nouns.ts'
 import type { FetchAssetPort } from './ports.ts'
 
-export const isSameOriginAssetPath = (path: string): boolean => {
+const isSameOriginAssetPath = (path: string): boolean => {
   if (path.length === 0) return false
   if (/^[a-z][a-z0-9+.-]*:/i.test(path)) return false
   if (path.startsWith('//')) return false
@@ -18,7 +18,7 @@ export const isSameOriginAssetPath = (path: string): boolean => {
   return true
 }
 
-export const normalizeRequestPath = (requestPath: string): string => {
+const normalizeRequestPath = (requestPath: string): string => {
   const withoutQuery = requestPath.split('?')[0] ?? ''
   const trimmed = withoutQuery.replace(/^\/+/, '').replace(/^\.\//, '')
   return trimmed === '' ? 'index.html' : trimmed

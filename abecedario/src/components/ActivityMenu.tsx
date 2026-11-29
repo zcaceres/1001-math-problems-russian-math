@@ -23,7 +23,7 @@ export function ActivityMenu({
   onCollectionChange,
   onSelectCard,
   onMuteChange,
-  onFamilies,
+  onOpenFamilySettings,
 }: {
   triggerRef: RefObject<HTMLButtonElement | null>
   activity: Activity
@@ -37,7 +37,7 @@ export function ActivityMenu({
   onCollectionChange: (collection: CollectionId) => void
   onSelectCard: (index: number) => void
   onMuteChange: () => void
-  onFamilies: () => void
+  onOpenFamilySettings: () => void
 }) {
   const popover = useRef<HTMLDivElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
@@ -125,7 +125,7 @@ export function ActivityMenu({
           <button className="menu-option" aria-label={muted ? 'Activar sonido' : 'Silenciar sonido'} aria-pressed={muted} onClick={() => select(onMuteChange)}>
             <Icon name={muted ? 'muted' : 'sound'} /><span>{muted ? 'Activar sonido' : 'Silenciar sonido'}</span>
           </button>
-          <button className="menu-option" onClick={() => select(onFamilies)}>
+          <button className="menu-option" onClick={() => select(onOpenFamilySettings)}>
             <Icon name="lock" /><span>Para familias</span>
           </button>
         </div>

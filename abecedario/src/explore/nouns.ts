@@ -1,4 +1,4 @@
-import type { Brand } from '../shared/types.ts'
+import type { Activity, Brand } from '../shared/types.ts'
 
 export type CollectionId = 'vowels' | 'consonants'
 export type LetterCase = 'lower' | 'upper'
@@ -37,7 +37,7 @@ export type Session =
   | { readonly screen: 'opening' }
   | {
       readonly screen: 'active'
-      readonly activity: 'explore' | 'listen'
+      readonly activity: Activity
       readonly collectionId: CollectionId
       readonly index: number
       readonly muted: boolean

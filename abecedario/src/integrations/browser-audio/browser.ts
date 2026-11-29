@@ -1,21 +1,21 @@
-import type { PlaybackStatus } from '../shared/types.ts'
+import type { PlaybackStatus } from '../../shared/types.ts'
 
 export type { PlaybackStatus }
 export type PlaybackListener = (status: PlaybackStatus) => void
 
 /**
- * Single-channel audio playback adapter. Session.muted owns mute state (D17);
+ * Single-channel Browser Audio adapter. Session.muted owns mute state (D17);
  * an iPad implementation can replace BrowserAudio with an AVAudioPlayer adapter
  * without changing content or activity rules.
  */
-export interface AudioPlayer {
+export interface BrowserAudioAdapter {
   play(source: string): Promise<void>
   stop(): void
   subscribe(listener: PlaybackListener): () => void
   dispose(): void
 }
 
-export class BrowserAudio implements AudioPlayer {
+export class BrowserAudio implements BrowserAudioAdapter {
   private current: HTMLAudioElement | undefined
   private listeners = new Set<PlaybackListener>()
   private status: PlaybackStatus = 'idle'
