@@ -40,7 +40,7 @@ noun marked *(derived)* is computed from others, never stored, and its entry say
 - **Collection:** an ordered, named group of at least two Sound Cards introduced together, such as *Las vocales* or *Primeras consonantes* (D4, D13).
 - **Activity:** the active learning mode — either `explore` (*Explorar*) or `listen` (*Escuchar y encontrar*) (D5, D13).
 - **Listening Round:** one turn of *Escuchar y encontrar* containing a target Sound Card, two distinct choice Sound Cards (including the target), and an answer state (`waiting` | `again` | `found`) (D5, D13).
-- **Session:** ephemeral in-memory runtime state for the current page load: active Activity, active Collection, current Sound Card index, mute flag, active Listening Round, opening-screen visibility, and Family Gate state (D11, D13, D36).
+- **Session:** shared ephemeral in-memory runtime state for the current page load: opening-screen visibility, active Activity, active Collection, current Sound Card index, and mute flag; **Listening Round** and **Family Gate** remain sibling context-local ephemeral nouns (D11, D13, D36, D38).
 - **Family Gate:** ephemeral 2-second press-and-hold adult guard state for *Para familias* (`closed` | `locked` with optional hold start timestamp | `unlocked`) (D12, D35, D36, I5).
 - **Preference:** persisted local browser configuration; currently only `letterCase` (`lower` | `upper`, defaulting to `lower`) (D11, D13).
 - **Displayed Symbol** *(derived)*: the visual text rendered for a Sound Card's written symbol, derived from the Sound Card and the current `letterCase` using Spanish (`es`) casing rules (D11, D13, D23, D25).
@@ -288,6 +288,10 @@ for an undecided rule and will change with it.
 ### D37. Direct Sound Card jump switches from Listen and Find to Explorar
 
 - **Decided (2026-11-28):** Selecting a specific Sound Card directly from the menu (`navigate card` to a card id) while Activity is `listen` switches Activity to `explore`, clears the active Listening Round, and presents that Sound Card with phoneme autoplay when unmuted (`D5`, `D14`, `D22`). Step/swipe card navigation (`next`, `previous`, `swipe`) and `play word` remain `explore`-only and are refused while Activity is `listen` (`D5`, `D21`, `D34`).
+
+### D38. Session scope decoupled from context-local ephemeral state
+
+- **Decided (2026-11-28):** Narrows **Session** to the shared in-memory runtime fields needed across activities (opening-screen visibility, active Activity, active Collection, current Sound Card index, and mute flag). **Listening Round** (`src/listen/`) and **Family Gate** (`src/family/`) remain sibling context-local ephemeral nouns rather than fields on `Session` (`D11`, `D13`, `D36`).
 
 ## Undecided Questions
 
