@@ -47,12 +47,12 @@ Scenario: Choosing the distractor gently repeats the target phoneme without puni
   Then answer state becomes "again" with zero scores, timers, or punitive feedback (D2, D5, I4)
   And Browser Audio stops any active clip and replays target phoneme "a.mp3" (D12, I1)
 
-@LF-4 @D5 @D8 @D12 @D33 @I1 @I2 @I4
-Scenario: Choosing the matching Sound Card plays its example word and reveals Next without auto-advancing
+@LF-4 @D5 @D8 @D12 @D33 @D47 @I1 @I2 @I4
+Scenario: Choosing the matching Sound Card plays its primary Example Word and reveals Next without auto-advancing
   Given Child is in listen on a Listening Round targeting "a" with choices "i" and "a"
   When Child performs choose card for target "a"
   Then answer state becomes "found" (D5)
-  And Browser Audio stops any active clip and plays human-recorded word "abeja.mp3" (D8, D12, I1, I2)
+  And Browser Audio stops any active clip and plays human-recorded primary Example Word "abeja.mp3" (D8, D12, D47, I1, I2)
   And the round remains on "found" without auto-advancing (I4)
 ```
 

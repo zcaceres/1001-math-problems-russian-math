@@ -13,10 +13,14 @@ describe('Sound Card catalog and audio provenance (D1, D4, D8, I2)', () => {
     expect(getCollection('consonants').cards.map((card) => card.symbol)).toEqual(['m', 'p', 's', 'l'])
   })
 
-  it('uses unique Sound Cards and matching initial sounds', () => {
+  it('uses unique Sound Cards and matching initial sounds across every Example Word', () => {
     expect(new Set(SOUND_CARDS.map((card) => card.id)).size).toBe(SOUND_CARDS.length)
     for (const card of SOUND_CARDS) {
-      expect(card.word.startsWith(card.symbol)).toBe(true)
+      expect(card.examples.length).toBeGreaterThanOrEqual(1)
+      for (const example of card.examples) {
+        const normalized = example.word.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        expect(normalized.startsWith(card.symbol)).toBe(true)
+      }
     }
   })
 
@@ -30,11 +34,14 @@ describe('Sound Card catalog and audio provenance (D1, D4, D8, I2)', () => {
 
   it('ships all illustrations, phoneme clips, and word clips as local files', () => {
     for (const card of SOUND_CARDS) {
-      expect(existsSync(resolve(`public/images/${card.image}.svg`))).toBe(true)
-      for (const clip of [card.phonemeClip, card.wordClip]) {
-        const file = resolve(`public/audio/${clip}.mp3`)
-        expect(existsSync(file), file).toBe(true)
-        expect(readFileSync(file).byteLength).toBeGreaterThan(500)
+      const phonemeFile = resolve(`public/audio/${card.phonemeClip}.mp3`)
+      expect(existsSync(phonemeFile), phonemeFile).toBe(true)
+      expect(readFileSync(phonemeFile).byteLength).toBeGreaterThan(500)
+      for (const example of card.examples) {
+        expect(existsSync(resolve(`public/images/${example.image}.svg`))).toBe(true)
+        const wordFile = resolve(`public/audio/${example.wordClip}.mp3`)
+        expect(existsSync(wordFile), wordFile).toBe(true)
+        expect(readFileSync(wordFile).byteLength).toBeGreaterThan(500)
       }
     }
   })
@@ -47,7 +54,10 @@ describe('Sound Card catalog and audio provenance (D1, D4, D8, I2)', () => {
   })
 
   it('pins every audio file to a human recording and its cut recipe (D8, I2)', () => {
-    const ids = SOUND_CARDS.flatMap((card) => [card.phonemeClip, card.wordClip]).sort()
+    const ids = SOUND_CARDS.flatMap((card) => [
+      card.phonemeClip,
+      ...card.examples.map((example) => example.wordClip),
+    ]).sort()
     const sources = recording.sources as Record<
       string,
       { sha256: string; kind: string; decodedDurationSeconds: number }
@@ -64,7 +74,9 @@ describe('Sound Card catalog and audio provenance (D1, D4, D8, I2)', () => {
     const cuts = new Map(recording.clips.map((clip) => [clip.id, clip]))
     for (const card of SOUND_CARDS) {
       expect(cuts.get(card.phonemeClip)?.kind).toBe('letter')
-      expect(cuts.get(card.wordClip)).toMatchObject({ kind: 'word', text: card.word })
+      for (const example of card.examples) {
+        expect(cuts.get(example.wordClip)).toMatchObject({ kind: 'word', text: example.word })
+      }
     }
     const recipe = readFileSync(resolve('scripts/audio-sources/recording.json'))
     expect(recordingChecksums.recipeSha256).toBe(createHash('sha256').update(recipe).digest('hex'))

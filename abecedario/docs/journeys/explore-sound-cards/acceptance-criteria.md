@@ -19,6 +19,7 @@ holds only for the prototype's stand-in until that question is decided.
 3. **Browse the Collection.** Child moves through Sound Cards using wrap-around arrows or horizontal swipe gestures, seeing updated Card Position and hearing each new phoneme automatically when unmuted.
 4. **Switch Collection.** Child or Family Member jumps directly to a Sound Card or switches between staged Collections, stopping active audio, resetting position, and autoplaying the newly shown phoneme when unmuted.
 5. **Handle interruptions and audio failures.** Mute, menu open, page backgrounding, Browser Audio failures, and blocked Local Storage degrade calmly without trapping the Child.
+6. **Turn pages through Example Words.** Previous/next arrows and horizontal swipes step word-by-word through a Sound Card's Example Words (with phoneme autoplay and visual-only Word Position dots) before crossing into the adjacent Sound Card, while menu jumps and Collection switches reset to Word Position 1.
 
 ## 1. Enter app
 
@@ -144,4 +145,33 @@ Scenario: Blocked Local Storage falls back silently to lowercase
   Given Local Storage throws on read and write for key "abecedario-letter-case"
   When Child opens the app and enters explore
   Then Preference letterCase defaults silently to "lower" with no error shown (D3, D11, I3)
+```
+
+## 6. Turn pages through Example Words
+
+```gherkin
+@EX-13 @D41 @D42 @D43 @D44 @D48
+Scenario: Forward page turns step through a Sound Card's Example Words before moving to the next Sound Card
+  Given Child is in explore on Sound Card "a" at Word Position 1 of its Example Words and Session is unmuted
+  When Child performs navigate card next or swipes horizontally left
+  Then if another Example Word remains on "a", Word Position advances on "a", Displayed Word and illustration update, play word plays that Example Word's clip, and play phoneme autoplays "a.mp3" (D41, D42, D43, D44)
+  And when advancing past the last Example Word of "a", active Sound Card moves to "e" at Word Position 1 with "e.mp3" autoplaying (D41, D42)
+  And a visual-only Word Position dot row reflects the active Example Word alongside the bottom Card Position letter dots (D43)
+
+@EX-14 @D20 @D21 @D41 @D42 @D45 @D48
+Scenario: Backward page turns mirror picture-book continuity across Example Word and Collection boundaries
+  Given Child is in explore on Collection "Las vocales" and Session is unmuted
+  When Child performs navigate card previous or swipes horizontally right from Word Position 1 of "e"
+  Then active Sound Card becomes "a" at its last Example Word and "a.mp3" autoplays (D42, D45)
+  When Child performs navigate card previous or swipes horizontally right from Word Position 1 of "a"
+  Then active Sound Card wraps to "u" at its last Example Word and "u.mp3" autoplays (D20, D42, D45)
+
+@EX-15 @D5 @D37 @D44 @D46 @D47
+Scenario: Menu jumps and Collection switches reset Word Position to 1, returning from listen preserves Word Position, and listen uses the primary Example Word
+  Given Child is in explore on Sound Card "a" at a non-first Example Word
+  When Family Member performs switch activity to "listen" and then switch activity back to "explore"
+  Then Sound Card "a" and its active Word Position are preserved (D46)
+  And matching a Sound Card in Escuchar y encontrar plays that Sound Card's primary (first) Example Word (D47)
+  When Family Member performs navigate card directly to "e" or switch collection to "Primeras consonantes"
+  Then Word Position resets to 1 (D46)
 ```

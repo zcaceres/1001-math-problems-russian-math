@@ -24,9 +24,11 @@ test('production build emits a complete same-origin Build Manifest and stamped s
   expect(manifest.assets.every((asset) => !/^(https?:|\/\/|\.\.)/i.test(asset))).toBe(true)
 
   for (const card of SOUND_CARDS) {
-    expect(manifest.assets).toContain(`images/${card.image}.svg`)
     expect(manifest.assets).toContain(`audio/${card.phonemeClip}.mp3`)
-    expect(manifest.assets).toContain(`audio/${card.wordClip}.mp3`)
+    for (const example of card.examples) {
+      expect(manifest.assets).toContain(`images/${example.image}.svg`)
+      expect(manifest.assets).toContain(`audio/${example.wordClip}.mp3`)
+    }
   }
 })
 

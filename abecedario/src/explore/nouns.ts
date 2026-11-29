@@ -16,13 +16,17 @@ export type NavigateTarget =
 export type SoundCardId = Brand<string, 'SoundCardId'>
 export const SoundCardId = (id: string): SoundCardId => id as SoundCardId
 
+export type ExampleWord = {
+  readonly word: string
+  readonly wordClip: string
+  readonly image: string
+}
+
 export type SoundCard = {
   readonly id: SoundCardId
   readonly symbol: string
-  readonly word: string
-  readonly image: string
   readonly phonemeClip: string
-  readonly wordClip: string
+  readonly examples: readonly [ExampleWord, ...ExampleWord[]]
   readonly color: string
   readonly wash: string
 }
@@ -40,6 +44,7 @@ export type Session =
       readonly activity: Activity
       readonly collectionId: CollectionId
       readonly index: number
+      readonly wordIndex: number
       readonly muted: boolean
     }
 
@@ -55,19 +60,24 @@ export type SessionActionResult = {
 
 export const initialSession = (): Session => ({ screen: 'opening' })
 
+export const primaryExampleWord = (card: SoundCard): ExampleWord => card.examples[0]
+
+export const activeExampleWord = (card: SoundCard, wordIndex: number): ExampleWord =>
+  card.examples[wordIndex] ?? card.examples[0]
+
 const VOWEL_CARDS: readonly SoundCard[] = [
-  { id: SoundCardId('a'), symbol: 'a', word: 'abeja', image: 'abeja', phonemeClip: 'a', wordClip: 'abeja', color: '#b76b53', wash: '#f4e9df' },
-  { id: SoundCardId('e'), symbol: 'e', word: 'elefante', image: 'elefante', phonemeClip: 'e', wordClip: 'elefante', color: '#8a9161', wash: '#eceddf' },
-  { id: SoundCardId('i'), symbol: 'i', word: 'iglú', image: 'iglu', phonemeClip: 'i', wordClip: 'iglu', color: '#b38b4a', wash: '#f6efdc' },
-  { id: SoundCardId('o'), symbol: 'o', word: 'oso', image: 'oso', phonemeClip: 'o', wordClip: 'oso', color: '#7d95a2', wash: '#e8eef0' },
-  { id: SoundCardId('u'), symbol: 'u', word: 'uvas', image: 'uvas', phonemeClip: 'u', wordClip: 'uvas', color: '#a1849c', wash: '#f0e8ee' },
+  { id: SoundCardId('a'), symbol: 'a', phonemeClip: 'a', examples: [{ word: 'abeja', wordClip: 'abeja', image: 'abeja' }], color: '#b76b53', wash: '#f4e9df' },
+  { id: SoundCardId('e'), symbol: 'e', phonemeClip: 'e', examples: [{ word: 'elefante', wordClip: 'elefante', image: 'elefante' }], color: '#8a9161', wash: '#eceddf' },
+  { id: SoundCardId('i'), symbol: 'i', phonemeClip: 'i', examples: [{ word: 'iglú', wordClip: 'iglu', image: 'iglu' }], color: '#b38b4a', wash: '#f6efdc' },
+  { id: SoundCardId('o'), symbol: 'o', phonemeClip: 'o', examples: [{ word: 'oso', wordClip: 'oso', image: 'oso' }], color: '#7d95a2', wash: '#e8eef0' },
+  { id: SoundCardId('u'), symbol: 'u', phonemeClip: 'u', examples: [{ word: 'uvas', wordClip: 'uvas', image: 'uvas' }], color: '#a1849c', wash: '#f0e8ee' },
 ]
 
 const CONSONANT_CARDS: readonly SoundCard[] = [
-  { id: SoundCardId('m'), symbol: 'm', word: 'manzana', image: 'manzana', phonemeClip: 'm', wordClip: 'manzana', color: '#b76b53', wash: '#f4e9df' },
-  { id: SoundCardId('p'), symbol: 'p', word: 'pato', image: 'pato', phonemeClip: 'p', wordClip: 'pato', color: '#b38b4a', wash: '#f6efdc' },
-  { id: SoundCardId('s'), symbol: 's', word: 'sol', image: 'sol', phonemeClip: 's', wordClip: 'sol', color: '#8a9161', wash: '#eceddf' },
-  { id: SoundCardId('l'), symbol: 'l', word: 'luna', image: 'luna', phonemeClip: 'l', wordClip: 'luna', color: '#7d95a2', wash: '#e8eef0' },
+  { id: SoundCardId('m'), symbol: 'm', phonemeClip: 'm', examples: [{ word: 'manzana', wordClip: 'manzana', image: 'manzana' }], color: '#b76b53', wash: '#f4e9df' },
+  { id: SoundCardId('p'), symbol: 'p', phonemeClip: 'p', examples: [{ word: 'pato', wordClip: 'pato', image: 'pato' }], color: '#b38b4a', wash: '#f6efdc' },
+  { id: SoundCardId('s'), symbol: 's', phonemeClip: 's', examples: [{ word: 'sol', wordClip: 'sol', image: 'sol' }], color: '#8a9161', wash: '#eceddf' },
+  { id: SoundCardId('l'), symbol: 'l', phonemeClip: 'l', examples: [{ word: 'luna', wordClip: 'luna', image: 'luna' }], color: '#7d95a2', wash: '#e8eef0' },
 ]
 
 /**

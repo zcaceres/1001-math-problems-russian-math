@@ -36,17 +36,19 @@ noun marked *(derived)* is computed from others, never stored, and its entry say
 
 ### Nouns
 
-- **Sound Card:** one teachable Spanish phonics unit holding a written symbol (a single letter like `a` or `ñ`, a digraph like `ch`/`ll`/`rr`, or a sound variant of a context-dependent letter), its human-recorded phoneme clip, an example word, its human-recorded word clip, an illustration, and visual palette (D1, D8, D9, D13).
+- **Sound Card:** one teachable Spanish phonics unit holding a written symbol (a single letter like `a` or `ñ`, a digraph like `ch`/`ll`/`rr`, or a sound variant of a context-dependent letter), its human-recorded phoneme clip, an ordered list of **Example Words** (with the first serving as its primary Example Word), and a visual palette (D1, D8, D9, D13, D41, D44).
+- **Example Word:** one simple, toddler-friendly Latin American Spanish word belonging to a **Sound Card**, holding its `word` text, its human-recorded `wordClip`, and its matching `image` illustration (D8, D13, D41, D44).
 - **Collection:** an ordered, named group of at least two Sound Cards introduced together, such as *Las vocales* or *Primeras consonantes* (D4, D13).
 - **Activity:** the active learning mode — either `explore` (*Explorar*) or `listen` (*Escuchar y encontrar*) (D5, D13).
 - **Listening Round:** one turn of *Escuchar y encontrar* containing a target Sound Card, two distinct choice Sound Cards (including the target), and an answer state (`waiting` | `again` | `found`) (D5, D13).
-- **Session:** shared ephemeral in-memory runtime state for the current page load: opening-screen visibility, active Activity, active Collection, current Sound Card index, and mute flag; **Listening Round** and **Family Gate** remain sibling context-local ephemeral nouns (D11, D13, D36, D38).
+- **Session:** shared ephemeral in-memory runtime state for the current page load: opening-screen visibility, active Activity, active Collection, current Sound Card index, active Example Word index (`wordIndex`, defaulting to `0`), and mute flag; **Listening Round** and **Family Gate** remain sibling context-local ephemeral nouns (D11, D13, D36, D38, D44).
 - **Family Gate:** ephemeral 2-second press-and-hold adult guard state for *Para familias* (`closed` | `locked` with optional hold start timestamp | `unlocked`) (D12, D35, D36, I5).
 - **Preference:** persisted local browser configuration; currently only `letterCase` (`lower` | `upper`, defaulting to `lower`) (D11, D13).
 - **Displayed Symbol** *(derived)*: the visual text rendered for a Sound Card's written symbol, derived from the Sound Card and the current `letterCase` using Spanish (`es`) casing rules (D11, D13, D23, D25).
-- **Displayed Word** *(derived)*: the visual text rendered for a Sound Card's example word, derived from the Sound Card and the current `letterCase` using Spanish (`es`) casing rules (D11, D23, D25).
+- **Displayed Word** *(derived)*: the visual text rendered for the active **Example Word**, derived from the Example Word and the current `letterCase` using Spanish (`es`) casing rules (D11, D23, D25, D44).
 - **Playback Status** *(derived)*: the audio adapter's current state (`idle` | `playing` | `unavailable`), observed from Browser Audio rather than stored (D12, D13).
 - **Card Position** *(derived)*: the 1-based position of the current Sound Card within the active Collection (`index + 1` of `collection.length`) (D13).
+- **Word Position** *(derived)*: the 1-based position of the active **Example Word** within the current Sound Card (`wordIndex + 1` of `card.examples.length`) (D13, D43, D44).
 - **Build Manifest:** the build-time version identifier and complete list of same-origin bundled assets (HTML, JS, CSS, fonts, Web App Manifest, PNG/SVG icons and illustrations, and MP3 clips) to precache (D10, D27, D31).
 - **Offline Cache:** a versioned browser cache storing all precached assets for one Build Manifest (D10, D30, D31).
 
@@ -56,7 +58,7 @@ noun marked *(derived)* is computed from others, never stored, and its entry say
 - **play phoneme:** play a Sound Card's human-recorded phoneme clip, stopping any active clip first (D1, D8, D12, D14).
 - **play word:** play a Sound Card's human-recorded example-word clip, stopping any active clip first (D5, D8, D12).
 - **stop audio:** immediately halt any currently playing audio clip (D12).
-- **navigate card:** move to the next, previous, or a directly chosen Sound Card within the active Collection; direct card selection from *Escuchar y encontrar* switches Activity to `explore` (D5, D14, D37).
+- **navigate card:** turn the page to the next or previous Example Word (crossing into the adjacent Sound Card at word boundaries with wrap-around), or jump directly to a Sound Card's first Example Word; direct card selection from *Escuchar y encontrar* switches Activity to `explore` (D5, D14, D37, D41, D45, D46).
 - **switch activity:** change the Session's active Activity between `explore` and `listen`, stopping audio and resetting round state; selecting the already-active Activity is a calm no-op (D5, D12, D39).
 - **switch collection:** change the Session's active Collection, stopping audio and resetting position and round state (D4, D12, D39).
 - **start round:** generate a new Listening Round from the active Collection without repeating the previous target Sound Card (D5, D14, D39).
@@ -301,6 +303,48 @@ for an undecided rule and will change with it.
 
 - **Decided (2026-11-29):** When **Page Visibility** transitions to `hidden`, any in-progress 2-second press-and-hold on **Family Gate** is cancelled immediately (`unlock family settings` → `cancel`) so elapsed off-screen time cannot unlock *Para familias* (`D12`, `D36`, `I5`).
 
+### D41. Up to ten complete words per Sound Card with unified page-turn navigation
+
+- **Decided (2026-11-29):** Each Sound Card holds an ordered list of up to 10 simple, toddler-friendly Latin American (Guatemalan) Spanish Example Words (avoiding adult filler on scarce-noun letters like `i` and `u`), each with its own human-recorded word clip and matching calm SVG illustration (`D8`, `D48`, `I2`). Production Sound Cards only ship with complete human-recorded words and illustrations (no placeholder or unrecorded words). In *Explorar*, both previous/next arrows and horizontal swipes turn the page word-by-word through the current Sound Card's Example Words before moving to the next Sound Card, while direct Sound Card selection remains in the menu (`D20`, `D21`, `D22`).
+
+### D42. Phoneme autoplay on every Explorar page turn
+
+- **Decided (2026-11-29):** When unmuted, every *Explorar* page turn—including stepping to another word of the same Sound Card as well as crossing into a new Sound Card—automatically plays that Sound Card's isolated human-recorded phoneme (`D1`, `D14`, `D17`, `D22`).
+
+### D43. Dual letter and word progress indicators in Explorar
+
+- **Decided (2026-11-29):** *Explorar* keeps the bottom Collection letter dots (`Card Position`) and adds a subtle, visual-only row of word dots (`role="img"`, e.g. `Palabra 2 de 10`, non-interactive so tiny dots never become accidental toddler touch targets) indicating `Word Position` among the current Sound Card's Example Words (`D13`, `D23`, `D32`, `D44`).
+
+### D44. Example Word and Word Position vocabulary
+
+- **Decided (2026-11-29):** Names each `{ word, wordClip, image }` entry on a **Sound Card** an **Example Word**, adds derived noun **Word Position** (`wordIndex + 1` of the Sound Card's Example Words), and adds ephemeral `wordIndex` (defaulting to `0`) to **Session** (`D13`, `D38`, `D41`, `D43`).
+
+### D45. Continuous picture-book backward navigation and wrap-around
+
+- **Decided (2026-11-29):** Turning the page backward (`navigate card previous` or swipe right) steps to the previous Example Word of the current Sound Card; from Word Position 1 it lands on the last Example Word of the preceding Sound Card, wrapping from the Collection's first Sound Card word 1 to the Collection's last Sound Card's last Example Word (`D20`, `D21`, `D41`).
+
+### D46. Compact menu jumps, Collection resets, and Activity preservation
+
+- **Decided (2026-11-29):** The collapsible menu remains compact with one button per Sound Card (labeled with its primary/first Example Word). Direct Sound Card selection (`navigate card to <card-id>`) and `switch collection` reset `wordIndex` to `0` (Word Position 1), while returning to `explore` from `listen` (`switch activity explore`) preserves the active Sound Card and `wordIndex` (`D5`, `D37`, `D39`, `D41`, `D44`).
+
+### D47. Escuchar y encontrar uses each Sound Card's primary Example Word
+
+- **Decided (2026-11-29):** When a Child matches a Sound Card in *Escuchar y encontrar* (`choose card`), playback uses that Sound Card's primary (first) Example Word (`abeja.mp3`, `elefante.mp3`, etc.), keeping *Escuchar y encontrar* unchanged while multi-word variety in `listen` remains out of scope (`D5`, `D34`, `D41`).
+
+### D48. Curated 84-word Latin American (Guatemalan) Spanish Example Word list
+
+- **Decided (2026-11-29):** Resolves `U3` with 84 toddler-friendly Latin American (Guatemalan) Spanish Example Words across the existing 9 Sound Cards (9 existing primary words + 75 new; up to 10 per letter, keeping `i` at 8 and `u` at 6 to avoid adult filler):
+  - `a` (10): `abeja`, `avión`, `árbol`, `agua`, `araña`, `arcoíris`, `ardilla`, `anillo`, `almohada`, `aguacate`
+  - `e` (10): `elefante`, `estrella`, `erizo`, `escoba`, `espejo`, `escalera`, `esponja`, `elote`, `empanada`, `escuela`
+  - `i` (8): `iglú`, `isla`, `imán`, `iguana`, `insecto`, `iglesia`, `invierno`, `idea`
+  - `o` (10): `oso`, `ojo`, `oreja`, `oveja`, `ola`, `olla`, `oruga`, `orca`, `ocho`, `orangután`
+  - `u` (6): `uvas`, `unicornio`, `uña`, `uno`, `universo`, `ukelele`
+  - `m` (10): `manzana`, `mano`, `mariposa`, `mesa`, `mono`, `montaña`, `mamá`, `miel`, `maíz`, `mochila`
+  - `p` (10): `pato`, `perro`, `pez`, `pelota`, `pera`, `piña`, `pulpo`, `puerta`, `pan`, `papá`
+  - `s` (10): `sol`, `sapo`, `silla`, `sandía`, `sombrero`, `sopa`, `serpiente`, `sofá`, `sirena`, `sartén`
+  - `l` (10): `luna`, `león`, `libro`, `lápiz`, `limón`, `leche`, `lobo`, `loro`, `lámpara`, `lentes`
+  Production Sound Cards remain on their 1 existing verified primary Example Word until all 75 new human-recorded MP3 clips and calm SVG illustrations are complete (`D8`, `D41`, `I2`).
+
 ## Undecided Questions
 
 | # | Question | Meanwhile |
@@ -314,3 +358,4 @@ Pointers only, so an old reference to a U# still leads somewhere. The decision s
 | # | Resolved by |
 |---|---|
 | U2 | D33 |
+| U3 | D48 |

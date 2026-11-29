@@ -16,6 +16,7 @@ const activeSession = (): Session => ({
   activity: 'explore',
   collectionId: 'vowels',
   index: 0,
+  wordIndex: 0,
   muted: false,
 })
 

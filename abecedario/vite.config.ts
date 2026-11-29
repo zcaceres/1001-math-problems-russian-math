@@ -59,6 +59,6 @@ export default defineConfig({
   plugins: [react(), precacheManifestPlugin()],
   base: './',
   test: {
-    include: ['src/**/*.test.ts', 'cli/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}', 'cli/**/*.test.ts'],
   },
 })
