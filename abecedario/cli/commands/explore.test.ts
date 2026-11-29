@@ -7,6 +7,10 @@ describe('explore harness commands — edge argument parsing (B1)', () => {
     ['play-phoneme extra', 'error: usage: play-phoneme'],
     ['play-word extra', 'error: usage: play-word'],
     ['stop-audio extra', 'error: usage: stop-audio'],
+    ['displayed-symbol extra', 'error: usage: displayed-symbol'],
+    ['displayed-word extra', 'error: usage: displayed-word'],
+    ['card-position extra', 'error: usage: card-position'],
+    ['playback-status extra', 'error: usage: playback-status'],
     ['card-status extra', 'error: usage: card-status'],
     ['navigate-card', 'error: usage: navigate-card <next|previous|to <card-id>|swipe <dx> <dy>>'],
     ['navigate-card sideways', 'error: usage: navigate-card <next|previous|to <card-id>|swipe <dx> <dy>>'],
@@ -67,5 +71,32 @@ describe('explore harness commands — Activity guards (D5, D21, D34, D37, @LF-4
       'playing phoneme: e.mp3',
     ])
     expect(await session.exec('round-status')).toEqual(['activity: explore (no active Listening Round)'])
+  })
+})
+
+describe('explore harness commands — 1:1 derived-noun queries (D13, D23, D25)', () => {
+  it('exposes displayed-symbol, displayed-word, card-position, and playback-status on opening and active sessions', async () => {
+    const session = createHarnessSession()
+
+    expect(await session.exec('displayed-symbol')).toEqual(['opening screen (no active Sound Card)'])
+    expect(await session.exec('displayed-word')).toEqual(['opening screen (no active Sound Card)'])
+    expect(await session.exec('card-position')).toEqual(['opening screen (no active Card Position)'])
+    expect(await session.exec('playback-status')).toEqual(['idle'])
+
+    await session.exec('enter-app')
+    expect(await session.exec('displayed-symbol')).toEqual(['a'])
+    expect(await session.exec('displayed-word')).toEqual(['abeja'])
+    expect(await session.exec('card-position')).toEqual(['1/5'])
+    expect(await session.exec('playback-status')).toEqual(['playing'])
+
+    await session.exec('storage set-letter-case upper')
+    await session.exec('navigate-card to i')
+    expect(await session.exec('displayed-symbol')).toEqual(['I'])
+    expect(await session.exec('displayed-word')).toEqual(['IGLÚ'])
+    expect(await session.exec('card-position')).toEqual(['3/5'])
+
+    await session.exec('audio fail-next')
+    await session.exec('play-phoneme')
+    expect(await session.exec('playback-status')).toEqual(['unavailable'])
   })
 })

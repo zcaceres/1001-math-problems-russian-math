@@ -67,7 +67,7 @@ describe('PWA manifest and Montessori letter-tile icons (PW-3, D29)', () => {
   it('replaces the legacy sprout icon across UI components', () => {
     for (const file of [
       'src/components/Icon.tsx',
-      'src/components/TitleScreen.tsx',
+      'src/components/OpeningScreen.tsx',
       'src/components/ActivityMenu.tsx',
       'src/components/FamilyDialog.tsx',
       'src/styles.css',

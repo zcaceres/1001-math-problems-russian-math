@@ -31,7 +31,7 @@ Where this journey lives in the code. Each noun is a type in the context's `noun
 
 | Context | Nouns | Verbs | Queries | Harness commands |
 |---|---|---|---|---|
-| `src/listen/` | `ListeningRound`, `ListeningAnswer`, `ListenActionResult` | `switchActivity`, `startRound`, `chooseCard`, `playPhoneme` | *(uses `displayedSymbol`)* | `switch-activity`, `start-round`, `choose-card`, `round-status` |
+| `src/listen/` | `Activity`, `ListeningRound` | `switchActivity`, `startRound`, `chooseCard`, `playPhoneme` | *(uses `displayedSymbol`)* | `switch-activity`, `start-round`, `choose-card`, `round-status` |
 
 *(Reuses `SoundCard`, `Collection`, `Preference`, `displayedSymbol`, `stopAudio`, `switchCollection`, `toggleMute`, and `playPhoneme` across the shared session in `cli/` and `src/App.tsx`.)*
 

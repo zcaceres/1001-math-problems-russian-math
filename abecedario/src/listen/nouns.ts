@@ -1,6 +1,7 @@
 import type { PlaybackEffect, Session, SoundCard } from '../explore/nouns.ts'
+import type { Activity } from '../shared/types.ts'
 
-export type Activity = 'explore' | 'listen'
+export type { Activity }
 
 export type ListeningAnswer = 'waiting' | 'again' | 'found'
 

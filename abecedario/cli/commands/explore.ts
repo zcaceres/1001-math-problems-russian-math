@@ -131,6 +131,57 @@ export const toggleMuteCommand: Command = {
   },
 }
 
+export const displayedSymbolCommand: Command = {
+  kind: 'domain',
+  usage: 'displayed-symbol',
+  summary: 'derive the Displayed Symbol for the current Sound Card and letterCase',
+  run: async (args, world) => {
+    const parsed = requireNoArgs(args, 'displayed-symbol')
+    if (!parsed.ok) return parsed
+    const card = currentCard(world)
+    if (card === undefined) return ok(['opening screen (no active Sound Card)'])
+    return ok([displayedSymbol(card, currentLetterCase(world))])
+  },
+}
+
+export const displayedWordCommand: Command = {
+  kind: 'domain',
+  usage: 'displayed-word',
+  summary: 'derive the Displayed Word for the current Sound Card and letterCase',
+  run: async (args, world) => {
+    const parsed = requireNoArgs(args, 'displayed-word')
+    if (!parsed.ok) return parsed
+    const card = currentCard(world)
+    if (card === undefined) return ok(['opening screen (no active Sound Card)'])
+    return ok([displayedWord(card, currentLetterCase(world))])
+  },
+}
+
+export const cardPositionCommand: Command = {
+  kind: 'domain',
+  usage: 'card-position',
+  summary: 'derive the 1-based Card Position within the active Collection',
+  run: async (args, world) => {
+    const parsed = requireNoArgs(args, 'card-position')
+    if (!parsed.ok) return parsed
+    if (world.session.screen !== 'active') return ok(['opening screen (no active Card Position)'])
+    const pos = cardPosition(world.session, getCollection(world.session.collectionId))
+    if (pos === null) return ok(['opening screen (no active Card Position)'])
+    return ok([`${pos.current}/${pos.total}`])
+  },
+}
+
+export const playbackStatusCommand: Command = {
+  kind: 'domain',
+  usage: 'playback-status',
+  summary: 'derive the current Playback Status observed from Browser Audio',
+  run: async (args, world) => {
+    const parsed = requireNoArgs(args, 'playback-status')
+    if (!parsed.ok) return parsed
+    return ok([playbackStatus(world.audio.state())])
+  },
+}
+
 export const cardStatusCommand: Command = {
   kind: 'domain',
   usage: 'card-status',

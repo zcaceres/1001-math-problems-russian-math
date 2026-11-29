@@ -32,7 +32,7 @@ Where this journey lives in the code. Each noun is a type in the context's `noun
 
 | Context | Nouns | Verbs | Queries | Harness commands |
 |---|---|---|---|---|
-| `src/offline/` | `CacheVersion`, `BuildManifest`, `OfflineCache`, `CachedAsset`, `ActivateResult`, `ServedAsset` | `installOfflineCache`, `activateOfflineCache`, `serveAsset` | *(none)* | `install-offline-cache`, `activate-offline-cache`, `serve-asset`, `cache-status` |
+| `src/offline/` | `BuildManifest`, `OfflineCache` | `installOfflineCache`, `activateOfflineCache`, `serveAsset` | *(none)* | `install-offline-cache`, `activate-offline-cache`, `serve-asset`, `cache-status` |
 
 ## External systems
 

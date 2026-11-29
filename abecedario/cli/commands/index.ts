@@ -2,9 +2,13 @@ import type { Command } from '../command.ts'
 import { audio } from './audio.ts'
 import { clock } from './clock.ts'
 import {
+  cardPositionCommand,
   cardStatusCommand,
+  displayedSymbolCommand,
+  displayedWordCommand,
   enterAppCommand,
   navigateCardCommand,
+  playbackStatusCommand,
   playPhonemeCommand,
   playWordCommand,
   stopAudioCommand,
@@ -47,6 +51,10 @@ export const commands: Readonly<Record<string, Command>> = {
   'play-word': playWordCommand,
   'stop-audio': stopAudioCommand,
   'toggle-mute': toggleMuteCommand,
+  'displayed-symbol': displayedSymbolCommand,
+  'displayed-word': displayedWordCommand,
+  'card-position': cardPositionCommand,
+  'playback-status': playbackStatusCommand,
   'card-status': cardStatusCommand,
   'open-family-settings': openFamilySettingsCommand,
   'unlock-family-settings': unlockFamilySettingsCommand,

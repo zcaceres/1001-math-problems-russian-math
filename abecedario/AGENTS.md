@@ -105,13 +105,12 @@ Functional DDD: a pure domain core with all I/O at the edges.
 
 ```text
 src/
-  shared/                 shared kernel: Result, Brand and domain ids
+  shared/                 shared kernel: Result, Brand, Now, PlaybackStatus, Activity
   explore/                Explorar Sound Card domain core (catalog, Session, verbs, queries, preferences)
   listen/                 Escuchar y encontrar domain core (Listening Round, autoplay, post-match rules)
   family/                 Para familias domain core (2-second hold gate, letterCase persistence)
   offline/                Offline PWA domain core (Build Manifest, Offline Cache, Range slicing)
-  integrations/<system>/  in-memory mocks for external systems (clock, audio, storage, page-visibility, randomness, SW cache)
-  audio/                  Browser Audio adapter implementing the audio port
+  integrations/<system>/  browser adapters & in-memory mocks for external systems (clock, browser-audio, local-storage, page-visibility, randomness, service-worker-cache)
   platform/               web-specific asset resolution
   components/             React UI components
 cli/                      the domain harness: session, commands, scenario runner
@@ -142,8 +141,10 @@ the boundary; avoid `as`, `!`, and `any`.
 A CLI that runs the domain's verbs and queries as commands, against an in-memory mock of every external system
 (`cli/world.ts`).
 
-- **Domain commands** (`cli/commands/<context>.ts`) are what users do and see: each runs one verb or query under its
-  Terminology name.
+- **Domain commands** (`cli/commands/<context>.ts`) are what users do and see: every Terminology verb and derived-noun
+  query has a 1:1 command under its Terminology name (`displayed-symbol`, `displayed-word`, `card-position`,
+  `playback-status`), alongside composite `*-status` inspection readouts (`card-status`, `round-status`,
+  `family-status`, `cache-status`) that summarize a context's queries together.
 - **World commands** (`cli/commands/<system>.ts`) are what the outside world does, played by its mock: time passing
   (`clock advance 2s`), audio failing, storage throwing, or page visibility changing.
 - **Mocks** live in `src/integrations/<system>/mock.ts`, start from fixtures in the same folder, and implement the

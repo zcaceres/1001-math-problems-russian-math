@@ -151,15 +151,14 @@ clips have been removed so they cannot accidentally overwrite the human voice.
 ## Structure and a future iPad app
 
 ```text
-src/shared/                  Shared kernel: Result, Brand, Now, PlaybackStatus
+src/shared/                  Shared kernel: Result, Brand, Now, PlaybackStatus, Activity
 src/explore/                 Sound Card catalog, Session, Explorar verbs, queries & preferences
 src/listen/                  Escuchar y encontrar pure domain rules (Listening Round, autoplay, D33/D34)
 src/family/                  Para familias pure domain rules (2s Family Gate, letterCase persistence, D35/D36)
 src/offline/                 Offline PWA domain rules (Build Manifest, Offline Cache, MP3 Range slicing)
 src/integrations/<system>/   Browser adapters & deterministic in-memory mocks for external systems
-src/audio/player.ts          Single-channel Browser Audio adapter
 src/platform/assets.ts       Web-specific bundled-asset resolution
-src/components/              React UI components (TitleScreen, ActivityMenu, FamilyDialog, Icon)
+src/components/              React UI components (OpeningScreen, ActivityMenu, FamilyDialog, Icon)
 src/App.tsx                  Thin React shell over canonical domain verbs & queries
 cli/                         Domain harness CLI & scenario runner
 scenarios/                   Executable acceptance scenarios across all four journeys

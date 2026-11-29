@@ -15,3 +15,6 @@ export type Now = () => Date
 
 /** Derived Playback Status observed from Browser Audio (D12, D13). */
 export type PlaybackStatus = 'idle' | 'playing' | 'unavailable'
+
+/** Canonical Activity noun shared across Session and Listening Round (D5, D13). */
+export type Activity = 'explore' | 'listen'

@@ -62,11 +62,10 @@ export const setLetterCaseCommand: Command = {
     }
     const res = setLetterCase(world.familyGate, value, world.storage)
     if (!res.ok) return err(res.error)
+    world.letterCaseOverride = res.value.letterCase
     if (res.value.persisted) {
-      world.letterCaseOverride = null
       return ok([`letterCase: ${res.value.letterCase} (persisted: ${LETTER_CASE_STORAGE_KEY})`])
     }
-    world.letterCaseOverride = res.value.letterCase
     return ok([`letterCase: ${res.value.letterCase} (in-memory only; storage unavailable)`])
   },
 }

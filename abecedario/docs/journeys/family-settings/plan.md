@@ -29,7 +29,7 @@ Where this journey lives in the code. Each noun is a type in the context's `noun
 
 | Context | Nouns | Verbs | Queries | Harness commands |
 |---|---|---|---|---|
-| `src/family/` | `FamilyGate`, `FamilyHoldAction`, `FamilyActionResult` | `openFamilySettings`, `unlockFamilySettings`, `setLetterCase`, `closeFamilySettings` | *(none)* | `open-family-settings`, `unlock-family-settings`, `set-letter-case`, `close-family-settings`, `family-status` |
+| `src/family/` | `FamilyGate` | `openFamilySettings`, `unlockFamilySettings`, `setLetterCase`, `closeFamilySettings` | *(none)* | `open-family-settings`, `unlock-family-settings`, `set-letter-case`, `close-family-settings`, `family-status` |
 
 ## External systems
 

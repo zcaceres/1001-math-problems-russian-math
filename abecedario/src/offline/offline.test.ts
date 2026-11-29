@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { err, ok } from '../shared/types.ts'
 import { CacheVersion, type CachedAsset } from './nouns.ts'
@@ -181,6 +183,94 @@ describe('offline domain — Slice 01 (precache and offline)', () => {
       const container = { register: vi.fn().mockResolvedValue({}) }
       expect(await registerOfflineServiceWorker(container)).toEqual({ registered: true })
       expect(container.register).toHaveBeenCalledWith('./sw.js', { updateViaCache: 'none' })
+    })
+  })
+
+  describe('public/sw.js rolling-deploy cache version consistency (PW-1, PW-4, PW-7, D30, I8)', () => {
+    it('rejects install atomically when manifest.version differs from CACHE_VERSION without touching prior caches', async () => {
+      const SCOPE = 'https://penelope.zach.dev/'
+      const swSource = readFileSync(resolve('public/sw.js'), 'utf8').replaceAll(
+        '__PRECACHE_VERSION__',
+        'abecedario-buildA',
+      )
+
+      const store = new Map<string, Map<string, Response>>()
+      store.set(
+        'abecedario-prev',
+        new Map([
+          [`${SCOPE}index.html`, new Response('<html>prev</html>', { status: 200 })],
+          [SCOPE, new Response('<html>prev</html>', { status: 200 })],
+        ]),
+      )
+
+      const stubFetch = async (input: string | URL | Request): Promise<Response> => {
+        const url =
+          typeof input === 'string'
+            ? new URL(input, SCOPE).href
+            : input instanceof URL
+              ? input.href
+              : input.url
+        if (url === `${SCOPE}precache-manifest.json`) {
+          return new Response(
+            JSON.stringify({ version: 'abecedario-buildB', assets: ['index.html'] }),
+            { status: 200, headers: { 'content-type': 'application/json' } },
+          )
+        }
+        return new Response('<html>buildB</html>', { status: 200, headers: { 'content-type': 'text/html' } })
+      }
+
+      const cachesStub = {
+        async open(name: string) {
+          let entries = store.get(name)
+          if (!entries) {
+            entries = new Map<string, Response>()
+            store.set(name, entries)
+          }
+          const bucket = entries
+          return {
+            async addAll(requests: Array<Request | string>) {
+              for (const req of requests) {
+                const res = await stubFetch(req)
+                const url = typeof req === 'string' ? new URL(req, SCOPE).href : req.url
+                bucket.set(url, res)
+              }
+            },
+            async match(reqOrUrl: Request | string) {
+              const url = typeof reqOrUrl === 'string' ? reqOrUrl : reqOrUrl.url
+              return bucket.get(url)
+            },
+          }
+        },
+        async keys() {
+          return [...store.keys()]
+        },
+        async delete(name: string) {
+          return store.delete(name)
+        },
+      }
+
+      const listeners = new Map<string, (event: unknown) => void>()
+      const selfStub = {
+        location: new URL(SCOPE),
+        registration: { scope: SCOPE },
+        addEventListener(type: string, fn: (event: unknown) => void) {
+          listeners.set(type, fn)
+        },
+      }
+
+      const loadSw = new Function('self', 'caches', 'fetch', 'Request', 'Response', 'Headers', 'URL', swSource)
+      loadSw(selfStub, cachesStub, stubFetch, Request, Response, Headers, URL)
+
+      let pending: Promise<unknown> | undefined
+      listeners.get('install')?.({
+        waitUntil(promise: Promise<unknown>) {
+          pending = promise
+        },
+      })
+
+      await expect(pending).rejects.toThrow(/version mismatch/)
+      expect(store.get('abecedario-prev')?.has(`${SCOPE}index.html`)).toBe(true)
+      expect(store.has('abecedario-buildB')).toBe(false)
     })
   })
 })

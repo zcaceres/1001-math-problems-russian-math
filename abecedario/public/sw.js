@@ -24,10 +24,10 @@ async function precacheBuildManifest() {
       throw new Error(`Refused cross-origin asset: ${asset}`)
     }
   }
-  const cacheName = typeof manifest.version === 'string' && manifest.version.startsWith(CACHE_PREFIX)
-    ? manifest.version
-    : CACHE_VERSION
-  const cache = await caches.open(cacheName)
+  if (CACHE_VERSION.startsWith(CACHE_PREFIX) && manifest.version !== CACHE_VERSION) {
+    throw new Error(`Precache manifest version mismatch: ${manifest.version} !== ${CACHE_VERSION}`)
+  }
+  const cache = await caches.open(CACHE_VERSION)
   const urls = assets.map((asset) => new URL(asset, self.registration.scope).href)
   const rootUrl = new URL('./', self.registration.scope).href
   const requests = [rootUrl, ...urls].map((url) => new Request(url, { cache: 'reload' }))

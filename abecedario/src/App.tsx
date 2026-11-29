@@ -8,11 +8,11 @@ import {
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react'
-import { BrowserAudio, type PlaybackStatus } from './audio/player'
 import { ActivityMenu } from './components/ActivityMenu'
 import { FamilyDialog } from './components/FamilyDialog'
 import { Icon } from './components/Icon'
-import { TitleScreen } from './components/TitleScreen'
+import { OpeningScreen } from './components/OpeningScreen'
+import { BrowserAudio, type PlaybackStatus } from './integrations/browser-audio/browser'
 import {
   getCollection,
   initialSession,
@@ -65,14 +65,14 @@ export function App() {
   const audio = useMemo(() => new BrowserAudio(), [])
   const menuButton = useRef<HTMLButtonElement>(null)
   const exploreButton = useRef<HTMLButtonElement>(null)
-  const focusAfterTitle = useRef(false)
+  const focusAfterOpening = useRef(false)
   const swipeStart = useRef<{ id: number; x: number; y: number } | null>(null)
   const suppressClick = useRef(false)
   const suppressTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const sessionRef = useRef(session)
   sessionRef.current = session
 
-  const showTitle = session.screen === 'opening'
+  const showOpening = session.screen === 'opening'
   const activity: Activity = session.screen === 'active' ? session.activity : 'explore'
   const collectionId: CollectionId = session.screen === 'active' ? session.collectionId : 'vowels'
   const index = session.screen === 'active' ? session.index : 0
@@ -104,8 +104,8 @@ export function App() {
     }
   }, [audio, play])
 
-  const enterFromTitle = useCallback((restoreFocus: boolean) => {
-    focusAfterTitle.current = restoreFocus
+  const enterFromOpening = useCallback((restoreFocus: boolean) => {
+    focusAfterOpening.current = restoreFocus
     const result = enterApp(initialSession(), getCollection('vowels'))
     if (!result.ok) return
     setSession(result.value.session)
@@ -113,11 +113,11 @@ export function App() {
   }, [runEffect])
 
   useEffect(() => {
-    if (!showTitle && focusAfterTitle.current) {
+    if (!showOpening && focusAfterOpening.current) {
       exploreButton.current?.focus({ preventScroll: true })
-      focusAfterTitle.current = false
+      focusAfterOpening.current = false
     }
-  }, [showTitle])
+  }, [showOpening])
 
   useEffect(() => {
     const unsubscribe = audio.subscribe(setPlayback)
@@ -167,7 +167,7 @@ export function App() {
   }
 
   function handlePointerDown(event: ReactPointerEvent<HTMLElement>) {
-    if (showTitle || activity !== 'explore' || familyOpen) return
+    if (showOpening || activity !== 'explore' || familyOpen) return
     if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return
     swipeStart.current = { id: event.pointerId, x: event.clientX, y: event.clientY }
   }
@@ -176,7 +176,7 @@ export function App() {
     const start = swipeStart.current
     if (!start || start.id !== event.pointerId) return
     swipeStart.current = null
-    if (showTitle || activity !== 'explore' || familyOpen) return
+    if (showOpening || activity !== 'explore' || familyOpen) return
     const direction = parseSwipeGesture(event.clientX - start.x, event.clientY - start.y)
     if (direction === null) return
     suppressClick.current = true
@@ -262,7 +262,7 @@ export function App() {
     runEffect(result.value.effect)
   }
 
-  function handleOpenFamilies() {
+  function handleOpenFamilySettings() {
     const result = openFamilySettings(session, familyGate)
     if (!result.ok) return
     setFamilyGate(result.value.gate)
@@ -275,7 +275,7 @@ export function App() {
     setLetterCase(result.value.letterCase)
   }
 
-  function handleCloseFamilies() {
+  function handleCloseFamilySettings() {
     const result = closeFamilySettings(familyGate)
     if (result.ok) {
       setFamilyGate(result.value.gate)
@@ -289,7 +289,7 @@ export function App() {
 
   return (
     <>
-    <div className="app-shell" inert={showTitle} aria-hidden={showTitle || undefined}>
+    <div className="app-shell" inert={showOpening} aria-hidden={showOpening || undefined}>
       <ActivityMenu
         triggerRef={menuButton}
         activity={activity}
@@ -303,7 +303,7 @@ export function App() {
         onCollectionChange={handleSwitchCollection}
         onSelectCard={handleSelectCard}
         onMuteChange={handleToggleMute}
-        onFamilies={handleOpenFamilies}
+        onOpenFamilySettings={handleOpenFamilySettings}
       />
 
       <main
@@ -376,11 +376,11 @@ export function App() {
           letterCase={letterCase}
           onGateChange={setFamilyGate}
           onSetLetterCase={handleSetLetterCase}
-          onClose={handleCloseFamilies}
+          onClose={handleCloseFamilySettings}
         />
       )}
     </div>
-    {showTitle && <TitleScreen onEnter={enterFromTitle} />}
+    {showOpening && <OpeningScreen onEnter={enterFromOpening} />}
     </>
   )
 }
