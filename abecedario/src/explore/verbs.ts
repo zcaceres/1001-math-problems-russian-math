@@ -1,16 +1,16 @@
 import { err, ok, type Result } from '../shared/types.ts'
 import type {
   Collection,
-  ExploreActionResult,
-  ExploreSession,
   NavigateTarget,
+  Session,
+  SessionActionResult,
   SoundCard,
 } from './nouns.ts'
 
 export const enterApp = (
-  session: ExploreSession,
+  session: Session,
   collection: Collection,
-): Result<ExploreActionResult, string> => {
+): Result<SessionActionResult, string> => {
   if (session.screen !== 'opening') {
     return err('app is already open')
   }
@@ -31,13 +31,13 @@ export const enterApp = (
 }
 
 export const playPhoneme = (
-  session: ExploreSession,
+  session: Session,
   card: SoundCard,
-): Result<ExploreActionResult, string> => {
+): Result<SessionActionResult, string> => {
   if (session.screen !== 'active') {
     return err('enter the app before interacting with Sound Cards')
   }
-  const nextSession: ExploreSession = session.muted ? { ...session, muted: false } : session
+  const nextSession: Session = session.muted ? { ...session, muted: false } : session
   return ok({
     session: nextSession,
     effect: { kind: 'play', clip: card.phonemeClip, clipKind: 'phoneme' },
@@ -45,25 +45,28 @@ export const playPhoneme = (
 }
 
 export const playWord = (
-  session: ExploreSession,
+  session: Session,
   card: SoundCard,
-): Result<ExploreActionResult, string> => {
+): Result<SessionActionResult, string> => {
   if (session.screen !== 'active') {
     return err('enter the app before interacting with Sound Cards')
   }
-  const nextSession: ExploreSession = session.muted ? { ...session, muted: false } : session
+  if (session.activity !== 'explore') {
+    return err('switch to explore activity before playing a Sound Card word')
+  }
+  const nextSession: Session = session.muted ? { ...session, muted: false } : session
   return ok({
     session: nextSession,
     effect: { kind: 'play', clip: card.wordClip, clipKind: 'word' },
   })
 }
 
-export const stopAudio = (session: ExploreSession): ExploreActionResult => ({
+export const stopAudio = (session: Session): SessionActionResult => ({
   session,
   effect: { kind: 'stop' },
 })
 
-export const toggleMute = (session: ExploreSession): Result<ExploreActionResult, string> => {
+export const toggleMute = (session: Session): Result<SessionActionResult, string> => {
   if (session.screen !== 'active') {
     return err('enter the app before interacting with Sound Cards')
   }
@@ -75,12 +78,15 @@ export const toggleMute = (session: ExploreSession): Result<ExploreActionResult,
 }
 
 export const navigateCard = (
-  session: ExploreSession,
+  session: Session,
   collection: Collection,
   target: NavigateTarget,
-): Result<ExploreActionResult, string> => {
+): Result<SessionActionResult, string> => {
   if (session.screen !== 'active') {
     return err('enter the app before interacting with Sound Cards')
+  }
+  if (session.activity !== 'explore' && typeof target === 'string') {
+    return err('switch to explore activity before navigating cards')
   }
   const total = collection.cards.length
   if (total === 0) {
@@ -102,7 +108,8 @@ export const navigateCard = (
   if (nextCard === undefined) {
     return err('collection must contain at least one Sound Card')
   }
-  const nextSession: ExploreSession = { ...session, index: nextIndex }
+  // Direct Sound Card selection from listen exits into explore (D37).
+  const nextSession: Session = { ...session, activity: 'explore', index: nextIndex }
   const effect = session.muted
     ? ({ kind: 'stop' } as const)
     : ({ kind: 'play', clip: nextCard.phonemeClip, clipKind: 'phoneme' } as const)
@@ -110,9 +117,9 @@ export const navigateCard = (
 }
 
 export const switchCollection = (
-  session: ExploreSession,
+  session: Session,
   collection: Collection,
-): Result<ExploreActionResult, string> => {
+): Result<SessionActionResult, string> => {
   if (session.screen !== 'active') {
     return err('enter the app before interacting with Sound Cards')
   }
@@ -120,7 +127,7 @@ export const switchCollection = (
   if (firstCard === undefined) {
     return err('collection must contain at least one Sound Card')
   }
-  const nextSession: ExploreSession = {
+  const nextSession: Session = {
     ...session,
     collectionId: collection.id,
     index: 0,

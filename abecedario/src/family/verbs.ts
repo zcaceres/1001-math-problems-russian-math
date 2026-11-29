@@ -1,14 +1,13 @@
-import type { ExploreSession, LetterCase } from '../explore/nouns.ts'
+import type { Session, LetterCase } from '../explore/nouns.ts'
 import type { LocalStoragePort } from '../explore/ports.ts'
 import { LETTER_CASE_STORAGE_KEY } from '../explore/preferences.ts'
-import type { Now } from '../integrations/clock/mock.ts'
-import { err, ok, type Result } from '../shared/types.ts'
+import { err, ok, type Now, type Result } from '../shared/types.ts'
 import type { FamilyActionResult, FamilyGate, FamilyHoldAction, SetLetterCaseResult } from './nouns.ts'
 
 export const HOLD_DURATION_MS = 2000
 
 export const openFamilySettings = (
-  session: ExploreSession,
+  session: Session,
   gate: FamilyGate,
 ): Result<FamilyActionResult, string> => {
   if (session.screen === 'opening') {

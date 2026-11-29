@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { err, ok } from '../shared/types.ts'
 import { CacheVersion, type CachedAsset } from './nouns.ts'
-import { registerOfflineServiceWorker } from './register.ts'
+import { registerOfflineServiceWorker } from '../integrations/service-worker-cache/browser.ts'
 import { activateOfflineCache, installOfflineCache, serveAsset } from './verbs.ts'
 
 const fixtureAssets: Readonly<Record<string, CachedAsset>> = {

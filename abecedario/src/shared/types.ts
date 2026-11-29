@@ -9,3 +9,9 @@ export const err = <E>(error: E): Result<never, E> => ({ ok: false, error })
  * `Brand<string, 'SoundCardId'>` is a string, but a plain string isn't a `SoundCardId`.
  */
 export type Brand<T, Kind extends string> = T & { readonly __brand: Kind }
+
+/** Clock port injected into domain verbs that measure elapsed time. */
+export type Now = () => Date
+
+/** Derived Playback Status observed from Browser Audio (D12, D13). */
+export type PlaybackStatus = 'idle' | 'playing' | 'unavailable'

@@ -1,16 +1,16 @@
-import type { Result } from '../shared/types.ts'
+import type { PlaybackStatus, Result } from '../shared/types.ts'
 
-export type AudioStatus = 'idle' | 'playing' | 'unavailable'
+export type { PlaybackStatus }
 
 export type AudioState = {
   readonly unlocked: boolean
-  readonly status: AudioStatus
+  readonly status: PlaybackStatus
   readonly currentClip: string | null
 }
 
-export type ExploreAudioPort = {
+export type BrowserAudioPort = {
   unlock(): void
-  play(clip: string): { readonly stoppedClip: string | null; readonly status: AudioStatus }
+  play(clip: string): { readonly stoppedClip: string | null; readonly status: PlaybackStatus }
   stop(): { readonly stoppedClip: string | null }
   state(): AudioState
 }

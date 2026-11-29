@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { collections, getCollection } from '../src/content/letters'
+import { getCollection } from '../src/explore/nouns'
 
 async function openMenu(page: Page) {
   await page.getByRole('button', { name: 'Menú de actividades' }).click()
@@ -107,6 +107,7 @@ test('mute stops audio and an explicit listen action restores it', async ({ page
 })
 
 test('listening activity autoplays, allows immediate taps, gentle retry, post-match word replay, and advances without scores or timers', async ({ page }) => {
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/a.mp3')
   await page.evaluate(() => sessionStorage.removeItem('last-audio'))
   await selectMenuOption(page, 'Escuchar y encontrar')
   await expect(page.locator('.choice-card')).toHaveCount(2)
@@ -121,7 +122,7 @@ test('listening activity autoplays, allows immediate taps, gentle retry, post-ma
   await page.getByRole('button', { name: `Elegir ${target}`, exact: true }).click()
   await expect(page.locator('.found-check')).toBeVisible()
   await expect(page.locator('.listen-content [aria-live]')).toHaveText('¡La encontraste!')
-  const targetWord = getCollection('vowels').find((item) => item.id === target)!.wordAudio
+  const targetWord = getCollection('vowels').cards.find((item) => item.symbol === target)!.wordClip
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain(`/audio/${targetWord}.mp3`)
   // Post-match: tapping matched card replays its word (D34); distractor is settled/disabled
   await expect(wrong).toHaveAttribute('aria-disabled', 'true')
@@ -135,6 +136,12 @@ test('listening activity autoplays, allows immediate taps, gentle retry, post-ma
   await expect(page.locator('.listen-content [aria-live]')).toHaveText('Toca la letra que escuchaste.')
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toMatch(/\/audio\/[aeiou]\.mp3$/)
   expect(await page.evaluate(() => sessionStorage.getItem('last-audio'))).not.toContain(`/audio/${target}.mp3`)
+  // Direct menu card jump while in listen exits into explore on that card with autoplay (D37)
+  await page.evaluate(() => sessionStorage.removeItem('last-audio'))
+  await selectMenuOption(page, 'Explorar e, elefante')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Explorar los sonidos')
+  await expect(page.locator('.hero-letter')).toHaveText('e')
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/e.mp3')
 })
 
 test('family controls require a hold and preserve case preferences', async ({ page }) => {
@@ -154,11 +161,15 @@ test('family controls require a hold and preserve case preferences', async ({ pa
   await page.reload()
   await enterApp(page)
   await expect(page.locator('.hero-letter')).toHaveText('A')
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/a.mp3')
   await selectMenuOption(page, 'Para familias')
   await expect(page.getByRole('heading', { name: 'Un espacio para familias.' })).toBeVisible()
+  await page.evaluate(() => sessionStorage.removeItem('last-audio'))
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).not.toBeVisible()
   await expect(page.getByRole('button', { name: 'Menú de actividades' })).toBeFocused()
+  // Closing Para familias never triggers autoplay (FS-6, D35)
+  expect(await page.evaluate(() => sessionStorage.getItem('last-audio'))).toBeNull()
 })
 
 test('shows a retryable message when audio cannot load', async ({ page }) => {
@@ -184,15 +195,16 @@ test('shows a retryable message when audio cannot load', async ({ page }) => {
 test('all nine human-recorded pairs load and play without runtime errors', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
-  for (const collection of ['vowels', 'consonants'] as const) {
-    await selectMenuOption(page, collections[collection].label)
-    for (const letter of getCollection(collection)) {
-      await expect(page.locator('.hero-letter')).toHaveText(letter.id)
+  for (const collectionId of ['vowels', 'consonants'] as const) {
+    const collection = getCollection(collectionId)
+    await selectMenuOption(page, collection.label)
+    for (const card of collection.cards) {
+      await expect(page.locator('.hero-letter')).toHaveText(card.symbol)
       await expect(page.locator('.hero-illustration')).toBeVisible()
       await expect.poll(() => page.locator('.hero-illustration').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
       for (const [label, audio] of [
-        [`Escuchar la letra ${letter.id}`, letter.sound],
-        [`Escuchar la palabra ${letter.word}`, letter.wordAudio],
+        [`Escuchar la letra ${card.symbol}`, card.phonemeClip],
+        [`Escuchar la palabra ${card.word}`, card.wordClip],
       ]) {
         await page.evaluate(() => sessionStorage.removeItem('last-audio'))
         await page.getByRole('button', { name: label, exact: true }).click()

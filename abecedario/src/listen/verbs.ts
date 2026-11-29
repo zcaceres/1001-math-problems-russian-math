@@ -1,13 +1,13 @@
-import type { Collection, ExploreSession, SoundCard, SoundCardId } from '../explore/nouns.ts'
+import type { Collection, Session, SoundCard, SoundCardId } from '../explore/nouns.ts'
 import { err, ok, type Result } from '../shared/types.ts'
 import type {
   Activity,
   ChooseCardOutcome,
   ListenActionResult,
   ListeningRound,
-  RandomnessPort,
   SwitchActivityResult,
 } from './nouns.ts'
+import type { RandomnessPort } from './ports.ts'
 
 const pickIndex = (length: number, random: RandomnessPort): number => {
   const raw = random()
@@ -39,7 +39,7 @@ const createListeningRound = (
 }
 
 export const switchActivity = (
-  session: ExploreSession,
+  session: Session,
   nextActivity: Activity,
   collection: Collection,
   random: RandomnessPort,
@@ -50,24 +50,25 @@ export const switchActivity = (
   if (nextActivity === 'listen') {
     const created = createListeningRound(collection, undefined, random)
     if (!created.ok) return created
+    const nextSession: Session = { ...session, activity: 'listen' }
     const effect = session.muted
       ? ({ kind: 'stop' } as const)
       : ({ kind: 'play', clip: created.value.target.phonemeClip, clipKind: 'phoneme' } as const)
-    return ok({ activity: 'listen', round: created.value, effect })
+    return ok({ activity: 'listen', session: nextSession, round: created.value, effect })
   }
   const activeCard = collection.cards[session.index] ?? collection.cards[0]
   if (activeCard === undefined) {
     return err('collection must contain at least one Sound Card')
   }
+  const nextSession: Session = { ...session, activity: 'explore' }
   const effect = session.muted
     ? ({ kind: 'stop' } as const)
     : ({ kind: 'play', clip: activeCard.phonemeClip, clipKind: 'phoneme' } as const)
-  return ok({ activity: 'explore', effect })
+  return ok({ activity: 'explore', session: nextSession, effect })
 }
 
 export const startRound = (
-  session: ExploreSession,
-  activeActivity: Activity,
+  session: Session,
   currentRound: ListeningRound | null,
   collection: Collection,
   random: RandomnessPort,
@@ -75,7 +76,7 @@ export const startRound = (
   if (session.screen === 'opening') {
     return err('enter the app before starting a Listening Round')
   }
-  if (activeActivity !== 'listen' || currentRound === null) {
+  if (session.activity !== 'listen' || currentRound === null) {
     return err('switch to listen activity before starting a Listening Round')
   }
   if (currentRound.answer !== 'found') {
@@ -86,19 +87,18 @@ export const startRound = (
   const effect = session.muted
     ? ({ kind: 'stop' } as const)
     : ({ kind: 'play', clip: created.value.target.phonemeClip, clipKind: 'phoneme' } as const)
-  return ok({ round: created.value, muted: session.muted, effect })
+  return ok({ session, round: created.value, effect })
 }
 
 export const chooseCard = (
-  session: ExploreSession,
-  activeActivity: Activity,
+  session: Session,
   currentRound: ListeningRound | null,
   cardId: SoundCardId,
 ): Result<ChooseCardOutcome, string> => {
   if (session.screen === 'opening') {
     return err('enter the app before interacting with Listening Rounds')
   }
-  if (activeActivity !== 'listen' || currentRound === null) {
+  if (session.activity !== 'listen' || currentRound === null) {
     return err('switch to listen activity before choosing a card')
   }
   const chosen = currentRound.choices.find((card) => card.id === cardId)
@@ -110,16 +110,16 @@ export const chooseCard = (
       return ok({
         kind: 'replay-word',
         card: chosen,
+        session: session.muted ? { ...session, muted: false } : session,
         round: currentRound,
-        muted: false,
         effect: { kind: 'play', clip: chosen.wordClip, clipKind: 'word' },
       })
     }
     return ok({
       kind: 'ignored',
       card: chosen,
+      session,
       round: currentRound,
-      muted: session.muted,
       effect: { kind: 'none' },
     })
   }
@@ -127,34 +127,33 @@ export const chooseCard = (
     return ok({
       kind: 'found',
       card: chosen,
+      session: session.muted ? { ...session, muted: false } : session,
       round: { ...currentRound, answer: 'found' },
-      muted: false,
       effect: { kind: 'play', clip: chosen.wordClip, clipKind: 'word' },
     })
   }
   return ok({
     kind: 'again',
     card: chosen,
+    session: session.muted ? { ...session, muted: false } : session,
     round: { ...currentRound, answer: 'again' },
-    muted: false,
     effect: { kind: 'play', clip: currentRound.target.phonemeClip, clipKind: 'phoneme' },
   })
 }
 
 export const playPhoneme = (
-  session: ExploreSession,
-  activeActivity: Activity,
+  session: Session,
   currentRound: ListeningRound | null,
 ): Result<ListenActionResult, string> => {
   if (session.screen === 'opening') {
     return err('enter the app before interacting with Listening Rounds')
   }
-  if (activeActivity !== 'listen' || currentRound === null) {
+  if (session.activity !== 'listen' || currentRound === null) {
     return err('switch to listen activity before playing the target phoneme')
   }
   return ok({
+    session: session.muted ? { ...session, muted: false } : session,
     round: currentRound,
-    muted: false,
     effect: { kind: 'play', clip: currentRound.target.phonemeClip, clipKind: 'phoneme' },
   })
 }

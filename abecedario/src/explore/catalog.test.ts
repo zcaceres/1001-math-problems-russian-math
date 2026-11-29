@@ -1,50 +1,53 @@
-import { existsSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { collections, displayLetter, getCollection, letters, type CollectionId } from './letters'
-import recording from '../../scripts/audio-sources/recording.json'
 import recordingChecksums from '../../scripts/audio-sources/recording-checksums.json'
+import recording from '../../scripts/audio-sources/recording.json'
+import { COLLECTION_IDS, getCollection, SOUND_CARDS } from './nouns.ts'
+import { displayedSymbol } from './queries.ts'
 
-describe('learning content', () => {
+describe('Sound Card catalog and audio provenance (D1, D4, D8, I2)', () => {
   it('starts with five vowels and introduces four simple consonants separately', () => {
-    expect(getCollection('vowels').map((letter) => letter.id)).toEqual(['a', 'e', 'i', 'o', 'u'])
-    expect(getCollection('consonants').map((letter) => letter.id)).toEqual(['m', 'p', 's', 'l'])
+    expect(getCollection('vowels').cards.map((card) => card.symbol)).toEqual(['a', 'e', 'i', 'o', 'u'])
+    expect(getCollection('consonants').cards.map((card) => card.symbol)).toEqual(['m', 'p', 's', 'l'])
   })
 
-  it('uses unique letters and matching initial sounds', () => {
-    expect(new Set(letters.map((letter) => letter.id)).size).toBe(letters.length)
-    for (const letter of letters) expect(letter.word.startsWith(letter.id)).toBe(true)
-  })
-
-  it('has no missing or duplicate collection entries', () => {
-    for (const id of Object.keys(collections) as CollectionId[]) {
-      const collection = getCollection(id)
-      expect(collection.every(Boolean)).toBe(true)
-      expect(new Set(collection.map((letter) => letter.id)).size).toBe(collection.length)
+  it('uses unique Sound Cards and matching initial sounds', () => {
+    expect(new Set(SOUND_CARDS.map((card) => card.id)).size).toBe(SOUND_CARDS.length)
+    for (const card of SOUND_CARDS) {
+      expect(card.word.startsWith(card.symbol)).toBe(true)
     }
   })
 
-  it('ships all images, letter readings and word recordings as local files', () => {
-    for (const letter of letters) {
-      expect(existsSync(resolve(`public/images/${letter.image}.svg`))).toBe(true)
-      for (const audio of [letter.sound, letter.wordAudio]) {
-        const file = resolve(`public/audio/${audio}.mp3`)
+  it('has no missing or duplicate collection entries', () => {
+    for (const id of COLLECTION_IDS) {
+      const collection = getCollection(id)
+      expect(collection.cards.length).toBeGreaterThanOrEqual(2)
+      expect(new Set(collection.cards.map((card) => card.id)).size).toBe(collection.cards.length)
+    }
+  })
+
+  it('ships all illustrations, phoneme clips, and word clips as local files', () => {
+    for (const card of SOUND_CARDS) {
+      expect(existsSync(resolve(`public/images/${card.image}.svg`))).toBe(true)
+      for (const clip of [card.phonemeClip, card.wordClip]) {
+        const file = resolve(`public/audio/${clip}.mp3`)
         expect(existsSync(file), file).toBe(true)
         expect(readFileSync(file).byteLength).toBeGreaterThan(500)
       }
     }
   })
 
-  it('changes the visual case without changing the letter recording', () => {
-    const letter = letters[0]
-    expect(displayLetter(letter, 'lower')).toBe('a')
-    expect(displayLetter(letter, 'upper')).toBe('A')
-    expect(letter.sound).toBe('a')
+  it('changes Displayed Symbol case without changing the phoneme clip', () => {
+    const card = SOUND_CARDS[0]!
+    expect(displayedSymbol(card, 'lower')).toBe('a')
+    expect(displayedSymbol(card, 'upper')).toBe('A')
+    expect(card.phonemeClip).toBe('a')
   })
 
-  it('pins every audio file to a human recording and its cut recipe', () => {
-    const ids = letters.flatMap((letter) => [letter.sound, letter.wordAudio]).sort()
+  it('pins every audio file to a human recording and its cut recipe (D8, I2)', () => {
+    const ids = SOUND_CARDS.flatMap((card) => [card.phonemeClip, card.wordClip]).sort()
     const sources = recording.sources as Record<
       string,
       { sha256: string; kind: string; decodedDurationSeconds: number }
@@ -59,9 +62,9 @@ describe('learning content', () => {
       Object.fromEntries(Object.entries(sources).map(([key, source]) => [key, source.sha256])),
     )
     const cuts = new Map(recording.clips.map((clip) => [clip.id, clip]))
-    for (const letter of letters) {
-      expect(cuts.get(letter.sound)?.kind).toBe('letter')
-      expect(cuts.get(letter.wordAudio)).toMatchObject({ kind: 'word', text: letter.word })
+    for (const card of SOUND_CARDS) {
+      expect(cuts.get(card.phonemeClip)?.kind).toBe('letter')
+      expect(cuts.get(card.wordClip)).toMatchObject({ kind: 'word', text: card.word })
     }
     const recipe = readFileSync(resolve('scripts/audio-sources/recording.json'))
     expect(recordingChecksums.recipeSha256).toBe(createHash('sha256').update(recipe).digest('hex'))
@@ -85,14 +88,14 @@ describe('learning content', () => {
     }
   })
 
-  it('uses isolated human-recorded phonemes for consonants rather than letter names', () => {
+  it('uses isolated human-recorded phonemes for consonants rather than letter names (D1, D8)', () => {
     expect(recording.letterPlayback).toBe('phonemes')
     const phonemes = Object.fromEntries(
       recording.clips.filter((clip) => clip.kind === 'letter').map((clip) => [clip.id, clip.text]),
     )
     expect(phonemes).toMatchObject({ m: 'mmm', p: 'p', s: 'sss', l: 'lll' })
-    for (const id of collections.consonants.ids) {
-      const clip = recording.clips.find((candidate) => candidate.id === id)!
+    for (const card of getCollection('consonants').cards) {
+      const clip = recording.clips.find((candidate) => candidate.id === card.phonemeClip)!
       expect(clip.source).toBe('consonants')
       expect(clip.end - clip.start).toBeGreaterThan(0.2)
     }
