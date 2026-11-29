@@ -19,7 +19,7 @@ Where the context came from: briefs, documents, designs, tickets, code, people. 
 something they cover.
 
 - [README](README.md): existing app documentation, experience overview, human-recorded audio spec, and deployment notes (read 2026-11-27).
-- [Existing codebase](src/): React + TypeScript + Vite implementation (`src/content/letters.ts`, `src/domain/listening.ts`, `src/audio/player.ts`, `src/App.tsx`, `src/components/`, `scripts/audio-sources/recording.json`) (read 2026-11-27).
+- [Existing codebase](src/): React + TypeScript + Vite implementation (`src/explore/`, `src/listen/`, `src/family/`, `src/offline/`, `src/integrations/`, `src/App.tsx`, `src/components/`, `scripts/audio-sources/recording.json`) (read 2026-11-27).
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): canonical visual design system (82 Tailwind v4 design tokens and 4 artboards: Foundations, Components & States, Sound Cards & Illustrations, Core Screens) (authored 2026-11-28).
 - [ABC Mágico Abecedario (App Store, Preschool University)](https://apps.apple.com/us/app/abc-m%C3%A1gico-abecedario/id418049164): loose inspiration (Montessori-influenced Spanish phonics iPad app; outdated UX to improve upon) (checked 2026-11-27).
 
