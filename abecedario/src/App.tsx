@@ -12,11 +12,14 @@ import { ActivityMenu } from './components/ActivityMenu'
 import { FamilyDialog } from './components/FamilyDialog'
 import { Icon } from './components/Icon'
 import { OpeningScreen } from './components/OpeningScreen'
+import { PositionIndicators } from './components/PositionIndicators'
 import { BrowserAudio, type PlaybackStatus } from './integrations/browser-audio/browser'
 import {
+  activeExampleWord,
   getCollection,
   initialSession,
   type CollectionId,
+  type ExampleWord,
   type LetterCase,
   type NavigateTarget,
   type PlaybackEffect,
@@ -24,7 +27,7 @@ import {
   type SoundCard,
 } from './explore/nouns'
 import { readLetterCasePreference } from './explore/preferences'
-import { cardPosition, displayedSymbol, displayedWord } from './explore/queries'
+import { cardPosition, displayedSymbol, displayedWord, wordPosition } from './explore/queries'
 import { parseSwipeGesture } from './explore/swipe'
 import {
   enterApp,
@@ -76,12 +79,15 @@ export function App() {
   const activity: Activity = session.screen === 'active' ? session.activity : 'explore'
   const collectionId: CollectionId = session.screen === 'active' ? session.collectionId : 'vowels'
   const index = session.screen === 'active' ? session.index : 0
+  const wordIndex = session.screen === 'active' ? session.wordIndex : 0
   const muted = session.screen === 'active' ? session.muted : false
   const familyOpen = familyGate.status !== 'closed'
 
   const collection = getCollection(collectionId)
   const card = collection.cards[index] ?? collection.cards[0]!
+  const example = activeExampleWord(card, wordIndex)
   const position = cardPosition(session, collection)
+  const examplePosition = wordPosition(session, collection)
   const playing = playback === 'playing'
 
   const play = useCallback((clip: string) => {
@@ -145,8 +151,8 @@ export function App() {
     runEffect(result.value.effect)
   }
 
-  function handlePlayWord(targetCard: SoundCard) {
-    const result = playWord(session, targetCard)
+  function handlePlayWord(targetExample: ExampleWord) {
+    const result = playWord(session, targetExample)
     if (!result.ok) return
     setSession(result.value.session)
     runEffect(result.value.effect)
@@ -283,7 +289,7 @@ export function App() {
     menuButton.current?.focus()
   }
 
-  const shownWord = displayedWord(card, letterCase)
+  const shownWord = displayedWord(example, letterCase)
   const stageCard = activity === 'listen' && listeningRound !== null ? listeningRound.target : card
 
   return (
@@ -316,15 +322,15 @@ export function App() {
         <h1 className="sr-only">{activity === 'explore' ? 'Explorar los sonidos' : 'Escuchar y encontrar'}</h1>
         <section className={`learning-space ${activity === 'listen' ? 'listening-space' : ''}`} aria-label={activity === 'explore' ? 'Explorar los sonidos' : 'Escuchar y encontrar'}>
           {activity === 'explore' ? (
-            <div className="explore-content" key={`${collectionId}-${card.id}-${letterCase}`}>
+            <div className="explore-content" key={`${collectionId}-${card.id}-${wordIndex}-${letterCase}`}>
               <button ref={exploreButton} className="letter-panel" aria-label={`Escuchar la letra ${card.symbol}`} onClick={() => handlePlayPhoneme(card)}>
                 <span className={`hero-letter ${playing && playingKey === card.phonemeClip ? 'is-speaking' : ''}`}>{displayedSymbol(card, letterCase)}</span>
                 <span className={`sound-disc ${playing && playingKey === card.phonemeClip ? 'is-playing' : ''}`}><Icon name="sound" size={24} /></span>
               </button>
-              <button className="picture-panel" aria-label={`Escuchar la palabra ${card.word}`} onClick={() => handlePlayWord(card)}>
+              <button className="picture-panel" aria-label={`Escuchar la palabra ${example.word}`} onClick={() => handlePlayWord(example)}>
                 <span className="illustration-frame">
                   <span className="illustration-ground" />
-                  <img className={`hero-illustration ${playing && playingKey === card.wordClip ? 'is-speaking' : ''}`} src={assetUrl('images', card.image)} alt={card.word} draggable="false" />
+                  <img className={`hero-illustration ${playing && playingKey === example.wordClip ? 'is-speaking' : ''}`} src={assetUrl('images', example.image)} alt={example.word} draggable="false" />
                 </span>
                 <span className="picture-word"><span>{shownWord[0]}</span>{shownWord.slice(1)}</span>
               </button>
@@ -361,9 +367,14 @@ export function App() {
         <div className={`activity-navigation ${activity === 'listen' ? 'listening-navigation' : ''}`}>
           {activity === 'explore' ? <>
             <button className="arrow-button" aria-label="Letra anterior" onClick={() => handleNavigateCard('previous')}><Icon name="arrow-left" size={28} /></button>
-            <div className="letter-position" role="img" aria-label={`Letra ${position?.current ?? index + 1} de ${position?.total ?? collection.cards.length}`}>
-              {collection.cards.map((item, itemIndex) => <span key={item.id} className={itemIndex === index ? 'current' : ''} />)}
-            </div>
+            <PositionIndicators
+              cardIds={collection.cards.map((item) => item.id)}
+              activeCardIndex={index}
+              cardPosition={position ?? { current: index + 1, total: collection.cards.length }}
+              wordKeys={card.examples.map((item) => item.wordClip)}
+              activeWordIndex={wordIndex}
+              wordPosition={examplePosition ?? { current: wordIndex + 1, total: card.examples.length }}
+            />
             <button className="arrow-button" aria-label="Letra siguiente" onClick={() => handleNavigateCard('next')}><Icon name="arrow-right" size={28} /></button>
           </> : listeningRound?.answer === 'found' && <button className="arrow-button next-sound" aria-label="Otro sonido" onClick={handleStartRound}><Icon name="arrow-right" size={28} /></button>}
         </div>

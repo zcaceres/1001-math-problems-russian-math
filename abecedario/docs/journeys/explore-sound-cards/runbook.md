@@ -22,6 +22,7 @@ Every external system is mocked in memory and starts from its fixtures; `reset` 
 | `scenarios/explore-sound-cards/02-browse-and-swipe.txt` | Pre-entry `navigate-card` refusal, wrap-around previous/next with autoplay, left/right horizontal swipe disambiguation, short/vertical touch fallback [EX-2, EX-5, EX-6] |
 | `scenarios/explore-sound-cards/03-switch-collection.txt` | Direct Sound Card jump, unknown-card refusal, switching *Las vocales* ↔ *Primeras consonantes* with audio stop, reset to card 1, and isolated phoneme autoplay [EX-7, EX-8] |
 | `scenarios/explore-sound-cards/04-interruptions-and-recovery.txt` | Mute suppressing autoplay + direct-tap unmute, page-hidden stop, audio failure & recovery on navigation, blocked Local Storage fallback & `abecedario-letter-case` persistence [EX-9, EX-10, EX-11, EX-12] |
+| `scenarios/explore-sound-cards/05-example-words.txt` | `Word Position` derived query (`word-position`), word-by-word page-turn continuity, direct jump & Collection reset to Word Position 1, and preserving Word Position across `listen` ↔ `explore` [EX-13, EX-14, EX-15] |
 
 ```bash
 bun run harness run scenarios/explore-sound-cards
@@ -51,6 +52,8 @@ Start the app locally (`bun run dev`) or open `penelope.zach.dev` on an iPad in 
    - Swipe left advances to the next Sound Card (wrapping `u → a`) and plays its phoneme; swipe right goes back (`a → u`) without accidentally triggering the letter or illustration tap underneath. [EX-5, EX-6]
 2. Tap the symbol with slight finger movement or a small vertical drag.
    - Stays on the current Sound Card and plays the phoneme as a normal tap. [EX-6]
+3. Once Slice `06-example-word-catalog` ships all 84 Example Words (`D48`), swipe and tap arrows forward and backward across word boundaries (`a` word 1 → 10 → `e` word 1, `i` 1 → 8 → `o` 1, `u` 1 → 6 → `a` 1, and back).
+   - Each page turn advances one Example Word, autoplays that letter's phoneme, updates the subtle non-tappable word dots alongside the bottom letter dots, and wraps smoothly between letters. [EX-13, EX-14]
 
 ### 4. Ergonomics, orientation & interruptions
 

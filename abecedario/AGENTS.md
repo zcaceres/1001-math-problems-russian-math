@@ -143,7 +143,7 @@ A CLI that runs the domain's verbs and queries as commands, against an in-memory
 
 - **Domain commands** (`cli/commands/<context>.ts`) are what users do and see: every Terminology verb and derived-noun
   query has a 1:1 command under its Terminology name (`displayed-symbol`, `displayed-word`, `card-position`,
-  `playback-status`), alongside composite `*-status` inspection readouts (`card-status`, `round-status`,
+  `word-position`, `playback-status`), alongside composite `*-status` inspection readouts (`card-status`, `round-status`,
   `family-status`, `cache-status`) that summarize a context's queries together.
 - **World commands** (`cli/commands/<system>.ts`) are what the outside world does, played by its mock: time passing
   (`clock advance 2s`), audio failing, storage throwing, or page visibility changing.

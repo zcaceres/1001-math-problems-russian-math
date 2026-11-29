@@ -10,6 +10,7 @@ describe('explore harness commands — edge argument parsing (B1)', () => {
     ['displayed-symbol extra', 'error: usage: displayed-symbol'],
     ['displayed-word extra', 'error: usage: displayed-word'],
     ['card-position extra', 'error: usage: card-position'],
+    ['word-position extra', 'error: usage: word-position'],
     ['playback-status extra', 'error: usage: playback-status'],
     ['card-status extra', 'error: usage: card-status'],
     ['navigate-card', 'error: usage: navigate-card <next|previous|to <card-id>|swipe <dx> <dy>>'],
@@ -98,5 +99,13 @@ describe('explore harness commands — 1:1 derived-noun queries (D13, D23, D25)'
     await session.exec('audio fail-next')
     await session.exec('play-phoneme')
     expect(await session.exec('playback-status')).toEqual(['unavailable'])
+  })
+
+  it('derives Word Position on opening screen and active session and rejects extra args (EX-13, D44)', async () => {
+    const session = createHarnessSession()
+    expect(await session.exec('word-position extra')).toEqual(['error: usage: word-position'])
+    expect(await session.exec('word-position')).toEqual(['opening screen (no active Word Position)'])
+    await session.exec('enter-app')
+    expect(await session.exec('word-position')).toEqual(['1/1'])
   })
 })

@@ -9,6 +9,7 @@ const activeSession = (overrides?: Partial<Extract<Session, { screen: 'active' }
   activity: 'explore',
   collectionId: 'vowels',
   index: 0,
+  wordIndex: 0,
   muted: false,
   ...overrides,
 })
@@ -206,5 +207,42 @@ describe('src/listen domain core (LF-1 to LF-5, D14, D33, D34)', () => {
     expect(fresh.value.round.target.id).toBe(SoundCardId('m'))
     expect(fresh.value.round.choices.map((c) => c.id)).toEqual([SoundCardId('m'), SoundCardId('s')])
     expect(fresh.value.effect).toEqual({ kind: 'play', clip: 'm', clipKind: 'phoneme' })
+  })
+
+  it('preserves wordIndex when returning to explore and plays primary Example Word on match (EX-15, D46, D47)', () => {
+    const multiVowels = {
+      ...vowels,
+      cards: vowels.cards.map((card) =>
+        card.id === SoundCardId('a')
+          ? {
+              ...card,
+              examples: [
+                ...card.examples,
+                { word: 'avión', wordClip: 'avion', image: 'avion' },
+              ] as const,
+            }
+          : card,
+      ),
+    }
+
+    const startExplore = activeSession({ index: 0, wordIndex: 1 })
+    const rng = createRandomnessMock()
+    rng.queue([0, 0.25, 0.6])
+    const toListen = switchActivity(startExplore, 'listen', multiVowels, rng.next)
+    expect(toListen.ok).toBe(true)
+    if (!toListen.ok || toListen.value.activity !== 'listen') return
+
+    // Matching "a" plays its primary (first) Example Word ("abeja"), not the second ("avion") (D47)
+    const matched = chooseCard(toListen.value.session, toListen.value.round, SoundCardId('a'))
+    expect(matched.ok).toBe(true)
+    if (!matched.ok) return
+    expect(matched.value.effect).toEqual({ kind: 'play', clip: 'abeja', clipKind: 'word' })
+
+    // Returning to explore preserves both index and wordIndex (D46)
+    const back = switchActivity(matched.value.session, 'explore', multiVowels, rng.next)
+    expect(back.ok).toBe(true)
+    if (!back.ok || back.value.activity !== 'explore') return
+    expect(back.value.session.screen === 'active' && back.value.session.index).toBe(0)
+    expect(back.value.session.screen === 'active' && back.value.session.wordIndex).toBe(1)
   })
 })

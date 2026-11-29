@@ -1,4 +1,4 @@
-import { getCollection, SoundCardId } from '../../src/explore/nouns.ts'
+import { activeExampleWord, getCollection, primaryExampleWord, SoundCardId } from '../../src/explore/nouns.ts'
 import { cardPosition, displayedSymbol, displayedWord, playbackStatus } from '../../src/explore/queries.ts'
 import type { Activity } from '../../src/listen/nouns.ts'
 import { chooseCard, startRound, switchActivity } from '../../src/listen/verbs.ts'
@@ -52,8 +52,9 @@ export const switchActivityCommand: Command = {
         : collection.cards[0]
     const pos = cardPosition(world.session, collection)
     if (activeCard === undefined || pos === null) return err('current Sound Card is unavailable')
+    const activeWordIndex = world.session.screen === 'active' ? world.session.wordIndex : 0
     const symbol = displayedSymbol(activeCard, letterCase)
-    const word = displayedWord(activeCard, letterCase)
+    const word = displayedWord(activeExampleWord(activeCard, activeWordIndex), letterCase)
     lines.push(`returned explore: ${collection.label} ${pos.current}/${pos.total} (${symbol} — ${word})`)
     if (result.value.effect.kind === 'play') {
       lines.push(...applyPlaybackEffect(result.value.effect, world, { reportIdle: false }))
@@ -104,8 +105,9 @@ export const chooseCardCommand: Command = {
     world.session = outcome.session
     world.listeningRound = outcome.round
     const letterCase = currentLetterCase(world)
+    const primary = primaryExampleWord(outcome.card)
     const symbol = displayedSymbol(outcome.card, letterCase)
-    const word = displayedWord(outcome.card, letterCase)
+    const word = displayedWord(primary, letterCase)
     const lines: string[] = []
     if (wasMuted && world.session.screen === 'active' && !world.session.muted) lines.push('unmuted')
 
@@ -117,7 +119,7 @@ export const chooseCardCommand: Command = {
         lines.push(`answer: found (${symbol} — ${word})`)
         break
       case 'replay-word':
-        lines.push(`replaying word: ${outcome.card.wordClip}.mp3`)
+        lines.push(`replaying word: ${primary.wordClip}.mp3`)
         break
       case 'ignored':
         lines.push('ignored: distractor already settled')

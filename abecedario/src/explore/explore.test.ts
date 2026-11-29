@@ -1,8 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { createLocalStorageMock } from '../integrations/local-storage/mock.ts'
-import { getCollection, initialSession, SoundCardId } from './nouns.ts'
+import {
+  activeExampleWord,
+  getCollection,
+  initialSession,
+  primaryExampleWord,
+  SoundCardId,
+  type Collection,
+  type ExampleWord,
+} from './nouns.ts'
 import { LETTER_CASE_STORAGE_KEY, readLetterCasePreference } from './preferences.ts'
-import { cardPosition, displayedSymbol, displayedWord, playbackStatus } from './queries.ts'
+import { cardPosition, displayedSymbol, displayedWord, playbackStatus, wordPosition } from './queries.ts'
 import { parseSwipeGesture } from './swipe.ts'
 import {
   enterApp,
@@ -30,6 +38,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
             activity: 'explore',
             collectionId: 'vowels',
             index: 0,
+            wordIndex: 0,
             muted: false,
           },
           effect: { kind: 'play', clip: 'a', clipKind: 'phoneme' },
@@ -55,7 +64,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
         ok: false,
         error: 'enter the app before interacting with Sound Cards',
       })
-      expect(playWord(opening, cardA)).toEqual({
+      expect(playWord(opening, primaryExampleWord(cardA))).toEqual({
         ok: false,
         error: 'enter the app before interacting with Sound Cards',
       })
@@ -73,7 +82,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
         },
       })
 
-      expect(playWord(entered.value.session, cardA)).toEqual({
+      expect(playWord(entered.value.session, primaryExampleWord(cardA))).toEqual({
         ok: true,
         value: {
           session: entered.value.session,
@@ -99,8 +108,8 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
       const cardI = vowels.cards[2]!
       expect(displayedSymbol(cardI, 'lower')).toBe('i')
       expect(displayedSymbol(cardI, 'upper')).toBe('I')
-      expect(displayedWord(cardI, 'lower')).toBe('iglú')
-      expect(displayedWord(cardI, 'upper')).toBe('IGLÚ')
+      expect(displayedWord(primaryExampleWord(cardI), 'lower')).toBe('iglú')
+      expect(displayedWord(primaryExampleWord(cardI), 'upper')).toBe('IGLÚ')
     })
 
     it('derives 1-based Card Position when active and null on the opening screen', () => {
@@ -288,7 +297,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
         },
       })
 
-      expect(playWord(mutedSession, cardA)).toEqual({
+      expect(playWord(mutedSession, primaryExampleWord(cardA))).toEqual({
         ok: true,
         value: {
           session: { ...mutedSession, muted: false },
@@ -319,7 +328,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
       if (!entered.ok || entered.value.session.screen !== 'active') throw new Error('expected active session')
       const listenSession = { ...entered.value.session, activity: 'listen' as const }
 
-      expect(playWord(listenSession, cardA)).toEqual({
+      expect(playWord(listenSession, primaryExampleWord(cardA))).toEqual({
         ok: false,
         error: 'switch to explore activity before playing a Sound Card word',
       })
@@ -335,8 +344,136 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
       expect(navigateCard(listenSession, vowels, { kind: 'card', id: SoundCardId('e') })).toEqual({
         ok: true,
         value: {
-          session: { ...listenSession, activity: 'explore', index: 1 },
+          session: { ...listenSession, activity: 'explore', index: 1, wordIndex: 0 },
           effect: { kind: 'play', clip: 'e', clipKind: 'phoneme' },
+        },
+      })
+    })
+  })
+
+  describe('Example Words & Word Position (Slice 05 — EX-13, EX-14, EX-15, D41-D47)', () => {
+    const aExamples: readonly [ExampleWord, ...ExampleWord[]] = [
+      { word: 'abeja', wordClip: 'abeja', image: 'abeja' },
+      { word: 'avión', wordClip: 'avion', image: 'avion' },
+      { word: 'árbol', wordClip: 'arbol', image: 'arbol' },
+    ]
+    const eExamples: readonly [ExampleWord, ...ExampleWord[]] = [
+      { word: 'elefante', wordClip: 'elefante', image: 'elefante' },
+      { word: 'estrella', wordClip: 'estrella', image: 'estrella' },
+    ]
+    const multiCollection: Collection = {
+      id: 'vowels',
+      label: 'Las vocales',
+      cards: [
+        { ...vowels.cards[0]!, examples: aExamples },
+        { ...vowels.cards[1]!, examples: eExamples },
+      ],
+    }
+
+    it('turns pages forward through each Example Word before crossing to the next Sound Card and wrapping (EX-13, D41, D42)', () => {
+      const entered = enterApp(initialSession(), multiCollection)
+      if (!entered.ok) throw new Error('expected active session')
+
+      expect(wordPosition(initialSession(), multiCollection)).toBeNull()
+      expect(wordPosition(entered.value.session, multiCollection)).toEqual({ current: 1, total: 3 })
+
+      const step2 = navigateCard(entered.value.session, multiCollection, 'next')
+      expect(step2).toEqual({
+        ok: true,
+        value: {
+          session: { ...entered.value.session, index: 0, wordIndex: 1 },
+          effect: { kind: 'play', clip: 'a', clipKind: 'phoneme' },
+        },
+      })
+      if (!step2.ok || step2.value.session.screen !== 'active') return
+      expect(wordPosition(step2.value.session, multiCollection)).toEqual({ current: 2, total: 3 })
+      const ex2 = activeExampleWord(multiCollection.cards[0]!, step2.value.session.wordIndex)
+      expect(displayedWord(ex2, 'upper')).toBe('AVIÓN')
+      expect(playWord(step2.value.session, ex2)).toEqual({
+        ok: true,
+        value: {
+          session: step2.value.session,
+          effect: { kind: 'play', clip: 'avion', clipKind: 'word' },
+        },
+      })
+
+      const step3 = navigateCard(step2.value.session, multiCollection, 'next')
+      if (!step3.ok) throw new Error('expected step3')
+      expect(wordPosition(step3.value.session, multiCollection)).toEqual({ current: 3, total: 3 })
+
+      const step4 = navigateCard(step3.value.session, multiCollection, 'next')
+      expect(step4).toEqual({
+        ok: true,
+        value: {
+          session: { ...step3.value.session, index: 1, wordIndex: 0 },
+          effect: { kind: 'play', clip: 'e', clipKind: 'phoneme' },
+        },
+      })
+      if (!step4.ok) return
+      expect(wordPosition(step4.value.session, multiCollection)).toEqual({ current: 1, total: 2 })
+
+      const step5 = navigateCard(step4.value.session, multiCollection, 'next')
+      if (!step5.ok) throw new Error('expected step5')
+      expect(wordPosition(step5.value.session, multiCollection)).toEqual({ current: 2, total: 2 })
+
+      const wrapped = navigateCard(step5.value.session, multiCollection, 'next')
+      expect(wrapped).toEqual({
+        ok: true,
+        value: {
+          session: { ...step5.value.session, index: 0, wordIndex: 0 },
+          effect: { kind: 'play', clip: 'a', clipKind: 'phoneme' },
+        },
+      })
+    })
+
+    it('turns pages backward with picture-book continuity and wraps to the last Example Word of the last card (EX-14, D45)', () => {
+      const entered = enterApp(initialSession(), multiCollection)
+      if (!entered.ok || entered.value.session.screen !== 'active') throw new Error('expected active session')
+
+      const backWrap = navigateCard(entered.value.session, multiCollection, 'previous')
+      expect(backWrap).toEqual({
+        ok: true,
+        value: {
+          session: { ...entered.value.session, index: 1, wordIndex: 1 },
+          effect: { kind: 'play', clip: 'e', clipKind: 'phoneme' },
+        },
+      })
+      if (!backWrap.ok) return
+
+      const backToE1 = navigateCard(backWrap.value.session, multiCollection, 'previous')
+      if (!backToE1.ok) throw new Error('expected backToE1')
+      expect(wordPosition(backToE1.value.session, multiCollection)).toEqual({ current: 1, total: 2 })
+
+      const backToA3 = navigateCard(backToE1.value.session, multiCollection, 'previous')
+      expect(backToA3).toEqual({
+        ok: true,
+        value: {
+          session: { ...backToE1.value.session, index: 0, wordIndex: 2 },
+          effect: { kind: 'play', clip: 'a', clipKind: 'phoneme' },
+        },
+      })
+    })
+
+    it('resets wordIndex to 0 on direct card jump and switchCollection (EX-15, D46)', () => {
+      const entered = enterApp(initialSession(), multiCollection)
+      if (!entered.ok || entered.value.session.screen !== 'active') throw new Error('expected active session')
+      const onAWord2 = { ...entered.value.session, index: 0, wordIndex: 1 }
+
+      const jumped = navigateCard(onAWord2, multiCollection, { kind: 'card', id: SoundCardId('e') })
+      expect(jumped).toEqual({
+        ok: true,
+        value: {
+          session: { ...onAWord2, index: 1, wordIndex: 0 },
+          effect: { kind: 'play', clip: 'e', clipKind: 'phoneme' },
+        },
+      })
+
+      const switched = switchCollection(onAWord2, consonants)
+      expect(switched).toEqual({
+        ok: true,
+        value: {
+          session: { ...onAWord2, collectionId: 'consonants', index: 0, wordIndex: 0 },
+          effect: { kind: 'play', clip: 'm', clipKind: 'phoneme' },
         },
       })
     })

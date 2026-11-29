@@ -8,7 +8,7 @@ How the journey is built, slice by slice. What it must do is in its
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [REQUIREMENTS.md](../../../REQUIREMENTS.md): system-wide rules, Terminology, D1–D25, D32, D38, I1–I7, U1.
+- [REQUIREMENTS.md](../../../REQUIREMENTS.md): system-wide rules, Terminology, D1–D25, D32, D38, D41–D48, I1–I7, U1.
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): canonical visual tokens, iconography, Sound Card specimens, and core screen layouts (`D32`).
 - [Existing web app](../../../src/App.tsx): Explore UI, [OpeningScreen](../../../src/components/OpeningScreen.tsx), [ActivityMenu](../../../src/components/ActivityMenu.tsx), [explore/nouns.ts](../../../src/explore/nouns.ts), and [browser-audio/browser.ts](../../../src/integrations/browser-audio/browser.ts).
 - [Multi-source audio recipe](../../../scripts/audio-sources/recording.json): verified human-recorded vowel, word, and isolated consonant phoneme clips (`m`, `p`, `s`, `l`).
@@ -31,7 +31,7 @@ Where this journey lives in the code. Each noun is a type in the context's `noun
 
 | Context | Nouns | Verbs | Queries | Harness commands |
 |---|---|---|---|---|
-| `src/explore/` | `SoundCard`, `Collection`, `Session`, `Preference` | `enterApp`, `playPhoneme`, `playWord`, `stopAudio`, `navigateCard`, `switchCollection`, `toggleMute` | `displayedSymbol`, `displayedWord`, `cardPosition`, `playbackStatus` | `enter-app`, `play-phoneme`, `play-word`, `stop-audio`, `navigate-card`, `switch-collection`, `toggle-mute`, `displayed-symbol`, `displayed-word`, `card-position`, `playback-status`, `card-status` |
+| `src/explore/` | `SoundCard`, `ExampleWord`, `Collection`, `Session`, `Preference` | `enterApp`, `playPhoneme`, `playWord`, `stopAudio`, `navigateCard`, `switchCollection`, `toggleMute` | `displayedSymbol`, `displayedWord`, `cardPosition`, `wordPosition`, `playbackStatus` | `enter-app`, `play-phoneme`, `play-word`, `stop-audio`, `navigate-card`, `switch-collection`, `toggle-mute`, `displayed-symbol`, `displayed-word`, `card-position`, `word-position`, `playback-status`, `card-status` |
 
 ## External systems
 
@@ -60,11 +60,14 @@ recognize, and nothing else.
    (`scenarios/explore-sound-cards/03-switch-collection.txt`)
 4. **04-interruptions-and-recovery.** Mute suppressing autoplay while direct taps unmute, menu-open and page-hidden audio stop, non-blocking Browser Audio retry recovery, and blocked Local Storage fallback using `abecedario-letter-case`. Covers EX-9 to EX-12.
    (`scenarios/explore-sound-cards/04-interruptions-and-recovery.txt`)
+5. **05-example-words.** Multi-`Example Word` data model (`SoundCard.examples`), `Session.wordIndex`, `wordPosition` derived query & `word-position` CLI command, continuous picture-book word-by-word `navigateCard` (arrows + swipes, `D41`, `D42`, `D45`, `D46`), primary Example Word selection for `listen` (`D47`), and visual-only Word Position dots (`D43`). Covers EX-13, EX-14, EX-15 (multi-word stepping verified by pure domain tests; production catalog stays on 1 verified primary Example Word per card until Slice 06 lands all 75 new recordings + illustrations per `D41`, `D48`, `I2`).
+   (`scenarios/explore-sound-cards/05-example-words.txt`)
 
 ### Next
 
-*(All planned slices for `explore-sound-cards` are Done.)*
+6. **06-example-word-catalog** *(waits on 75 human word recordings and 75 calm SVG illustrations for `D48`)*. Add all 75 matching calm SVG illustrations, ingest and checksum-pin all 75 human-recorded MP3 word clips via `scripts/split-recording.py` (`D8`, `I2`), enforce the `D48` 84-word catalog counts (`a, e, o, m, p, s, l`: 10; `i`: 8; `u`: 6) in `catalog.test.ts` (`D41`, `D48`), pass multi-word page-turning scenario and E2E checks, verify offline precache size/coverage (`D27`, `D30`), and sync Paper canvas (`D32`). Covers EX-13, EX-14, EX-15 at full 84-word scale.
 
 ## Deferred
 
 - **Additional Spanish alphabet Collections beyond *Las vocales* (`a e i o u`) and *Primeras consonantes* (`m p s l`)** — including remaining consonants, `ñ`, digraphs (`ch`, `ll`, `rr`), and context-dependent letters (`c`, `g`, `r`, `h`, `y`): waits on `U1` (pedagogical grouping, labeling, and ordering) plus matching human recordings and illustrations.
+- **Multi-word variety in *Escuchar y encontrar***: out of scope per `D47` (matching a Sound Card plays its primary Example Word).
