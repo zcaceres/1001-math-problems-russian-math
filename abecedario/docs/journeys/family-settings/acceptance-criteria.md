@@ -36,13 +36,15 @@ Scenario: Opening Para familias is refused before enter app, and once active sto
 ## 2. Unlock via 2-second hold
 
 ```gherkin
-@FS-2 @D12 @D36 @I5
-Scenario: Releasing or completing hold before 2 seconds keeps Para familias locked
+@FS-2 @D12 @D36 @D40 @I5
+Scenario: Releasing, hiding the page, or completing hold before 2 seconds keeps Para familias locked
   Given Family Gate is open and locked
   When Family Member begins holding via unlock family settings and Clock advances only 1500ms
   Then completing unlock family settings is refused and Family Gate remains locked (D12, D36, I5)
   When Family Member cancels the hold via unlock family settings before 2 seconds
   Then Family Gate stays locked and hold state resets cleanly (D36, I5)
+  When Family Member begins holding via unlock family settings and Page Visibility becomes hidden before 2 seconds
+  Then the in-progress hold is cancelled and completing after elapsed off-screen time is refused (D40, I5)
 
 @FS-3 @D8 @D12 @D15 @D36 @I2 @I5 @I6
 Scenario: Holding continuously for at least 2 seconds unlocks Para familias

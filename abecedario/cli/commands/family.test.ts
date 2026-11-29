@@ -61,4 +61,33 @@ describe('family CLI commands — blocked Local Storage mid-session (@FS-5, D11,
     ])
     expect(await session.exec('card-status')).toEqual(['Las vocales 1/5 | a (abeja) | audio: idle'])
   })
+
+  it('cancels an in-progress 2-second hold on page hide (D40, @FS-2, I5)', async () => {
+    const session = createHarnessSession()
+    await session.exec('enter-app')
+    await session.exec('open-family-settings')
+    await session.exec('unlock-family-settings hold')
+
+    expect(await session.exec('page hide')).toEqual([
+      'page hidden',
+      'audio idle',
+      'hold cancelled (gate still locked)',
+    ])
+    await session.exec('page show')
+    await session.exec('clock advance 2s')
+    expect(await session.exec('unlock-family-settings complete')).toEqual([
+      'error: hold for 2 seconds to unlock family settings',
+    ])
+  })
+
+  it('reports actual Playback Status on close-family-settings instead of hardcoding audio idle', async () => {
+    const session = createHarnessSession()
+    await session.exec('enter-app')
+    await session.exec('open-family-settings')
+    await session.exec('play-phoneme')
+    expect(await session.exec('playback-status')).toEqual(['playing'])
+    expect(await session.exec('close-family-settings')).toEqual([
+      'family gate: closed (re-locked; audio playing)',
+    ])
+  })
 })

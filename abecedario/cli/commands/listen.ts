@@ -23,6 +23,9 @@ export const switchActivityCommand: Command = {
     const collection = getCollection(collectionId)
     const result = switchActivity(world.session, nextActivity, collection, world.rng.next)
     if (!result.ok) return err(result.error)
+    if (result.value.activity === 'unchanged') {
+      return ok([`activity already ${nextActivity}`])
+    }
 
     const lines = applyPlaybackEffect({ kind: 'stop' }, world, { reportIdle: false })
     world.session = result.value.session

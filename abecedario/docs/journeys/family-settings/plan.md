@@ -8,7 +8,7 @@ How the journey is built, slice by slice. What it must do is in its
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [REQUIREMENTS.md](../../../REQUIREMENTS.md): `D3`, `D7`, `D8`, `D11`, `D12`, `D15`, `D16`, `D23`, `D25`, `D32`, `D35`, `D36`, `I1`–`I3`, `I5`–`I7`.
+- [REQUIREMENTS.md](../../../REQUIREMENTS.md): `D3`, `D7`, `D8`, `D11`, `D12`, `D15`, `D16`, `D23`, `D25`, `D32`, `D35`, `D36`, `D38`, `D40`, `I1`–`I3`, `I5`–`I7`.
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): `02 · Components & Interaction States` (locked & unlocked *Para familias* dialogs) (`D32`).
 - [FamilyDialog.tsx](../../../src/components/FamilyDialog.tsx), [preferences.ts](../../../src/explore/preferences.ts), and [app.spec.ts](../../../tests/app.spec.ts).
 
@@ -40,6 +40,7 @@ Every system outside ours is mocked in `src/integrations/<system>/`; world comma
 | `clock` | supply deterministic timestamps (`Now`) to measure the 2000ms adult-gate hold | `clock`, `clock advance <duration>`, `clock set <time>` |
 | `local-storage` | persist `abecedario-letter-case` and simulate blocked/throwing storage | `storage block`, `storage unblock`, `storage set-letter-case <lower\|upper>` |
 | `browser-audio` | stop active playback immediately when opening *Para familias* and stay idle on close | `audio status` |
+| `page-visibility` | signal when page becomes hidden to cancel in-progress Family Gate holds (`D40`) | `page hide`, `page show` |
 
 ## Slices
 
@@ -48,12 +49,12 @@ scenario, and UI/Playwright verification).
 
 ### Done
 
-1. **01-gate-and-letter-case.** Pure `src/family/` domain core (`HOLD_DURATION_MS = 2000`, `FamilyGate`, `openFamilySettings`, `unlockFamilySettings`, `setLetterCase`, `closeFamilySettings`), CLI harness commands wired to `Clock`, `Local Storage`, and `Browser Audio`, `HOLD_DURATION_MS` shared with `FamilyDialog.tsx`, unit tests, and Playwright verification. Covers FS-1 to FS-6 (`D35`, `D36`).
+1. **01-gate-and-letter-case.** Pure `src/family/` domain core (`HOLD_DURATION_MS = 2000`, `FamilyGate`, `openFamilySettings`, `unlockFamilySettings`, `setLetterCase`, `closeFamilySettings`), CLI harness commands wired to `Clock`, `Local Storage`, `Browser Audio`, and `Page Visibility`, `HOLD_DURATION_MS` shared with `FamilyDialog.tsx`, unit tests, and Playwright verification. Covers FS-1 to FS-6 (`D35`, `D36`, `D40`).
    (`scenarios/family-settings/01-gate-and-letter-case.txt`)
 
 ### Next
 
-*(All planned slices are done.)*
+*(All planned slices are done; `D40` page-hide hold cancellation and `close-family-settings` readout fix applied.)*
 
 ## Deferred
 

@@ -19,7 +19,7 @@ Where the context came from: briefs, documents, designs, tickets, code, people. 
 something they cover.
 
 - [README](README.md): existing app documentation, experience overview, human-recorded audio spec, and deployment notes (read 2026-11-27).
-- [Existing codebase](src/): React + TypeScript + Vite implementation (`src/content/letters.ts`, `src/domain/listening.ts`, `src/audio/player.ts`, `src/App.tsx`, `src/components/`, `scripts/audio-sources/recording.json`) (read 2026-11-27).
+- [Existing codebase](src/): React + TypeScript + Vite implementation (`src/explore/`, `src/listen/`, `src/family/`, `src/offline/`, `src/integrations/`, `src/App.tsx`, `src/components/`, `scripts/audio-sources/recording.json`) (read 2026-11-27).
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): canonical visual design system (82 Tailwind v4 design tokens and 4 artboards: Foundations, Components & States, Sound Cards & Illustrations, Core Screens) (authored 2026-11-28).
 - [ABC Mágico Abecedario (App Store, Preschool University)](https://apps.apple.com/us/app/abc-m%C3%A1gico-abecedario/id418049164): loose inspiration (Montessori-influenced Spanish phonics iPad app; outdated UX to improve upon) (checked 2026-11-27).
 
@@ -57,13 +57,13 @@ noun marked *(derived)* is computed from others, never stored, and its entry say
 - **play word:** play a Sound Card's human-recorded example-word clip, stopping any active clip first (D5, D8, D12).
 - **stop audio:** immediately halt any currently playing audio clip (D12).
 - **navigate card:** move to the next, previous, or a directly chosen Sound Card within the active Collection; direct card selection from *Escuchar y encontrar* switches Activity to `explore` (D5, D14, D37).
-- **switch activity:** change the Session's active Activity between `explore` and `listen`, stopping audio and resetting round state (D5, D12).
-- **switch collection:** change the Session's active Collection, stopping audio and resetting position and round state (D4, D12).
-- **start round:** generate a new Listening Round from the active Collection without repeating the previous target Sound Card (D5, D14).
+- **switch activity:** change the Session's active Activity between `explore` and `listen`, stopping audio and resetting round state; selecting the already-active Activity is a calm no-op (D5, D12, D39).
+- **switch collection:** change the Session's active Collection, stopping audio and resetting position and round state (D4, D12, D39).
+- **start round:** generate a new Listening Round from the active Collection without repeating the previous target Sound Card (D5, D14, D39).
 - **choose card:** select one of the two Sound Cards in a Listening Round, either confirming a match (playing the word) or gently repeating the target phoneme (D5, D12).
 - **toggle mute:** mute or unmute audio output for the current Session (D11, D12, D17).
 - **open family settings:** open *Para familias* in its locked Family Gate state, stopping any playing audio immediately (D12, D36, I1, I5, I7).
-- **unlock family settings:** drive the 2-second press-and-hold Family Gate lifecycle (`hold` | `cancel` | `complete`) to access family preferences (D12, D36, I5).
+- **unlock family settings:** drive the 2-second press-and-hold Family Gate lifecycle (`hold` | `cancel` | `complete`) to access family preferences; hiding the page cancels any in-progress hold (D12, D36, D40, I5).
 - **close family settings:** close *Para familias*, re-locking the Family Gate and leaving audio idle without autoplay (D12, D35, D36, I1, I5).
 - **set letter case:** change and persist the `letterCase` Preference (`lower` or `upper`) (D11).
 - **install offline cache:** atomically precache every same-origin asset listed in a Build Manifest into a new versioned Offline Cache (D10, D27, D30, D31).
@@ -81,7 +81,7 @@ domain harness. When a system computes a value for us, its rule for it is record
 | Local Storage | read and write the persisted `letterCase` Preference; may throw or be unavailable in private browsing | D3, D11 |
 | Clock | measure elapsed time for the 2-second adult-gate hold | D12 |
 | Randomness | supply mockable random numbers for selecting a Listening Round's target, distractor, and choice order | D5 |
-| Page Visibility & Media Preferences | notify when the page becomes hidden (to stop audio) and report `prefers-reduced-motion` | D12, D16 |
+| Page Visibility & Media Preferences | notify when the page becomes hidden (to stop audio and cancel any in-progress Family Gate hold) and report `prefers-reduced-motion` | D12, D16, D40 |
 | Service Worker Cache | precache and serve bundled static assets (HTML, JS, CSS, fonts, Web App Manifest, icons/illustrations, MP3s) offline | D10 |
 | GitHub Pages | host the static production bundle at `penelope.zach.dev` | D6 |
 
@@ -292,6 +292,14 @@ for an undecided rule and will change with it.
 ### D38. Session scope decoupled from context-local ephemeral state
 
 - **Decided (2026-11-28):** Narrows **Session** to the shared in-memory runtime fields needed across activities (opening-screen visibility, active Activity, active Collection, current Sound Card index, and mute flag). **Listening Round** (`src/listen/`) and **Family Gate** (`src/family/`) remain sibling context-local ephemeral nouns rather than fields on `Session` (`D11`, `D13`, `D36`).
+
+### D39. Same-activity switchActivity is a calm no-op
+
+- **Decided (2026-11-29):** Performing `switch activity` to the Session's already-active Activity (`nextActivity === session.activity`) is a calm no-op that preserves the active Sound Card or Listening Round and audio state without re-rolling or replaying (`D5`, `D12`, `D33`). When `switch collection` runs while Activity is `listen`, it initializes the new Collection's initial Listening Round directly via `start round` (`D4`, `D14`, `D33`).
+
+### D40. Page Visibility hidden cancels an in-progress Family Gate hold
+
+- **Decided (2026-11-29):** When **Page Visibility** transitions to `hidden`, any in-progress 2-second press-and-hold on **Family Gate** is cancelled immediately (`unlock family settings` → `cancel`) so elapsed off-screen time cannot unlock *Para familias* (`D12`, `D36`, `I5`).
 
 ## Undecided Questions
 
