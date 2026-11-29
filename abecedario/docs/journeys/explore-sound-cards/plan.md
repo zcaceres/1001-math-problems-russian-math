@@ -10,7 +10,7 @@ The designs, flows, tickets and documents behind this journey, from its design s
 
 - [REQUIREMENTS.md](../../../REQUIREMENTS.md): system-wide rules, Terminology, D1–D25, D32, I1–I7, U1.
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): canonical visual tokens, iconography, Sound Card specimens, and core screen layouts (`D32`).
-- [Existing web app](../../../src/App.tsx): current Explore UI, [TitleScreen](../../../src/components/TitleScreen.tsx), [ActivityMenu](../../../src/components/ActivityMenu.tsx), [letters.ts](../../../src/content/letters.ts), and [player.ts](../../../src/audio/player.ts).
+- [Existing web app](../../../src/App.tsx): Explore UI, [TitleScreen](../../../src/components/TitleScreen.tsx), [ActivityMenu](../../../src/components/ActivityMenu.tsx), [explore/nouns.ts](../../../src/explore/nouns.ts), and [player.ts](../../../src/audio/player.ts).
 - [Multi-source audio recipe](../../../scripts/audio-sources/recording.json): verified human-recorded vowel, word, and isolated consonant phoneme clips (`m`, `p`, `s`, `l`).
 
 ## Shape
@@ -31,7 +31,7 @@ Where this journey lives in the code. Each noun is a type in the context's `noun
 
 | Context | Nouns | Verbs | Queries | Harness commands |
 |---|---|---|---|---|
-| `src/explore/` | `SoundCard`, `Collection`, `ExploreSession`, `Preference` | `enterApp`, `playPhoneme`, `playWord`, `stopAudio`, `navigateCard`, `switchCollection`, `toggleMute` | `displayedSymbol`, `displayedWord`, `cardPosition`, `playbackStatus` | `enter-app`, `play-phoneme`, `play-word`, `stop-audio`, `navigate-card`, `switch-collection`, `toggle-mute`, `card-status` |
+| `src/explore/` | `SoundCard`, `Collection`, `Session`, `Preference` | `enterApp`, `playPhoneme`, `playWord`, `stopAudio`, `navigateCard`, `switchCollection`, `toggleMute` | `displayedSymbol`, `displayedWord`, `cardPosition`, `playbackStatus` | `enter-app`, `play-phoneme`, `play-word`, `stop-audio`, `navigate-card`, `switch-collection`, `toggle-mute`, `card-status` |
 
 ## External systems
 
@@ -40,7 +40,7 @@ Every system outside ours is mocked in `src/integrations/<system>/`; world comma
 | System | What we need from it | World commands |
 |---|---|---|
 | `browser-audio` | track audio unlock state, play/stop a single clip at a time, report `idle` / `playing` / `unavailable`, simulate clip end or failure | `audio finish`, `audio fail-next`, `audio status` |
-| `local-storage` | read and write `abecedario-letter-case`; simulate blocked/throwing storage | `storage set-case <lower\|upper>`, `storage block`, `storage unblock` |
+| `local-storage` | read and write `abecedario-letter-case`; simulate blocked/throwing storage | `storage set-letter-case <lower\|upper>`, `storage block`, `storage unblock` |
 | `page-visibility` | signal when the page becomes hidden to stop playback | `page hide`, `page show` |
 | `clock` | deterministic time (shared harness world mock) | `clock`, `clock advance <duration>`, `clock set <time>` |
 

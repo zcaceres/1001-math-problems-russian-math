@@ -151,14 +151,21 @@ clips have been removed so they cannot accidentally overwrite the human voice.
 ## Structure and a future iPad app
 
 ```text
-src/content/letters.ts       Pure letter/collection data, no web dependencies
-src/domain/listening.ts      Pure two-choice activity rules
-src/audio/player.ts          AudioPlayer port and browser implementation
-src/platform/assets.ts      Web-specific bundled-asset resolution
-src/components/             Reusable interface pieces
-src/App.tsx                  Activity state and web UI
+src/shared/                  Shared kernel: Result, Brand, Now, PlaybackStatus
+src/explore/                 Sound Card catalog, Session, Explorar verbs, queries & preferences
+src/listen/                  Escuchar y encontrar pure domain rules (Listening Round, autoplay, D33/D34)
+src/family/                  Para familias pure domain rules (2s Family Gate, letterCase persistence, D35/D36)
+src/offline/                 Offline PWA domain rules (Build Manifest, Offline Cache, MP3 Range slicing)
+src/integrations/<system>/   Browser adapters & deterministic in-memory mocks for external systems
+src/audio/player.ts          Single-channel Browser Audio adapter
+src/platform/assets.ts       Web-specific bundled-asset resolution
+src/components/              React UI components (TitleScreen, ActivityMenu, FamilyDialog, Icon)
+src/App.tsx                  Thin React shell over canonical domain verbs & queries
+cli/                         Domain harness CLI & scenario runner
+scenarios/                   Executable acceptance scenarios across all four journeys
+docs/journeys/               Acceptance criteria, journey plans & manual runbooks
 public/images/               Original, scalable textured SVG illustrations
-public/audio/                Replaceable MP3 recordings
+public/audio/                Replaceable human-recorded MP3 clips
 ```
 
 A Capacitor shell can reuse the web UI and local assets. A later React Native

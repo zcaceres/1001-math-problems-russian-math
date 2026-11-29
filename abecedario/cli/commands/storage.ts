@@ -5,7 +5,7 @@ import {
 import { err, ok } from '../../src/shared/types.ts'
 import type { Command } from '../command.ts'
 
-const STORAGE_USAGE = 'storage <status|block|unblock|set-case <lower|upper>>'
+const STORAGE_USAGE = 'storage <status|block|unblock|set-letter-case <lower|upper>>'
 
 export const storage: Command = {
   kind: 'world',
@@ -16,7 +16,7 @@ export const storage: Command = {
       case 'status': {
         if (value !== undefined) return err(`usage: ${STORAGE_USAGE}`)
         const letterCase = readLetterCasePreference(world.storage)
-        return ok([`key: ${LETTER_CASE_STORAGE_KEY} | case: ${letterCase} | blocked: ${world.storage.isBlocked()}`])
+        return ok([`key: ${LETTER_CASE_STORAGE_KEY} | letterCase: ${letterCase} | blocked: ${world.storage.isBlocked()}`])
       }
       case 'block': {
         if (value !== undefined) return err(`usage: ${STORAGE_USAGE}`)
@@ -28,7 +28,7 @@ export const storage: Command = {
         world.storage.unblock()
         return ok(['local storage unblocked'])
       }
-      case 'set-case': {
+      case 'set-letter-case': {
         if ((value !== 'lower' && value !== 'upper') || extra !== undefined) {
           return err(`usage: ${STORAGE_USAGE}`)
         }

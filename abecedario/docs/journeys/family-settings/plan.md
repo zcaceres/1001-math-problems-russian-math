@@ -38,7 +38,7 @@ Every system outside ours is mocked in `src/integrations/<system>/`; world comma
 | System | What we need from it | World commands |
 |---|---|---|
 | `clock` | supply deterministic timestamps (`Now`) to measure the 2000ms adult-gate hold | `clock`, `clock advance <duration>`, `clock set <time>` |
-| `local-storage` | persist `abecedario-letter-case` and simulate blocked/throwing storage | `storage block`, `storage unblock`, `storage set-case <lower\|upper>` |
+| `local-storage` | persist `abecedario-letter-case` and simulate blocked/throwing storage | `storage block`, `storage unblock`, `storage set-letter-case <lower\|upper>` |
 | `browser-audio` | stop active playback immediately when opening *Para familias* and stay idle on close | `audio status` |
 
 ## Slices

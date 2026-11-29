@@ -6,15 +6,15 @@ import { createWorld, type World } from './world.ts'
  * A harness session: one world, and the commands you run against it. Domain code keeps no state;
  * everything lives in the world's mocks, so `reset` starts the session over.
  */
-export type Session = { exec: (line: string) => Promise<string[]> }
+export type HarnessSession = { exec: (line: string) => Promise<string[]> }
 
-export const createSession = ({
+export const createHarnessSession = ({
   connect = createWorld,
   commands = allCommands,
 }: {
   connect?: () => World
   commands?: Readonly<Record<string, Command>>
-} = {}): Session => {
+} = {}): HarnessSession => {
   let world = connect()
 
   return {

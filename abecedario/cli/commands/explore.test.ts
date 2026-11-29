@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createSession } from '../session.ts'
+import { createHarnessSession } from '../session.ts'
 
 describe('explore harness commands — edge argument parsing (B1)', () => {
   it.each([
@@ -23,11 +23,11 @@ describe('explore harness commands — edge argument parsing (B1)', () => {
     ['page', 'error: usage: page <hide|show>'],
     ['page minimize', 'error: usage: page <hide|show>'],
     ['page hide extra', 'error: usage: page <hide|show>'],
-    ['storage', 'error: usage: storage <status|block|unblock|set-case <lower|upper>>'],
-    ['storage set-case mixed', 'error: usage: storage <status|block|unblock|set-case <lower|upper>>'],
-    ['storage block extra', 'error: usage: storage <status|block|unblock|set-case <lower|upper>>'],
+    ['storage', 'error: usage: storage <status|block|unblock|set-letter-case <lower|upper>>'],
+    ['storage set-letter-case mixed', 'error: usage: storage <status|block|unblock|set-letter-case <lower|upper>>'],
+    ['storage block extra', 'error: usage: storage <status|block|unblock|set-letter-case <lower|upper>>'],
   ])('rejects unexpected arguments for "%s"', async (command, expected) => {
-    const session = createSession()
+    const session = createHarnessSession()
     expect(await session.exec(command)).toEqual([expected])
   })
 })
@@ -39,7 +39,7 @@ describe('explore harness commands — Activity guards (D5, D21, D34, D37, @LF-4
     'navigate-card previous',
     'navigate-card swipe -80 0',
   ])('refuses "%s" while Activity is listen without interrupting audio or Explorar position', async (command) => {
-    const session = createSession()
+    const session = createHarnessSession()
     await session.exec('enter-app')
     await session.exec('rng queue 0.4 0.5 0.1')
     await session.exec('switch-activity listen')
@@ -56,7 +56,7 @@ describe('explore harness commands — Activity guards (D5, D21, D34, D37, @LF-4
   })
 
   it('switches Activity to explore on direct menu card jump "navigate-card to e" (D37)', async () => {
-    const session = createSession()
+    const session = createHarnessSession()
     await session.exec('enter-app')
     await session.exec('rng queue 0.4 0.5 0.1')
     await session.exec('switch-activity listen')

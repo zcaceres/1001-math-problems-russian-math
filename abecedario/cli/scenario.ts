@@ -1,4 +1,4 @@
-import type { Session } from './session.ts'
+import type { HarnessSession } from './session.ts'
 
 /**
  * A scenario is a journey told as harness commands, with what each one prints:
@@ -44,7 +44,7 @@ export const parse = (text: string): Step[] => {
   return steps
 }
 
-export const run = async (steps: readonly Step[], session: Session): Promise<Ran[]> => {
+export const run = async (steps: readonly Step[], session: HarnessSession): Promise<Ran[]> => {
   const ran: Ran[] = []
   for (const step of steps) {
     if (step.kind === 'text') {

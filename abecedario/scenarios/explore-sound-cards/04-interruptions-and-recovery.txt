@@ -5,7 +5,7 @@
 local storage blocked
 
 > storage status
-key: abecedario-letter-case | case: lower | blocked: true
+key: abecedario-letter-case | letterCase: lower | blocked: true
 
 > enter-app
 entered explore: Las vocales 1/5 (a — abeja)
@@ -61,7 +61,7 @@ Primeras consonantes 2/4 | p (pato) | audio: playing (p.mp3)
 > storage unblock
 local storage unblocked
 
-> storage set-case upper
+> storage set-letter-case upper
 stored abecedario-letter-case: upper
 
 > card-status
