@@ -7,8 +7,18 @@ local storage blocked
 > storage status
 key: abecedario-letter-case | letterCase: lower | blocked: true
 
+# Audio failure on enter-app still enters explore cleanly and recovers on direct retry (EX-11, D16, D24)
+> audio fail-next
+next audio playback will fail
+
 > enter-app
 entered explore: Las vocales 1/5 (a — abeja)
+audio unavailable: a.mp3
+
+> card-status
+Las vocales 1/5 | a (abeja) | audio: unavailable
+
+> play-phoneme
 playing phoneme: a.mp3
 
 # Muting stops active playback and suppresses autoplay on navigation and Collection switch (EX-9, D12, D17, I1)
@@ -24,15 +34,23 @@ audio idle
 collection: Primeras consonantes 1/4 (m — manzana)
 audio idle
 
-# Directly tapping a Sound Card automatically unmutes and plays its phoneme (EX-9, D17)
+# Directly tapping symbol or illustration automatically unmutes and plays its clip (EX-9, D17)
 > play-phoneme
 unmuted
 playing phoneme: m.mp3
 
+> toggle-mute
+muted: true
+stopped: m.mp3
+
+> play-word
+unmuted
+playing word: manzana.mp3
+
 # Backgrounding the page immediately stops playback (EX-10, D12, I1)
 > page hide
 page hidden
-stopped: m.mp3
+stopped: manzana.mp3
 
 > card-status
 Primeras consonantes 1/4 | m (manzana) | audio: idle

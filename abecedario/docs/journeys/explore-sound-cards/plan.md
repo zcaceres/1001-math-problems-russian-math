@@ -8,7 +8,7 @@ How the journey is built, slice by slice. What it must do is in its
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [REQUIREMENTS.md](../../../REQUIREMENTS.md): system-wide rules, Terminology, D1–D25, D32, D38, D41–D48, I1–I7, U1.
+- [REQUIREMENTS.md](../../../REQUIREMENTS.md): system-wide rules, Terminology, D1–D25, D32, D38, D41–D49, I1–I7, U1.
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): canonical visual tokens, iconography, Sound Card specimens, and core screen layouts (`D32`).
 - [Existing web app](../../../src/App.tsx): Explore UI, [OpeningScreen](../../../src/components/OpeningScreen.tsx), [ActivityMenu](../../../src/components/ActivityMenu.tsx), [explore/nouns.ts](../../../src/explore/nouns.ts), and [browser-audio/browser.ts](../../../src/integrations/browser-audio/browser.ts).
 - [Multi-source audio recipe](../../../scripts/audio-sources/recording.json): verified human-recorded vowel, word, and isolated consonant phoneme clips (`m`, `p`, `s`, `l`).
@@ -16,13 +16,15 @@ The designs, flows, tickets and documents behind this journey, from its design s
 ## Shape
 
 A Child opens El abecedario de Penélope onto a calm tap-to-enter opening screen ("Entrar"). Tapping anywhere (or
-activating via keyboard) unlocks Browser Audio and enters *Explorar* on Card Position 1 of *Las vocales* (`a`),
-autoplaying its human-recorded phoneme. The Child taps the Displayed Symbol to hear its phoneme, taps the illustration
-to hear its example word, and browses within the active Collection using wrap-around previous/next arrows or horizontal
-left/right swipes on the canvas, hearing each newly shown Sound Card's phoneme automatically when unmuted. A Family
-Member (or Child via the menu) can jump directly to a Sound Card, switch to *Primeras consonantes* (`m, p, s, l`), or
-toggle mute. Interruptions (menu open, page hidden, mute) stop audio immediately, direct taps unmute, Browser Audio
-failures show a calm non-blocking Spanish retry message, and blocked Local Storage falls back silently to lowercase.
+activating via keyboard) unlocks Browser Audio and enters *Explorar* on Card Position 1 of *Las vocales* (`a`,
+Word Position 1), autoplaying its human-recorded phoneme. The Child taps the Displayed Symbol to hear its phoneme, taps
+the illustration to hear the active Example Word, and turns pages word-by-word through each Sound Card's Example Words
+and across the active Collection using wrap-around previous/next arrows or horizontal left/right swipes on the canvas,
+hearing the Sound Card's phoneme automatically on every page turn when unmuted (`D41`–`D45`). A Family Member (or Child
+via the menu) can jump directly to a Sound Card (resetting Word Position to 1), switch to *Primeras consonantes*
+(`m, p, s, l`), or toggle mute (`D46`). Interruptions (menu open, page hidden, mute) stop audio immediately, direct taps
+unmute, Browser Audio failures show a calm non-blocking Spanish retry message, and blocked Local Storage falls back
+silently to lowercase.
 
 ## Contexts, verbs and queries
 
@@ -65,7 +67,7 @@ recognize, and nothing else.
 
 ### Next
 
-6. **06-example-word-catalog** *(waits on 75 human word recordings and 75 calm SVG illustrations for `D48`)*. Add all 75 matching calm SVG illustrations, ingest and checksum-pin all 75 human-recorded MP3 word clips via `scripts/split-recording.py` (`D8`, `I2`), enforce the `D48` 84-word catalog counts (`a, e, o, m, p, s, l`: 10; `i`: 8; `u`: 6) in `catalog.test.ts` (`D41`, `D48`), pass multi-word page-turning scenario and E2E checks, verify offline precache size/coverage (`D27`, `D30`), and sync Paper canvas (`D32`). Covers EX-13, EX-14, EX-15 at full 84-word scale.
+6. **06-example-word-catalog** ([spec](specs/06-example-word-catalog/spec.md), `scenarios/explore-sound-cards/06-example-word-catalog.txt`; *waits on 75 human word recordings for `D48`*; 75 calm SVG illustrations, `illustrations.test.ts`, `d48-words.json`, `detect-cuts.py`, `D49` `"Página anterior"` / `"Página siguiente"` arrow labels, and same-letter `.picture-panel` transition are already in place). Ingest and checksum-pin all 75 human-recorded MP3 word clips via `scripts/detect-cuts.py` + `scripts/split-recording.py` (`D8`, `I2`), expand `SOUND_CARDS` and enforce the `D48` 84-word catalog counts (`a, e, o, m, p, s, l`: 10; `i`: 8; `u`: 6) in `catalog.test.ts` (`D41`, `D48`), pass `06-example-word-catalog.txt` and E2E multi-word page-turning + visible `.word-position` checks, verify offline precache size/coverage (`D27`, `D30`), and sync Paper canvas (`D32`). Covers EX-13, EX-14, EX-15 at full 84-word scale.
 
 ## Deferred
 

@@ -273,7 +273,7 @@ const parseCollectionId = (args: readonly string[]): Result<CollectionId, string
 export const navigateCardCommand: Command = {
   kind: 'domain',
   usage: NAVIGATE_USAGE,
-  summary: 'move to next/previous Sound Card, jump directly to a card, or test a horizontal swipe',
+  summary: 'turn pages to the next/previous Example Word across Sound Cards, jump directly to a card, or test a horizontal swipe',
   run: async (args, world) => {
     const parsed = parseNavigateArgs(args)
     if (!parsed.ok) return parsed

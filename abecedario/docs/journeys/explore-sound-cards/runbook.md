@@ -23,6 +23,7 @@ Every external system is mocked in memory and starts from its fixtures; `reset` 
 | `scenarios/explore-sound-cards/03-switch-collection.txt` | Direct Sound Card jump, unknown-card refusal, switching *Las vocales* ↔ *Primeras consonantes* with audio stop, reset to card 1, and isolated phoneme autoplay [EX-7, EX-8] |
 | `scenarios/explore-sound-cards/04-interruptions-and-recovery.txt` | Mute suppressing autoplay + direct-tap unmute, page-hidden stop, audio failure & recovery on navigation, blocked Local Storage fallback & `abecedario-letter-case` persistence [EX-9, EX-10, EX-11, EX-12] |
 | `scenarios/explore-sound-cards/05-example-words.txt` | `Word Position` derived query (`word-position`), word-by-word page-turn continuity, direct jump & Collection reset to Word Position 1, and preserving Word Position across `listen` ↔ `explore` [EX-13, EX-14, EX-15] |
+| `scenarios/explore-sound-cards/06-example-word-catalog.txt` | Full 84-word `D48` catalog page-turning (`1/10 → 2/10 → … → 10/10 → e 1/10`, backward `e 1/10 → a 10/10`, wrap `a 1/10 → u 6/6`, non-first `play-word`, and `listen` primary-word playback) [EX-13, EX-14, EX-15] |
 
 ```bash
 bun run harness run scenarios/explore-sound-cards

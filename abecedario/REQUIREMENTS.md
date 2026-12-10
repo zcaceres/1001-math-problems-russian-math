@@ -56,7 +56,7 @@ noun marked *(derived)* is computed from others, never stored, and its entry say
 
 - **enter app:** dismiss the opening screen via an explicit user gesture, unlocking Browser Audio and starting *Explorar* on the active Collection's first Sound Card (D14, D18).
 - **play phoneme:** play a Sound Card's human-recorded phoneme clip, stopping any active clip first (D1, D8, D12, D14).
-- **play word:** play a Sound Card's human-recorded example-word clip, stopping any active clip first (D5, D8, D12).
+- **play word:** play a Sound Card's active human-recorded **Example Word** clip, stopping any active clip first (D5, D8, D12, D44).
 - **stop audio:** immediately halt any currently playing audio clip (D12).
 - **navigate card:** turn the page to the next or previous Example Word (crossing into the adjacent Sound Card at word boundaries with wrap-around), or jump directly to a Sound Card's first Example Word; direct card selection from *Escuchar y encontrar* switches Activity to `explore` (D5, D14, D37, D41, D45, D46).
 - **switch activity:** change the Session's active Activity between `explore` and `listen`, stopping audio and resetting round state; selecting the already-active Activity is a calm no-op (D5, D12, D39).
@@ -90,7 +90,7 @@ domain harness. When a system computes a value for us, its rule for it is record
 ## Functional Requirements
 
 ### Content & Audio
-- Every Sound Card plays an isolated human-recorded Latin American Spanish phoneme and a human-recorded example word, never letter names or synthesized speech (D1, D8, D9, I2).
+- Every Sound Card plays an isolated human-recorded Latin American Spanish phoneme and up to 10 human-recorded Example Words, never letter names or synthesized speech (D1, D8, D9, D41, D48, I2).
 - Learning content is organized into small, staged Collections starting with unambiguous vowels (`a, e, i, o, u`) and simple consonants (`m, p, s, l`), expanding up to the full Spanish alphabet including `ñ`, digraphs (`ch`, `ll`, `rr`), and context-dependent letters (`c`, `g`, `r`, `h`) (D4, D9, U1).
 - At most one audio clip plays at a time; navigating, opening menus or settings, muting, or backgrounding the page stops playback immediately (D12, I1).
 - When unmuted, every new Sound Card in *Explorar* and every new Listening Round in *Escuchar y encontrar* automatically plays its target phoneme (D14).
@@ -98,7 +98,7 @@ domain harness. When a system computes a value for us, its rule for it is record
 
 ### Opening & Activities
 - Opening the app presents a tap-to-enter screen ("Entrar") that requires an explicit user gesture to unlock Browser Audio before entering *Explorar* (D14, D18, I7).
-- In *Explorar*, a Child can tap a Sound Card's symbol to hear its phoneme, tap its illustration to hear its example word, and navigate across the active Collection (D5, D14).
+- In *Explorar*, a Child can tap a Sound Card's symbol to hear its phoneme, tap its illustration to hear the active Example Word, and turn pages word-by-word across the active Collection (D5, D14, D41, D42, D45).
 - In *Escuchar y encontrar*, a Child hears a target phoneme and chooses between two distinct Sound Cards from the active Collection, with no consecutive repeated target, no scores, no timers, no punitive feedback, and no forced auto-advance (D2, D5, D12, D33, D34, I4).
 
 ### Family Controls & Persistence
@@ -293,7 +293,7 @@ for an undecided rule and will change with it.
 
 ### D38. Session scope decoupled from context-local ephemeral state
 
-- **Decided (2026-11-28):** Narrows **Session** to the shared in-memory runtime fields needed across activities (opening-screen visibility, active Activity, active Collection, current Sound Card index, and mute flag). **Listening Round** (`src/listen/`) and **Family Gate** (`src/family/`) remain sibling context-local ephemeral nouns rather than fields on `Session` (`D11`, `D13`, `D36`).
+- **Decided (2026-11-28):** Narrows **Session** to the shared in-memory runtime fields needed across activities (opening-screen visibility, active Activity, active Collection, current Sound Card index, active Example Word index `wordIndex` per D44, and mute flag). **Listening Round** (`src/listen/`) and **Family Gate** (`src/family/`) remain sibling context-local ephemeral nouns rather than fields on `Session` (`D11`, `D13`, `D36`, `D44`).
 
 ### D39. Same-activity switchActivity is a calm no-op
 
@@ -344,6 +344,10 @@ for an undecided rule and will change with it.
   - `s` (10): `sol`, `sapo`, `silla`, `sandía`, `sombrero`, `sopa`, `serpiente`, `sofá`, `sirena`, `sartén`
   - `l` (10): `luna`, `león`, `libro`, `lápiz`, `limón`, `leche`, `lobo`, `loro`, `lámpara`, `lentes`
   Production Sound Cards remain on their 1 existing verified primary Example Word until all 75 new human-recorded MP3 clips and calm SVG illustrations are complete (`D8`, `D41`, `I2`).
+
+### D49. Spanish page-turn accessible labels on Explore navigation arrows
+
+- **Decided (2026-12-10):** In *Explorar*, the icon-only previous and next navigation arrow buttons use the Spanish accessible names `"Página anterior"` and `"Página siguiente"`, matching word-by-word picture-book page-turn navigation across Example Words and Sound Cards (`D16`, `D41`, `D45`, `I6`).
 
 ## Undecided Questions
 

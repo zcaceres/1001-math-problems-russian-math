@@ -203,6 +203,7 @@ svg { flex-shrink: 0; }
   border-radius: 32px;
   background: transparent;
 }
+.picture-panel { animation: enter 200ms ease-out; }
 
 .hero-letter {
   font: 500 min(48vmin, 460px, 56dvh)/1 "Quicksand", sans-serif;

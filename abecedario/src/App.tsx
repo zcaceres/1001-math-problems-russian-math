@@ -322,12 +322,17 @@ export function App() {
         <h1 className="sr-only">{activity === 'explore' ? 'Explorar los sonidos' : 'Escuchar y encontrar'}</h1>
         <section className={`learning-space ${activity === 'listen' ? 'listening-space' : ''}`} aria-label={activity === 'explore' ? 'Explorar los sonidos' : 'Escuchar y encontrar'}>
           {activity === 'explore' ? (
-            <div className="explore-content" key={`${collectionId}-${card.id}-${wordIndex}-${letterCase}`}>
+            <div className="explore-content" key={`${collectionId}-${card.id}-${letterCase}`}>
               <button ref={exploreButton} className="letter-panel" aria-label={`Escuchar la letra ${card.symbol}`} onClick={() => handlePlayPhoneme(card)}>
                 <span className={`hero-letter ${playing && playingKey === card.phonemeClip ? 'is-speaking' : ''}`}>{displayedSymbol(card, letterCase)}</span>
                 <span className={`sound-disc ${playing && playingKey === card.phonemeClip ? 'is-playing' : ''}`}><Icon name="sound" size={24} /></span>
               </button>
-              <button className="picture-panel" aria-label={`Escuchar la palabra ${example.word}`} onClick={() => handlePlayWord(example)}>
+              <button
+                key={`${card.id}-${wordIndex}-${letterCase}`}
+                className="picture-panel"
+                aria-label={`Escuchar la palabra ${example.word}`}
+                onClick={() => handlePlayWord(example)}
+              >
                 <span className="illustration-frame">
                   <span className="illustration-ground" />
                   <img className={`hero-illustration ${playing && playingKey === example.wordClip ? 'is-speaking' : ''}`} src={assetUrl('images', example.image)} alt={example.word} draggable="false" />
@@ -366,7 +371,7 @@ export function App() {
 
         <div className={`activity-navigation ${activity === 'listen' ? 'listening-navigation' : ''}`}>
           {activity === 'explore' ? <>
-            <button className="arrow-button" aria-label="Letra anterior" onClick={() => handleNavigateCard('previous')}><Icon name="arrow-left" size={28} /></button>
+            <button className="arrow-button" aria-label="Página anterior" onClick={() => handleNavigateCard('previous')}><Icon name="arrow-left" size={28} /></button>
             <PositionIndicators
               cardIds={collection.cards.map((item) => item.id)}
               activeCardIndex={index}
@@ -375,7 +380,7 @@ export function App() {
               activeWordIndex={wordIndex}
               wordPosition={examplePosition ?? { current: wordIndex + 1, total: card.examples.length }}
             />
-            <button className="arrow-button" aria-label="Letra siguiente" onClick={() => handleNavigateCard('next')}><Icon name="arrow-right" size={28} /></button>
+            <button className="arrow-button" aria-label="Página siguiente" onClick={() => handleNavigateCard('next')}><Icon name="arrow-right" size={28} /></button>
           </> : listeningRound?.answer === 'found' && <button className="arrow-button next-sound" aria-label="Otro sonido" onClick={handleStartRound}><Icon name="arrow-right" size={28} /></button>}
         </div>
       </main>
