@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="band1" x1="56" y1="190" x2="264" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e3a18a"/>
+      <stop offset=".5" stop-color="#d98d76"/>
+      <stop offset="1" stop-color="#c3745f"/>
+    </linearGradient>
+    <linearGradient id="band2" x1="72" y1="190" x2="248" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f3d783"/>
+      <stop offset=".5" stop-color="#dab153"/>
+      <stop offset="1" stop-color="#c89a42"/>
+    </linearGradient>
+    <linearGradient id="band3" x1="88" y1="190" x2="232" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b8c491"/>
+      <stop offset=".5" stop-color="#a5b17c"/>
+      <stop offset="1" stop-color="#839767"/>
+    </linearGradient>
+    <linearGradient id="band4" x1="104" y1="190" x2="216" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c1cfd1"/>
+      <stop offset=".5" stop-color="#9cb2b6"/>
+      <stop offset="1" stop-color="#7f969e"/>
+    </linearGradient>
+    <linearGradient id="band5" x1="120" y1="190" x2="200" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d4aeb8"/>
+      <stop offset=".5" stop-color="#b996a7"/>
+      <stop offset="1" stop-color="#a1849c"/>
+    </linearGradient>
+    <radialGradient id="cloud" cx=".38" cy=".28" r=".82">
+      <stop stop-color="#fbf6ee"/>
+      <stop offset=".65" stop-color="#f0e5d7"/>
+      <stop offset="1" stop-color="#ddd0be"/>
+    </radialGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="25" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- 5 calm Montessori rainbow arches -->
+    <path d="M62 192a98 98 0 0 1 196 0" stroke="url(#band1)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M79 192a81 81 0 0 1 162 0" stroke="url(#band2)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M96 192a64 64 0 0 1 128 0" stroke="url(#band3)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M113 192a47 47 0 0 1 94 0" stroke="url(#band4)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M130 192a30 30 0 0 1 60 0" stroke="url(#band5)" stroke-width="17" stroke-linecap="round"/>
+    <!-- Soft outer highlight shimmer -->
+    <path d="M77 146a94 94 0 0 1 110-51" stroke="#f7eadf" stroke-width="3.5" stroke-linecap="round" opacity=".4"/>
+    <!-- Left fluffy cream cloud -->
+    <path d="M56 218c-13 0-22-9-22-21 0-11 8-19 18-20 4-14 17-24 33-24 14 0 26 8 31 20 3-1 6-2 9-2 13 0 23 10 23 23 0 14-10 24-24 24Z" fill="url(#cloud)" stroke="#d7c9b6" stroke-width="1.2"/>
+    <path d="M58 175c6-10 18-15 30-13" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+    <!-- Right fluffy cream cloud -->
+    <path d="M196 218c-13 0-23-10-23-23 0-12 9-22 21-23 5-13 18-22 33-22 16 0 30 11 33 26 11 2 19 10 19 21 0 12-10 21-22 21Z" fill="url(#cloud)" stroke="#d7c9b6" stroke-width="1.2"/>
+    <path d="M204 173c7-10 19-14 31-11" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+    <!-- Tiny gentle warm star dots -->
+    <circle cx="96" cy="70" r="3" fill="#f3d783" opacity=".8"/>
+    <circle cx="228" cy="74" r="2.5" fill="#f3d783" opacity=".7"/>
+    <circle cx="160" cy="54" r="2.2" fill="#e8b89f" opacity=".7"/>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="aura" cx=".5" cy=".46" r=".5">
+      <stop stop-color="#f7e4a4" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#eed07a" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#eed07a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bulb" cx=".4" cy=".34" r=".78">
+      <stop stop-color="#fff8dd"/>
+      <stop offset=".42" stop-color="#f5dc8c"/>
+      <stop offset=".78" stop-color="#dfb758"/>
+      <stop offset="1" stop-color="#c6933d"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="132" y1="194" x2="188" y2="234" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#cfb08c"/>
+      <stop offset=".55" stop-color="#a88460"/>
+      <stop offset="1" stop-color="#7f5e41"/>
+    </linearGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="20" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <circle cx="160" cy="128" r="88" fill="url(#aura)"/>
+    <g stroke="#e0bc66" stroke-width="6.5" stroke-linecap="round">
+      <path d="M160 36v18"/>
+      <path d="M214 52l-10 15"/>
+      <path d="M250 92l-16 8"/>
+      <path d="M256 142l-18-2"/>
+      <path d="M236 184l-14-10"/>
+      <path d="M106 52l10 15"/>
+      <path d="M70 92l16 8"/>
+      <path d="M64 142l18-2"/>
+      <path d="M84 184l14-10"/>
+    </g>
+    <path d="M160 66c-34 0-58 25-58 57 0 23 14 38 25 52 5 6 8 13 9 21h48c1-8 4-15 9-21 11-14 25-29 25-52 0-32-24-57-58-57Z" fill="url(#bulb)"/>
+    <path d="M148 194l-4-48m28 48 4-48" stroke="#b38034" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+    <path d="M144 146c3-14 11-14 11-3 0 9-5 9-5 2 0-12 20-12 20 0 0 7-5 7-5-2 0-11 8-11 11 3" stroke="#fff7d4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M119 114c4-19 17-31 34-34" stroke="#fffdf2" stroke-width="7" stroke-linecap="round" opacity=".62"/>
+    <path d="M119 135c2 8 6 15 11 21" stroke="#fff7dc" stroke-width="4.5" stroke-linecap="round" opacity=".4"/>
+    <path d="M144 226c0 9 7 15 16 15s16-6 16-15h-32Z" fill="#6b523c"/>
+    <rect x="134" y="194" width="52" height="34" rx="10" fill="url(#brass)"/>
+    <g stroke="#75553a" stroke-width="3" stroke-linecap="round" opacity=".55">
+      <path d="M135 204h50"/>
+      <path d="M136 214h48"/>
+      <path d="M139 223h42"/>
+    </g>
+    <path d="M142 199v24" stroke="#e8cfb0" stroke-width="3.5" stroke-linecap="round" opacity=".45"/>
+  </g>
+</svg>

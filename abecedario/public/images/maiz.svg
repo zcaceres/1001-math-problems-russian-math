@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="cob" cx=".36" cy=".28" r=".88"><stop stop-color="#f7df88"/><stop offset=".55" stop-color="#dfb14b"/><stop offset="1" stop-color="#be8530"/></radialGradient>
+    <linearGradient id="huskBack" x1="110" y1="60" x2="210" y2="230" gradientUnits="userSpaceOnUse"><stop stop-color="#d7d4a8"/><stop offset=".55" stop-color="#aeb786"/><stop offset="1" stop-color="#849464"/></linearGradient>
+    <linearGradient id="huskFront" x1="80" y1="120" x2="235" y2="238" gradientUnits="userSpaceOnUse"><stop stop-color="#e3dfc0"/><stop offset=".5" stop-color="#bbc292"/><stop offset="1" stop-color="#8b9c6b"/></linearGradient>
+    <clipPath id="cobClip"><path d="M160 44c26 0 43 32 45 84 2 45-12 86-45 86s-47-41-45-86c2-52 19-84 45-84Z"/></clipPath>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="37" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <path d="M152 214h16l3 24c0 5-22 5-22 0Z" fill="#9a8d60"/>
+    <path d="M142 218c-34-26-50-78-36-138 14 28 30 62 46 122Z" fill="url(#huskBack)"/>
+    <path d="M178 218c34-26 50-78 36-138-14 28-30 62-46 122Z" fill="url(#huskBack)"/>
+    <path d="M160 44c26 0 43 32 45 84 2 45-12 86-45 86s-47-41-45-86c2-52 19-84 45-84Z" fill="url(#cob)"/>
+    <g clip-path="url(#cobClip)">
+      <g fill="#f8e59d">
+        <rect x="139" y="54" width="13" height="15" rx="6"/><rect x="154" y="52" width="13" height="16" rx="6"/><rect x="169" y="55" width="13" height="15" rx="6"/>
+        <rect x="128" y="72" width="14" height="16" rx="6"/><rect x="145" y="71" width="14" height="16" rx="6"/><rect x="162" y="71" width="14" height="16" rx="6"/><rect x="179" y="73" width="14" height="16" rx="6"/>
+        <rect x="122" y="92" width="15" height="17" rx="6"/><rect x="140" y="91" width="15" height="17" rx="6"/><rect x="158" y="91" width="15" height="17" rx="6"/><rect x="176" y="92" width="15" height="17" rx="6"/>
+        <rect x="119" y="113" width="15" height="17" rx="6"/><rect x="137" y="112" width="16" height="17" rx="6"/><rect x="156" y="112" width="16" height="17" rx="6"/><rect x="175" y="113" width="15" height="17" rx="6"/>
+        <rect x="119" y="134" width="15" height="17" rx="6"/><rect x="137" y="133" width="16" height="17" rx="6"/><rect x="156" y="133" width="16" height="17" rx="6"/><rect x="175" y="134" width="15" height="17" rx="6"/>
+        <rect x="122" y="155" width="15" height="17" rx="6"/><rect x="140" y="154" width="15" height="17" rx="6"/><rect x="158" y="154" width="15" height="17" rx="6"/><rect x="176" y="155" width="15" height="17" rx="6"/>
+      </g>
+      <g fill="#d79647" opacity=".68">
+        <rect x="162" y="71" width="14" height="16" rx="6"/>
+        <rect x="140" y="91" width="15" height="17" rx="6"/>
+        <rect x="175" y="113" width="15" height="17" rx="6"/>
+        <rect x="156" y="133" width="16" height="17" rx="6"/>
+        <rect x="122" y="155" width="15" height="17" rx="6"/>
+      </g>
+      <path d="M132 68c-8 26-10 60-6 94" stroke="#fff4ca" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+    </g>
+    <path d="M158 224c-42-4-68-30-78-76-3-14 4-24 14-14 14 14 28 34 62 54Z" fill="url(#huskFront)"/>
+    <path d="M162 224c42-4 68-30 78-76 3-14-4-24-14-14-14 14-28 34-62 54Z" fill="url(#huskFront)"/>
+    <path d="M116 200c14-12 29-20 44-20s30 8 44 20c-14 18-29 27-44 27s-30-9-44-27Z" fill="url(#huskBack)"/>
+    <g stroke="#7d8d5e" stroke-width="1.8" stroke-linecap="round" opacity=".45">
+      <path d="M98 158c10 24 26 42 46 53m78-53c-10 24-26 42-46 53"/>
+      <path d="M160 188v32"/>
+    </g>
+  </g>
+</svg>

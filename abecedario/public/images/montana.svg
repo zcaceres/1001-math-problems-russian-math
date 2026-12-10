@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="mtnBack" x1="90" y1="90" x2="180" y2="225" gradientUnits="userSpaceOnUse"><stop stop-color="#b4c3c5"/><stop offset=".6" stop-color="#89a0a7"/><stop offset="1" stop-color="#6c848c"/></linearGradient>
+    <linearGradient id="mtnMain" x1="160" y1="60" x2="175" y2="230" gradientUnits="userSpaceOnUse"><stop stop-color="#a8bab2"/><stop offset=".5" stop-color="#7f9995"/><stop offset="1" stop-color="#617b79"/></linearGradient>
+    <linearGradient id="hill1" x1="60" y1="175" x2="240" y2="240" gradientUnits="userSpaceOnUse"><stop stop-color="#b3be8b"/><stop offset="1" stop-color="#7d9262"/></linearGradient>
+    <linearGradient id="hill2" x1="120" y1="185" x2="265" y2="245" gradientUnits="userSpaceOnUse"><stop stop-color="#9dad77"/><stop offset="1" stop-color="#687f52"/></linearGradient>
+    <radialGradient id="snow" cx=".45" cy=".35" r=".8"><stop stop-color="#fbf5ec"/><stop offset="1" stop-color="#eae0d1"/></radialGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="34" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <g fill="url(#snow)">
+      <path d="M62 84c-8 0-14-6-13-13 1-7 7-11 14-10 3-9 12-14 21-12 7 1 13 6 15 13 7-1 13 4 14 10 1 7-5 12-12 12Z"/>
+    </g>
+    <path d="M48 212l44-94c5-11 19-11 24 0l44 94Z" fill="url(#mtnBack)"/>
+    <path d="M92 118c5-11 19-11 24 0l12 26c-6 4-13 4-18-1-5 6-13 7-20 2-3-2-6-2-9-1Z" fill="url(#snow)"/>
+    <path d="M168 212l44-86c5-10 18-10 23 0l39 86Z" fill="url(#mtnBack)"/>
+    <path d="M212 126c5-10 18-10 23 0l10 22c-6 4-12 4-17-1-5 5-12 6-18 2-3-2-5-2-8-1Z" fill="url(#snow)"/>
+    <path d="M84 218l66-144c6-13 22-13 28 0l66 144Z" fill="url(#mtnMain)"/>
+    <path d="M164 64c6 0 11 4 14 10l66 144h-80Z" fill="#5e7777" opacity=".28"/>
+    <path d="M150 74c6-13 22-13 28 0l19 42c-8 7-18 7-25-1-6 8-17 9-25 1-6 5-12 5-17 1Z" fill="url(#snow)"/>
+    <path d="M46 210c28-24 68-28 112-14 28 9 58 10 88 2 14-4 24 4 24 14 0 11-11 18-26 20-58 7-118 7-176-1-16-2-27-10-22-21Z" fill="url(#hill1)"/>
+    <path d="M116 214c38-20 82-22 132-8 15 4 24 11 20 19-4 8-17 13-34 14-44 3-86 2-124-4-12-2-10-13 6-21Z" fill="url(#hill2)"/>
+    <path d="M68 208c24-11 50-11 76-2" stroke="#d4dcb2" stroke-width="3.5" stroke-linecap="round" opacity=".45"/>
+    <path d="M150 212c28-11 60-11 90-2" stroke="#c7d2a2" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+  </g>
+</svg>

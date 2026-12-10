@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="starGlow" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#f5df96" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#f3d783" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#f3d783" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="starBody" cx=".38" cy=".32" r=".75">
+      <stop stop-color="#fcedb3"/>
+      <stop offset=".45" stop-color="#f3d783"/>
+      <stop offset=".8" stop-color="#dab153"/>
+      <stop offset="1" stop-color="#c4903b"/>
+    </radialGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="30" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Soft warm honey ambient glow -->
+    <circle cx="160" cy="144" r="112" fill="url(#starGlow)"/>
+    <!-- Plump, softly rounded 5-point storybook star -->
+    <path d="M160 44c8 0 19 36 27 46 8 9 47 10 50 18 3 8-28 31-31 41-3 10 10 47 3 53-7 6-39-15-49-15s-42 21-49 15c-7-6 6-43 3-53-3-10-34-33-31-41 3-8 42-9 50-18 8-10 19-46 27-46Z" fill="url(#starBody)"/>
+    <!-- Soft inner puff contour & highlights -->
+    <path d="M159 62c-5 15-12 31-18 37-8 7-26 9-40 12" stroke="#fff8db" stroke-width="5.5" stroke-linecap="round" opacity=".6"/>
+    <path d="M160 174c11 0 25 7 35 12" stroke="#b98431" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+    <!-- Gentle central sheen -->
+    <ellipse cx="152" cy="128" rx="18" ry="15" fill="#fff9e2" opacity=".32"/>
+    <!-- Tiny floating sparkle dots & soft twinkles -->
+    <circle cx="76" cy="74" r="4.5" fill="#f3d783" opacity=".85"/>
+    <circle cx="246" cy="78" r="3.8" fill="#e8b89f" opacity=".8"/>
+    <circle cx="256" cy="176" r="4.5" fill="#f3d783" opacity=".8"/>
+    <circle cx="68" cy="184" r="3.5" fill="#dab153" opacity=".7"/>
+    <circle cx="160" cy="236" r="3.2" fill="#f3d783" opacity=".75"/>
+    <!-- Delicate 4-point sparkles -->
+    <path d="M98 54v12m-6-6h12" stroke="#e6be62" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+    <path d="M234 206v12m-6-6h12" stroke="#e6be62" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+    <path d="M232 52v8m-4-4h8" stroke="#d98d76" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+  </g>
+</svg>

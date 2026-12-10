@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="planet" cx=".34" cy=".28" r=".82">
+      <stop stop-color="#a8bcc0"/>
+      <stop offset=".48" stop-color="#7f969e"/>
+      <stop offset=".85" stop-color="#5d737c"/>
+      <stop offset="1" stop-color="#4b6069"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="48" y1="184" x2="262" y2="114" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f3d783"/>
+      <stop offset=".5" stop-color="#dab153"/>
+      <stop offset="1" stop-color="#c08d3a"/>
+    </linearGradient>
+    <radialGradient id="moon" cx=".35" cy=".3" r=".85">
+      <stop stop-color="#f8ecc4"/>
+      <stop offset="1" stop-color="#e4c26b"/>
+    </radialGradient>
+    <clipPath id="planetClip">
+      <circle cx="154" cy="148" r="54"/>
+    </clipPath>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="24" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <g transform="rotate(-18 154 148)">
+      <path d="M46 148c0-18 48-32 108-32s108 14 108 32" stroke="url(#ring)" stroke-width="18" stroke-linecap="round"/>
+      <path d="M58 148c0-13 43-24 96-24s96 11 96 24" stroke="#9e7432" stroke-width="2.5" opacity=".45"/>
+    </g>
+    <circle cx="154" cy="148" r="54" fill="url(#planet)"/>
+    <g clip-path="url(#planetClip)">
+      <path d="M96 130c36 9 76 4 118-13" stroke="#c3d2d3" stroke-width="10" stroke-linecap="round" opacity=".32"/>
+      <path d="M96 154c38 11 80 5 118-12" stroke="#a1849c" stroke-width="11" stroke-linecap="round" opacity=".34"/>
+      <path d="M100 176c35 9 74 4 114-12" stroke="#485c65" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+      <path d="M114 126c8-18 24-28 43-29" stroke="#dce6e6" stroke-width="5.5" stroke-linecap="round" opacity=".42"/>
+    </g>
+    <g transform="rotate(-18 154 148)">
+      <path d="M46 148c0 18 48 32 108 32s108-14 108-32" stroke="url(#ring)" stroke-width="18" stroke-linecap="round"/>
+      <path d="M58 148c0 13 43 24 96 24s96-11 96-24" stroke="#f7e5ab" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+      <path d="M68 148c0 9 39 17 86 17s86-8 86-17" stroke="#9c7231" stroke-width="2" opacity=".4"/>
+    </g>
+    <path d="M248 54c-14 1-25 13-25 27 0 15 12 27 27 27 7 0 14-3 19-8-14 2-26-8-27-22-1-10 4-19 12-23-2-1-4-1-6-1Z" fill="url(#moon)"/>
+    <g fill="#f4e9df">
+      <path d="M74 66l3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9Z"/>
+      <path d="M240 202l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5 2.5-7Z" fill="#f3d783"/>
+      <path d="M84 214l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2 2-5.5Z"/>
+      <circle cx="116" cy="54" r="3" fill="#f3d783"/>
+      <circle cx="198" cy="60" r="2.3"/>
+      <circle cx="60" cy="112" r="2.4" fill="#e5c573"/>
+      <circle cx="266" cy="156" r="2.8"/>
+      <circle cx="152" cy="232" r="2.4" fill="#f3d783"/>
+    </g>
+  </g>
+</svg>

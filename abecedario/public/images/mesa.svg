@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="top" x1="70" y1="74" x2="250" y2="146" gradientUnits="userSpaceOnUse"><stop stop-color="#efd49e"/><stop offset=".55" stop-color="#dab070"/><stop offset="1" stop-color="#c39252"/></linearGradient>
+    <linearGradient id="edge" x1="56" y1="128" x2="264" y2="148" gradientUnits="userSpaceOnUse"><stop stop-color="#c7975c"/><stop offset=".55" stop-color="#b2824b"/><stop offset="1" stop-color="#986c3d"/></linearGradient>
+    <linearGradient id="leg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c6955a"/><stop offset="1" stop-color="#9a6f40"/></linearGradient>
+    <linearGradient id="backLeg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9d7448"/><stop offset="1" stop-color="#7c5a37"/></linearGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="32" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <path d="M104 128h18l-4 76c0 5-12 5-12 0Z" fill="url(#backLeg)"/>
+    <path d="M198 128h18l-2 76c0 5-12 5-12 0Z" fill="url(#backLeg)"/>
+    <path d="M78 134h164v18H78Z" fill="#a57847"/>
+    <path d="M74 136h22l-6 92c0 6-14 6-14 0Z" fill="url(#leg)"/>
+    <path d="M224 136h22l-2 92c0 6-14 6-14 0Z" fill="url(#leg)"/>
+    <path d="M52 122c0 8 8 15 20 17h176c12-2 20-9 20-17v11c0 9-8 16-20 17H72c-12-1-20-8-20-17Z" fill="url(#edge)"/>
+    <path d="M90 78h140c11 0 20 6 24 15l12 24c4 9-3 19-14 19H68c-11 0-18-10-14-19l12-24c4-9 13-15 24-15Z" fill="url(#top)"/>
+    <g stroke="#b8874d" stroke-width="2" stroke-linecap="round" opacity=".4">
+      <path d="M84 96c36-4 74-4 114 0m24 1c12 1 20 2 26 4"/>
+      <path d="M70 114c48 4 98 4 150 0"/>
+      <path d="M110 105c22-2 42-2 64 0"/>
+    </g>
+    <path d="M68 128c56 2 118 2 184 0" stroke="#f7e6c2" stroke-width="3.5" stroke-linecap="round" opacity=".5"/>
+    <path d="M92 84h128" stroke="#f7e8c8" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+    <path d="M80 156l-3 60m156-60l2 60" stroke="#dfba84" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+  </g>
+</svg>

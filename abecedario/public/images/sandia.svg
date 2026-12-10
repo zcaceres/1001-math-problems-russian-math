@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="flesh" cx=".42" cy=".34" r=".82">
+      <stop stop-color="#e79e88"/>
+      <stop offset=".52" stop-color="#d87f6b"/>
+      <stop offset="1" stop-color="#bd6555"/>
+    </radialGradient>
+    <linearGradient id="rind" x1="60" y1="186" x2="260" y2="238" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8da16c"/>
+      <stop offset=".5" stop-color="#6e8559"/>
+      <stop offset="1" stop-color="#586e46"/>
+    </linearGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="32" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Outer sage green rind -->
+    <path d="M58 186c48 64 156 64 204 0l-92-128c-5-7-15-7-20 0Z" fill="url(#rind)"/>
+    <!-- Subtle dark-sage rind striping along bottom arc -->
+    <path d="M88 210c4-4 8-9 10-14m32 28c2-6 3-11 3-16m27 18c0-6 0-11 0-16m27 14c-1-5-2-10-3-16m33 4c-2-5-6-10-10-14" stroke="#4f633e" stroke-width="5" stroke-linecap="round" opacity=".38"/>
+    <!-- Soft warm cream inner rind -->
+    <path d="M68 181c44 54 140 54 184 0L168 64c-4-6-12-6-16 0Z" fill="#eee9d4"/>
+    <!-- Juicy coral-terracotta flesh -->
+    <path d="M76 177c40 46 128 46 168 0L167 70c-3-5-11-5-14 0Z" fill="url(#flesh)"/>
+    <!-- Gentle juicy watercolor highlight -->
+    <path d="M150 92c-16 24-34 50-48 72" stroke="#f4c5b2" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+    <path d="M114 184c28 18 64 18 92 0" stroke="#f4c5b2" stroke-width="4" stroke-linecap="round" opacity=".25"/>
+    <!-- Little teardrop dark-umber seeds -->
+    <g fill="#47392d">
+      <path d="M160 104c-4 6-4 12 0 12s4-6 0-12Z"/>
+      <path d="M140 128c-5 5-6 11-2 12 4 1 6-5 2-12Z"/>
+      <path d="M180 128c5 5 6 11 2 12-4 1-6-5-2-12Z"/>
+      <path d="M160 144c-4 6-4 12 0 12s4-6 0-12Z"/>
+      <path d="M119 156c-5 5-7 11-3 12 4 2 7-5 3-12Z"/>
+      <path d="M201 156c5 5 7 11 3 12-4 2-7-5-3-12Z"/>
+      <path d="M141 174c-4 6-4 12 0 12s4-6 0-12Z"/>
+      <path d="M179 174c-4 6-4 12 0 12s4-6 0-12Z"/>
+      <path d="M160 184c-4 6-4 12 0 12s4-6 0-12Z"/>
+    </g>
+    <!-- Tiny seed catchlights -->
+    <g fill="#e9dac8" opacity=".55">
+      <circle cx="159" cy="111" r="1"/><circle cx="139" cy="135" r="1"/><circle cx="181" cy="135" r="1"/>
+      <circle cx="159" cy="151" r="1"/><circle cx="118" cy="163" r="1"/><circle cx="202" cy="163" r="1"/>
+      <circle cx="140" cy="181" r="1"/><circle cx="178" cy="181" r="1"/><circle cx="159" cy="191" r="1"/>
+    </g>
+  </g>
+</svg>

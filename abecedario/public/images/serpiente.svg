@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="snake" cx=".38" cy=".28" r=".86">
+      <stop stop-color="#b6c28b"/>
+      <stop offset=".55" stop-color="#8ea16b"/>
+      <stop offset="1" stop-color="#697f53"/>
+    </radialGradient>
+    <linearGradient id="coilDark" x1="70" y1="160" x2="250" y2="236" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c915d"/>
+      <stop offset="1" stop-color="#5d7248"/>
+    </linearGradient>
+    <radialGradient id="headGrad" cx=".38" cy=".28" r=".84">
+      <stop stop-color="#bfca94"/>
+      <stop offset=".6" stop-color="#96a971"/>
+      <stop offset="1" stop-color="#6e8559"/>
+    </radialGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="35" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Cute curled tail tip peeking out on right -->
+    <path d="M222 214c18 1 32-5 38-15 3-6-2-12-8-9-8 4-14 6-26 6Z" fill="url(#coilDark)"/>
+    <!-- Bottom large coil -->
+    <path d="M68 206c0-22 41-34 92-34s92 12 92 34c0 20-41 32-92 32s-92-12-92-32Z" fill="url(#coilDark)"/>
+    <!-- Warm cream-honey belly highlight band on bottom coil -->
+    <path d="M90 222c24 8 116 8 140 0" stroke="#eee9d4" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+    <!-- Middle plump coil -->
+    <path d="M84 172c0-20 34-30 76-30s76 10 76 30c0 18-34 28-76 28s-76-10-76-28Z" fill="url(#snake)"/>
+    <!-- Graceful rising S-curve neck -->
+    <path d="M126 164c-10-28-6-58 14-76 16-14 38-12 40 6 2 14-16 26-18 46-1 14 4 24 12 30l-34 6c-8-4-12-7-14-12Z" fill="url(#snake)"/>
+    <!-- Soft honey diamond markings along the coils -->
+    <g fill="#e5c16a" opacity=".82">
+      <path d="m106 168 10-7 10 7-10 7Z"/>
+      <path d="m150 174 11-7 11 7-11 7Z"/>
+      <path d="m194 168 10-7 10 7-10 7Z"/>
+      <path d="m88 204 10-7 10 7-10 7Z"/>
+      <path d="m132 210 11-7 11 7-11 7Z"/>
+      <path d="m178 210 11-7 11 7-11 7Z"/>
+      <path d="m218 204 9-6 9 6-9 6Z"/>
+      <path d="m134 128 8-6 8 6-8 6Z"/>
+    </g>
+    <!-- Tiny playful forked tongue -->
+    <path d="M204 94c9 2 16 0 21-3m-6 2 6 5" stroke="#d98d76" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Friendly rounded snake head -->
+    <path d="M124 80c0-20 18-34 42-34 25 0 44 14 44 33 0 18-17 31-42 31-26 0-44-12-44-30Z" fill="url(#headGrad)"/>
+    <!-- Gentle highlight on head -->
+    <path d="M142 56c12-4 27-4 38 1" stroke="#e4ecc4" stroke-width="4.5" stroke-linecap="round" opacity=".5"/>
+    <!-- Soft rosy cheek -->
+    <ellipse cx="182" cy="91" rx="8.5" ry="5" fill="#d98d76" opacity=".36"/>
+    <!-- Sweet friendly eyes -->
+    <circle cx="156" cy="76" r="8.5" fill="#f4e9df"/>
+    <circle cx="186" cy="76" r="8.5" fill="#f4e9df"/>
+    <ellipse cx="158" cy="76" rx="4.5" ry="5.2" fill="#443a2d"/>
+    <ellipse cx="188" cy="76" rx="4.5" ry="5.2" fill="#443a2d"/>
+    <circle cx="159.5" cy="74" r="1.5" fill="#f9efda"/>
+    <circle cx="189.5" cy="74" r="1.5" fill="#f9efda"/>
+    <!-- Gentle smile -->
+    <path d="M164 95c11 6 24 5 35-2" stroke="#536841" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+</svg>

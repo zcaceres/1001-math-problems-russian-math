@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="wood" x1="56" y1="120" x2="108" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f3dfc0"/>
+      <stop offset=".6" stop-color="#dfc098"/>
+      <stop offset="1" stop-color="#c39c72"/>
+    </linearGradient>
+    <linearGradient id="ferrule" x1="238" y1="119" x2="238" y2="161" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#dce3e3"/>
+      <stop offset=".45" stop-color="#b2c0c2"/>
+      <stop offset="1" stop-color="#7f969e"/>
+    </linearGradient>
+    <linearGradient id="eraser" x1="262" y1="120" x2="262" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#deb8c1"/>
+      <stop offset=".55" stop-color="#c89da8"/>
+      <stop offset="1" stop-color="#a57886"/>
+    </linearGradient>
+    <linearGradient id="graphite" x1="42" y1="130" x2="66" y2="152" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#655a4e"/>
+      <stop offset="1" stop-color="#443a2d"/>
+    </linearGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="23" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <g transform="rotate(-42 160 140)">
+      <!-- Dusty-rose rounded eraser -->
+      <path d="M248 121h18c8 0 13 6 13 14v10c0 8-5 14-13 14h-18V121Z" fill="url(#eraser)"/>
+      <path d="M254 127h12c3 0 6 2 7 5" stroke="#f2dce1" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+
+      <!-- Brushed metal ferrule -->
+      <rect x="225" y="119.5" width="26" height="41" rx="3" fill="url(#ferrule)"/>
+      <path d="M231 121v38m7-38v38m7-38v38" stroke="#788e96" stroke-width="1.4" opacity=".45"/>
+      <path d="M229 124h18" stroke="#f4f8f7" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+
+      <!-- Shaved wooden cone -->
+      <path d="M44 140l62-20v40l-62-20Z" fill="url(#wood)"/>
+
+      <!-- Sharp warm graphite tip -->
+      <path d="M43 139.2c-1.5.5-1.5 1.1 0 1.6l22 7.2c-2-5-2-11 0-16l-22 7.2Z" fill="url(#graphite)"/>
+      <path d="M49 138l12-4" stroke="#998b7c" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+
+      <!-- Hexagonal honey-yellow pencil barrel (3 facets + scalloped wood collar) -->
+      <path d="M104 120c-4 3-4 8 0 11h122v-11H104Z" fill="#f3d783"/>
+      <path d="M104 131c-4 5-4 13 0 18h122v-18H104Z" fill="#dab153"/>
+      <path d="M104 149c-4 3-4 8 0 11h122v-11H104Z" fill="#c4903b"/>
+
+      <!-- Subtle facet edge highlights -->
+      <path d="M110 124.5h108" stroke="#fbf0c4" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>
+      <path d="M105 131h120" stroke="#c89a40" stroke-width="1" opacity=".4"/>
+      <path d="M105 149h120" stroke="#a6742a" stroke-width="1" opacity=".4"/>
+    </g>
+  </g>
+</svg>

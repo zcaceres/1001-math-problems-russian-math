@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="creamBall" cx=".35" cy=".25" r=".85">
+      <stop stop-color="#f7efe5"/>
+      <stop offset=".7" stop-color="#eee4d2"/>
+      <stop offset="1" stop-color="#d7cab5"/>
+    </radialGradient>
+    <radialGradient id="terra" cx=".3" cy=".2" r=".9">
+      <stop stop-color="#e3a18b"/>
+      <stop offset=".6" stop-color="#d98d76"/>
+      <stop offset="1" stop-color="#bd6e5a"/>
+    </radialGradient>
+    <radialGradient id="honey" cx=".3" cy=".2" r=".9">
+      <stop stop-color="#f6e09a"/>
+      <stop offset=".6" stop-color="#e8c468"/>
+      <stop offset="1" stop-color="#c9993f"/>
+    </radialGradient>
+    <radialGradient id="sage" cx=".3" cy=".25" r=".9">
+      <stop stop-color="#b5c18d"/>
+      <stop offset=".6" stop-color="#96a870"/>
+      <stop offset="1" stop-color="#6e8559"/>
+    </radialGradient>
+    <radialGradient id="slate" cx=".3" cy=".25" r=".9">
+      <stop stop-color="#c2cfd1"/>
+      <stop offset=".6" stop-color="#9db0b5"/>
+      <stop offset="1" stop-color="#788f97"/>
+    </radialGradient>
+    <radialGradient id="sphereShade" cx=".32" cy=".26" r=".78">
+      <stop offset="0" stop-color="#fff9ec" stop-opacity=".35"/>
+      <stop offset=".55" stop-color="#fff9ec" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5a4938" stop-opacity=".22"/>
+    </radialGradient>
+    <clipPath id="ballClip">
+      <circle cx="160" cy="140" r="95"/>
+    </clipPath>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="23" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Base cream sphere -->
+    <circle cx="160" cy="140" r="95" fill="url(#creamBall)"/>
+    <!-- Curved Montessori beach-ball panels -->
+    <g clip-path="url(#ballClip)">
+      <!-- Upper-left terracotta panel -->
+      <path d="M138 112C118 82 95 55 72 44c34-12 75-10 112 6-18 18-32 40-46 62Z" fill="url(#terra)"/>
+      <!-- Right honey panel -->
+      <path d="M138 112c38-20 82-22 122-6 8 34 4 74-16 106-30-26-66-62-106-100Z" fill="url(#honey)"/>
+      <!-- Bottom sage panel -->
+      <path d="M138 112c22 40 34 86 24 134-36 2-72-12-98-40 24-28 50-60 74-94Z" fill="url(#sage)"/>
+      <!-- Left slate-blue panel -->
+      <path d="M138 112C102 120 74 140 58 164c-4-34 4-68 24-94 20 14 38 28 56 42Z" fill="url(#slate)"/>
+      <!-- Soft seam lines -->
+      <path d="M138 112C118 82 95 55 72 44m66 68c14-22 28-44 46-62m-46 62c38-20 82-22 122-6m-122 6c40 38 76 74 106 100m-106-100c22 40 34 86 24 134m-24-134c-24 34-50 66-74 94m74-94c-36 8-64 28-80 52" stroke="#f4e9df" stroke-width="2.5" stroke-linecap="round" opacity=".65"/>
+      <!-- Center button cap -->
+      <ellipse cx="138" cy="112" rx="18" ry="16" transform="rotate(-18 138 112)" fill="#f4e9df"/>
+      <ellipse cx="138" cy="112" rx="11" ry="9.5" transform="rotate(-18 138 112)" fill="#e8dcc8"/>
+      <!-- Spherical shading overlay -->
+      <circle cx="160" cy="140" r="95" fill="url(#sphereShade)"/>
+    </g>
+    <!-- Gentle upper-left highlight arc -->
+    <path d="M96 90c14-18 35-28 56-30" stroke="#fff9ee" stroke-width="7" stroke-linecap="round" opacity=".48"/>
+    <circle cx="87" cy="105" r="3.5" fill="#fff9ee" opacity=".42"/>
+  </g>
+</svg>

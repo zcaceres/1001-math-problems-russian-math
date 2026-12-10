@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="wolf" cx=".35" cy=".25" r=".9">
+      <stop stop-color="#b2c0c2"/>
+      <stop offset=".55" stop-color="#8b9ea4"/>
+      <stop offset="1" stop-color="#6b7f87"/>
+    </radialGradient>
+    <radialGradient id="tail" cx=".4" cy=".3" r=".85">
+      <stop stop-color="#a6b5b9"/>
+      <stop offset="1" stop-color="#748890"/>
+    </radialGradient>
+    <radialGradient id="cream" cx=".45" cy=".3" r=".8">
+      <stop stop-color="#f7f0e6"/>
+      <stop offset="1" stop-color="#e3d8c8"/>
+    </radialGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="26" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Bushy curled wolf tail -->
+    <path d="M192 222c34 10 66-8 66-42 0-21-12-34-26-34-15 0-24 14-21 31 2 11-4 22-21 26Z" fill="url(#tail)"/>
+    <!-- Cream fluffy tail tip -->
+    <path d="M235 147c13 2 23 13 23 30-11 2-20-3-26-10-4-7-2-16 3-20Z" fill="url(#cream)"/>
+    <path d="M225 212c14-4 22-14 25-27" stroke="#c8d4d4" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+
+    <!-- Seated body & back haunch -->
+    <path d="M110 156c0-25 18-40 44-40 31 0 54 25 56 64 2 31-10 53-42 54h-38c-14 0-20-12-20-30v-48Z" fill="url(#wolf)"/>
+    <!-- Hind tucked leg -->
+    <ellipse cx="187" cy="215" rx="22" ry="18" fill="#7c9198"/>
+
+    <!-- Fluffy cream chest ruff -->
+    <path d="M123 136c11-4 40-4 51 0 5 18 3 39-8 55-5-6-10-7-14 1-4-8-9-7-14-1-12-16-19-36-15-55Z" fill="url(#cream)"/>
+
+    <!-- Front legs & cream paws -->
+    <path d="M126 168l-2 58c0 8 18 8 18 0l2-52m16 0l2 52c0 8 18 8 18 0l-2-58" fill="url(#wolf)"/>
+    <ellipse cx="133" cy="230" rx="13" ry="8.5" fill="url(#cream)"/>
+    <ellipse cx="171" cy="230" rx="13" ry="8.5" fill="url(#cream)"/>
+    <path d="M128 232v-4m7 4v-4m31 4v-4m7 4v-4" stroke="#9ea8a6" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+
+    <!-- Pointy upright wolf ears -->
+    <path d="M113 94l-4-44c0-5 6-7 10-3l25 28-31 19Z" fill="url(#wolf)"/>
+    <path d="M191 94l4-44c0-5-6-7-10-3l-25 28 31 19Z" fill="url(#wolf)"/>
+    <path d="M117 85l-2-27 17 19-15 8Z" fill="#c89da8" opacity=".6"/>
+    <path d="M187 85l2-27-17 19 15 8Z" fill="#c89da8" opacity=".6"/>
+
+    <!-- Wolf head with soft cheek tufts -->
+    <path d="M107 108c1-27 19-44 45-44s44 17 45 44c4 4 6 9 3 13-5 3-10 3-14 2-8 14-20 20-34 20s-26-6-34-20c-4 1-9 1-14-2-3-4-1-9 3-13Z" fill="url(#wolf)"/>
+
+    <!-- Soft cream lower face & friendly muzzle -->
+    <path d="M114 114c10-9 22-8 30 0 5-5 11-5 16 0 8-8 20-9 30 0-7 20-21 29-38 29s-31-9-38-29Z" fill="url(#cream)"/>
+    <ellipse cx="152" cy="126" rx="18" ry="13" fill="#faf4eb"/>
+
+    <!-- Gentle forehead highlight -->
+    <path d="M138 75c9-4 19-4 28 0" stroke="#d0dbda" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+
+    <!-- Calm dark-umber eyes -->
+    <ellipse cx="134" cy="105" rx="4.2" ry="5.1" fill="#443a2d"/>
+    <ellipse cx="170" cy="105" rx="4.2" ry="5.1" fill="#443a2d"/>
+    <circle cx="135.3" cy="103.3" r="1.3" fill="#f9efda"/>
+    <circle cx="171.3" cy="103.3" r="1.3" fill="#f9efda"/>
+
+    <!-- Rounded nose & sweet calm smile -->
+    <path d="M145 119c0-4 14-4 14 0 0 4.5-4.5 7.5-7 7.5s-7-3-7-7.5Z" fill="#4f463d"/>
+    <path d="M152 126v5m-8 0c2.5 4 6 4 8 0 2 4 5.5 4 8 0" stroke="#6c6258" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

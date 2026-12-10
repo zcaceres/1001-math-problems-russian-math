@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="plum" cx=".36" cy=".25" r=".86">
+      <stop stop-color="#d5aeb8"/>
+      <stop offset=".52" stop-color="#b98fa0"/>
+      <stop offset="1" stop-color="#8f6f86"/>
+    </radialGradient>
+    <radialGradient id="plumDark" cx=".4" cy=".3" r=".9">
+      <stop stop-color="#a88194"/>
+      <stop offset="1" stop-color="#7c5f76"/>
+    </radialGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="26" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Back curling tentacles -->
+    <path d="M122 152c-28 4-54 19-61 42-4 13 5 24 16 21 11-3 12-16 4-20" stroke="url(#plumDark)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M198 152c28 4 54 19 61 42 4 13-5 24-16 21-11-3-12-16-4-20" stroke="url(#plumDark)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M138 164c-18 22-28 52-18 68 8 12 24 9 24-4" stroke="url(#plumDark)" stroke-width="17" stroke-linecap="round"/>
+    <path d="M182 164c18 22 28 52 18 68-8 12-24 9-24-4" stroke="url(#plumDark)" stroke-width="17" stroke-linecap="round"/>
+    <!-- Front curling tentacles -->
+    <path d="M116 146c-28 16-42 44-34 68 6 16 24 18 28 4 3-10-6-16-12-12" stroke="url(#plum)" stroke-width="20" stroke-linecap="round"/>
+    <path d="M204 146c28 16 42 44 34 68-6 16-24 18-28 4-3-10 6-16 12-12" stroke="url(#plum)" stroke-width="20" stroke-linecap="round"/>
+    <path d="M160 158c-2 26 2 52 10 68 6 12-6 20-16 12-8-6-6-18 2-20" stroke="url(#plum)" stroke-width="19" stroke-linecap="round"/>
+    <!-- Tiny lighter suction spots on tentacles -->
+    <g fill="#ebd4da" opacity=".78">
+      <circle cx="71" cy="186" r="3.4"/>
+      <circle cx="80" cy="202" r="3.2"/>
+      <circle cx="96" cy="215" r="3.4"/>
+      <circle cx="127" cy="222" r="3.2"/>
+      <circle cx="158" cy="210" r="3.4"/>
+      <circle cx="163" cy="228" r="3.1"/>
+      <circle cx="193" cy="222" r="3.2"/>
+      <circle cx="224" cy="215" r="3.4"/>
+      <circle cx="240" cy="202" r="3.2"/>
+      <circle cx="249" cy="186" r="3.4"/>
+    </g>
+    <!-- Rounded octopus head/mantle -->
+    <path d="M101 116c0-44 26-72 59-72s59 28 59 72c0 32-24 52-59 52s-59-20-59-52Z" fill="url(#plum)"/>
+    <!-- Gentle upper highlight & soft spots on head -->
+    <path d="M123 72c10-12 24-18 39-18" stroke="#f0dfe3" stroke-width="6.5" stroke-linecap="round" opacity=".45"/>
+    <circle cx="187" cy="70" r="5" fill="#e6cdd4" opacity=".55"/>
+    <circle cx="199" cy="83" r="3.2" fill="#e6cdd4" opacity=".5"/>
+    <circle cx="116" cy="90" r="3.6" fill="#e6cdd4" opacity=".45"/>
+    <!-- Soft cheeks -->
+    <ellipse cx="122" cy="133" rx="10" ry="6" fill="#d98d76" opacity=".38"/>
+    <ellipse cx="198" cy="133" rx="10" ry="6" fill="#d98d76" opacity=".38"/>
+    <!-- Sweet smiling eyes -->
+    <ellipse cx="136" cy="118" rx="5.8" ry="6.8" fill="#443a2d"/>
+    <ellipse cx="184" cy="118" rx="5.8" ry="6.8" fill="#443a2d"/>
+    <circle cx="137.8" cy="115.6" r="1.8" fill="#f9efda"/>
+    <circle cx="185.8" cy="115.6" r="1.8" fill="#f9efda"/>
+    <!-- Gentle smile -->
+    <path d="M148 136c6 8 18 8 24 0" stroke="#5e4658" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="frameGold" x1="100" y1="45" x2="225" y2="235" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e5be6d"/>
+      <stop offset=".45" stop-color="#c69546"/>
+      <stop offset="1" stop-color="#966c33"/>
+    </linearGradient>
+    <linearGradient id="handleWood" x1="145" y1="175" x2="176" y2="255" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#cfa77d"/>
+      <stop offset=".55" stop-color="#a77d56"/>
+      <stop offset="1" stop-color="#7f5c3e"/>
+    </linearGradient>
+    <linearGradient id="mirrorGlass" x1="115" y1="54" x2="210" y2="176" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f2f6f4"/>
+      <stop offset=".48" stop-color="#cfdcdd"/>
+      <stop offset="1" stop-color="#9db4b8"/>
+    </linearGradient>
+    <clipPath id="glassClip">
+      <ellipse cx="160" cy="113" rx="50" ry="62"/>
+    </clipPath>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="33" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-14 160 144)" filter="url(#paper)">
+    <!-- Decorative vintage crest at top of mirror -->
+    <circle cx="160" cy="36" r="8" fill="url(#frameGold)"/>
+    <circle cx="147" cy="41" r="5" fill="#d3a351"/>
+    <circle cx="173" cy="41" r="5" fill="#d3a351"/>
+    <!-- Shapely turned handle -->
+    <path d="M150 184h20c-1 14 4 34 6 48 1 11-7 19-16 19s-17-8-16-19c2-14 7-34 6-48Z" fill="url(#handleWood)"/>
+    <!-- Handle highlight -->
+    <path d="M155 196c-1 13-3 26-3 38" stroke="#ecd4ba" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    <!-- Terracotta & gold collar rings at neck -->
+    <rect x="145" y="182" width="30" height="8" rx="4" fill="#d98d76"/>
+    <rect x="148" y="190" width="24" height="5" rx="2.5" fill="#e5be6d"/>
+    <!-- Outer oval brass/wood frame -->
+    <ellipse cx="160" cy="113" rx="64" ry="76" fill="url(#frameGold)"/>
+    <!-- Soft inner recessed bezel -->
+    <ellipse cx="160" cy="113" rx="55" ry="67" fill="#a87c3a" opacity=".55"/>
+    <!-- Mirror glass -->
+    <ellipse cx="160" cy="113" rx="50" ry="62" fill="url(#mirrorGlass)"/>
+    <!-- Diagonal soft sky-cream reflection sheen -->
+    <g clip-path="url(#glassClip)">
+      <path d="M98 118L178 38l22 18-80 80Z" fill="#ffffff" opacity=".55"/>
+      <path d="M116 156L208 64l12 10-92 92Z" fill="#fbf6ec" opacity=".42"/>
+      <path d="M142 178L216 104l8 8-74 74Z" fill="#ffffff" opacity=".28"/>
+    </g>
+    <!-- Frame specular highlight arc -->
+    <path d="M110 80c8-20 26-34 46-37" stroke="#faecc4" stroke-width="4.5" stroke-linecap="round" opacity=".6"/>
+    <!-- Inner frame accent dots -->
+    <circle cx="160" cy="183" r="2.6" fill="#faecc4" opacity=".7"/>
+    <!-- Gentle twinkle on glass -->
+    <path d="M140 82v12m-6-6h12" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+    <circle cx="182" cy="138" r="2.6" fill="#ffffff" opacity=".7"/>
+  </g>
+</svg>

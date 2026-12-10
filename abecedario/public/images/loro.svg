@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="sage" cx=".38" cy=".25" r=".88">
+      <stop stop-color="#b8c48d"/>
+      <stop offset=".55" stop-color="#8fa36d"/>
+      <stop offset="1" stop-color="#667d52"/>
+    </radialGradient>
+    <linearGradient id="wingTerra" x1="120" y1="126" x2="178" y2="188" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e19a82"/>
+      <stop offset=".55" stop-color="#d27f66"/>
+      <stop offset="1" stop-color="#b0604c"/>
+    </linearGradient>
+    <radialGradient id="beak" cx=".35" cy=".3" r=".85">
+      <stop stop-color="#f3dfab"/>
+      <stop offset=".6" stop-color="#dbb469"/>
+      <stop offset="1" stop-color="#b68a46"/>
+    </radialGradient>
+    <linearGradient id="branch" x1="60" y1="198" x2="262" y2="212" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b58d68"/>
+      <stop offset=".55" stop-color="#946f4e"/>
+      <stop offset="1" stop-color="#76563b"/>
+    </linearGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="27" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Long graceful tail feathers hanging below the branch -->
+    <path d="M126 188l-28 52c-2 5 6 9 11 4l30-46Z" fill="#7f969e"/>
+    <path d="M136 192l-20 55c-2 5 7 8 11 3l22-50Z" fill="#c97b63"/>
+    <path d="M144 190l-8 48c-1 5 7 6 10 1l10-46Z" fill="#6e8559"/>
+
+    <!-- Small wooden branch with a tiny sage leaf -->
+    <path d="M62 204c46-9 124-9 194 4" stroke="url(#branch)" stroke-width="11" stroke-linecap="round"/>
+    <path d="M236 205c6-12 19-16 29-11-5 12-17 17-29 11Z" fill="#99aa74"/>
+    <path d="M84 198c38-5 88-5 130 0" stroke="#c8a581" stroke-width="2.2" stroke-linecap="round" opacity=".4"/>
+
+    <!-- Soft crown crest feathers -->
+    <path d="M159 54c-4-9-11-12-17-10 3 7 6 12 10 16Z" fill="#a5b17c"/>
+    <path d="M167 52c-1-10-7-15-13-15 1 8 3 13 6 18Z" fill="#8ca16c"/>
+
+    <!-- Curved hooked parrot beak -->
+    <path d="M196 92c10 0 18 5 17 13-1 6-9 9-18 6Z" fill="#ad8346"/>
+    <path d="M193 69c21 1 36 14 34 32-1 6-6 9-10 6-3-2-3-8-7-11-5-3-11-3-17-3V69Z" fill="url(#beak)"/>
+    <path d="M202 75c10 2 18 8 20 18" stroke="#fbf0cd" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+
+    <!-- Plump sage parrot head & body -->
+    <path d="M148 56c18-10 44-4 51 15 5 13 2 27-4 38 11 19 11 49-2 72-11 20-35 28-55 18-22-11-26-41-17-71 6-22 14-36 16-48 1-11 4-19 11-24Z" fill="url(#sage)"/>
+
+    <!-- Warm breast highlight -->
+    <path d="M191 128c5 15 4 33-3 46" stroke="#d0dab0" stroke-width="4.5" stroke-linecap="round" opacity=".42"/>
+
+    <!-- Honey cheek patch & eye ring -->
+    <ellipse cx="182" cy="91" rx="13" ry="10" fill="#f3d783" opacity=".88"/>
+    <circle cx="178" cy="77" r="10.5" fill="#f4e9df"/>
+    <ellipse cx="180" cy="77" rx="4.3" ry="5" fill="#443a2d"/>
+    <circle cx="181.3" cy="75.4" r="1.4" fill="#f9efda"/>
+
+    <!-- Layered folded wing with sage, terracotta & slate-blue accents -->
+    <path d="M126 124c16-14 42-10 52 10 8 18 4 44-16 61-14 12-32 10-40-4-9-16-9-56 4-67Z" fill="url(#wingTerra)"/>
+    <path d="M125 123c15-11 36-8 47 6-14 9-33 11-48 4-2-4-1-8 1-10Z" fill="#a5b17c"/>
+    <path d="M124 172c12 10 27 12 41 6-8 14-24 22-37 16-6-3-7-12-4-22Z" fill="#7f969e"/>
+    <path d="M137 146c11 4 22 4 32 1m-34 11c10 4 21 4 31 1" stroke="#f0bda8" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+
+    <!-- Little claws gripping the wooden branch -->
+    <g stroke="#b89368" stroke-width="4.2" stroke-linecap="round">
+      <path d="M150 194c-2 6-1 11 2 14m6-14c-1 6 0 11 3 14"/>
+      <path d="M174 195c-1 6 0 11 3 14m6-14c0 6 1 11 4 13"/>
+    </g>
+  </g>
+</svg>

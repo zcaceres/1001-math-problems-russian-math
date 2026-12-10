@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="deep" x1="65" y1="80" x2="255" y2="225" gradientUnits="userSpaceOnUse"><stop stop-color="#96adb3"/><stop offset=".55" stop-color="#76919b"/><stop offset="1" stop-color="#5d7782"/></linearGradient>
+    <linearGradient id="mid" x1="70" y1="70" x2="220" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#bac8ca"/><stop offset=".55" stop-color="#8da5ad"/><stop offset="1" stop-color="#6e8993"/></linearGradient>
+    <radialGradient id="foam" cx=".4" cy=".35" r=".8"><stop stop-color="#fbf5ec"/><stop offset=".65" stop-color="#efe5d7"/><stop offset="1" stop-color="#dcd1c2"/></radialGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="24" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <path d="M52 214c15-26 39-39 69-41 18-2 31-16 42-31 18-26 42-39 67-36 16 2 30 12 37 28-14-6-27-4-34 7-8 12-4 28 11 33 11 4 20 14 23 27 2 10-4 17-14 19-68 12-136 12-194 4-9-1-11-5-7-10Z" fill="url(#deep)"/>
+    <path d="M50 212c20-34 39-78 65-110 23-28 57-42 91-33 27 7 43 27 40 50-3 22-22 36-42 32-16-3-25-17-20-31 4-11 16-14 24-8-9-14-27-14-39-1-17 18-17 48 4 65 23 19 59 18 93 12 5-1 8 5 5 11-6 12-18 20-33 22-60 9-125 9-182-1-8-1-9-4-6-8Z" fill="url(#mid)"/>
+    <path d="M98 118c21-30 55-48 92-45 27 2 48 16 53 38 4 17-4 32-17 38 8-12 7-26-4-35-13-11-34-10-49 1-14 11-23 28-23 46-7-12-15-25-27-30-9-4-19-4-25-13Z" fill="url(#foam)"/>
+    <g fill="url(#foam)">
+      <circle cx="243" cy="112" r="10"/>
+      <circle cx="255" cy="127" r="7"/>
+      <circle cx="235" cy="138" r="6"/>
+      <circle cx="215" cy="116" r="8"/>
+      <circle cx="201" cy="127" r="5.5"/>
+      <circle cx="259" cy="100" r="4.5"/>
+      <circle cx="222" cy="83" r="5"/>
+    </g>
+    <path d="M72 204c24-27 44-63 68-89 19-21 43-31 66-26" stroke="#dce5e5" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    <path d="M88 214c34-6 67-5 101 1 25 4 47 2 67-5" stroke="#eef3f1" stroke-width="3.5" stroke-linecap="round" opacity=".5"/>
+    <path d="M100 185c19-20 35-44 50-65" stroke="#617b85" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>
+    <path d="M68 221c44 6 92 7 140 3" stroke="#5c7680" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="crust" cx=".38" cy=".24" r=".84">
+      <stop stop-color="#ebc47e"/>
+      <stop offset=".52" stop-color="#cfa058"/>
+      <stop offset=".85" stop-color="#b07c3c"/>
+      <stop offset="1" stop-color="#91622e"/>
+    </radialGradient>
+    <linearGradient id="base" x1="60" y1="184" x2="260" y2="214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9f6d37"/>
+      <stop offset="1" stop-color="#7c5227"/>
+    </linearGradient>
+    <linearGradient id="crumb" x1="115" y1="100" x2="210" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6ecde"/>
+      <stop offset="1" stop-color="#e4cca2"/>
+    </linearGradient>
+    <radialGradient id="flour" cx=".45" cy=".32" r=".48">
+      <stop stop-color="#f8f2e6" stop-opacity=".58"/>
+      <stop offset=".65" stop-color="#f4e9df" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#f4e9df" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="28" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Soft toasted bottom base -->
+    <path d="M62 178c6 20 38 32 98 32s92-12 98-32c-20 12-56 17-98 17s-78-5-98-17Z" fill="url(#base)"/>
+    <!-- Plump artisan dome loaf -->
+    <path d="M56 168c0-48 44-84 104-84s104 36 104 84c0 22-24 35-104 35S56 190 56 168Z" fill="url(#crust)"/>
+    <!-- Flour-dusted sheen across top -->
+    <ellipse cx="158" cy="126" rx="76" ry="38" fill="url(#flour)"/>
+    <!-- Three classic diagonal scored slashes showing warm cream crumb -->
+    <path d="M98 140c10-18 22-32 36-41 3 11-4 27-16 40-8 8-17 11-20 1Z" fill="url(#crumb)"/>
+    <path d="M100 142c11-12 22-26 33-42" stroke="#996732" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+
+    <path d="M142 138c11-20 24-35 39-44 4 12-4 29-17 43-9 9-19 12-22 1Z" fill="url(#crumb)"/>
+    <path d="M144 140c12-13 24-28 36-45" stroke="#996732" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+
+    <path d="M188 144c10-17 21-30 34-38 4 11-3 26-14 38-8 8-17 10-20 0Z" fill="url(#crumb)"/>
+    <path d="M190 146c10-12 20-24 31-39" stroke="#996732" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+
+    <!-- Crispy golden ear highlights beside slashes -->
+    <path d="M96 135c9-15 19-27 31-35m13 33c10-17 21-30 34-38m12 43c9-14 19-26 30-33" stroke="#f5dfa9" stroke-width="2.8" stroke-linecap="round" opacity=".65"/>
+    <!-- Gentle rim highlight -->
+    <path d="M72 152c3-24 22-46 50-56" stroke="#f8e8c6" stroke-width="5.5" stroke-linecap="round" opacity=".35"/>
+    <!-- Subtle flour dust speckles -->
+    <g fill="#f7f0e3" opacity=".62">
+      <circle cx="88" cy="158" r="1.8"/><circle cx="116" cy="154" r="1.4"/><circle cx="152" cy="160" r="1.6"/>
+      <circle cx="176" cy="152" r="1.4"/><circle cx="215" cy="158" r="1.7"/><circle cx="235" cy="148" r="1.4"/>
+      <circle cx="132" cy="116" r="1.5"/><circle cx="178" cy="118" r="1.4"/>
+    </g>
+  </g>
+</svg>
