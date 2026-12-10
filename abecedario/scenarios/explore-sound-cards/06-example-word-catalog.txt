@@ -1,0 +1,116 @@
+# Slice 06: Example Word Catalog — 84 Curated Words (EX-13, EX-14, EX-15, D41-D48)
+
+# Enter Explorar on "a" word 1 of 10 ("abeja") (EX-13, D41, D48)
+> enter-app
+entered explore: Las vocales 1/5 (a — abeja)
+playing phoneme: a.mp3
+
+> word-position
+1/10
+
+> displayed-word
+abeja
+
+# Forward page turn advances to "a" word 2 of 10 ("avión") and autoplays "a.mp3" (EX-13, D41, D42, D48)
+> navigate-card next
+card: Las vocales 1/5 (a — avión)
+stopped: a.mp3
+playing phoneme: a.mp3
+
+> word-position
+2/10
+
+> displayed-word
+avión
+
+# Tapping illustration plays the active Example Word clip "avion.mp3" (EX-13, D44)
+> play-word
+stopped: a.mp3
+playing word: avion.mp3
+
+# Switching to listen plays primary Example Word "abeja.mp3" on match; returning preserves "a" 2/10 ("avión") (EX-15, D46, D47)
+> rng queue 0 0.25 0.6
+rng queued: 0, 0.25, 0.6
+
+> switch-activity listen
+stopped: avion.mp3
+started listen: Las vocales | choices: i, a | target: a | state: waiting
+playing phoneme: a.mp3
+
+> choose-card a
+answer: found (a — abeja)
+stopped: a.mp3
+playing word: abeja.mp3
+
+> switch-activity explore
+stopped: abeja.mp3
+returned explore: Las vocales 1/5 (a — avión)
+playing phoneme: a.mp3
+
+> word-position
+2/10
+
+# Direct menu jump to "e" resets Word Position to 1/10 ("elefante") (EX-15, D46, D48)
+> navigate-card to e
+card: Las vocales 2/5 (e — elefante)
+stopped: a.mp3
+playing phoneme: e.mp3
+
+> word-position
+1/10
+
+# Backward page turn from "e" 1/10 lands on "a" 10/10 ("aguacate") and autoplays "a.mp3" (EX-14, D42, D45, D48)
+> navigate-card previous
+card: Las vocales 1/5 (a — aguacate)
+stopped: e.mp3
+playing phoneme: a.mp3
+
+> word-position
+10/10
+
+# Forward swipe from "a" 10/10 crosses into "e" 1/10 ("elefante") (EX-13, D21, D41, D42)
+> navigate-card swipe -80 4
+swipe: next (tap suppressed)
+card: Las vocales 2/5 (e — elefante)
+stopped: a.mp3
+playing phoneme: e.mp3
+
+> word-position
+1/10
+
+# Direct jump to "a" (1/10) then backward wrap lands on "u" 6/6 ("ukelele") (EX-14, D20, D45, D48)
+> navigate-card to a
+card: Las vocales 1/5 (a — abeja)
+stopped: e.mp3
+playing phoneme: a.mp3
+
+> navigate-card previous
+card: Las vocales 5/5 (u — ukelele)
+stopped: a.mp3
+playing phoneme: u.mp3
+
+> word-position
+6/6
+
+# Direct jump to "o" (1/10) then backward lands on "i" 8/8 ("idea") (EX-14, D45, D48)
+> navigate-card to o
+card: Las vocales 4/5 (o — oso)
+stopped: u.mp3
+playing phoneme: o.mp3
+
+> navigate-card previous
+card: Las vocales 3/5 (i — idea)
+stopped: o.mp3
+playing phoneme: i.mp3
+
+> word-position
+8/8
+
+# Switching Collection to Primeras consonantes resets to "m" 1/10 ("manzana") (EX-15, D46, D48)
+> switch-collection consonants
+collection: Primeras consonantes 1/4 (m — manzana)
+stopped: i.mp3
+playing phoneme: m.mp3
+
+> word-position
+1/10
