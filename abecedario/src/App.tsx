@@ -12,12 +12,13 @@ import { ActivityMenu } from './components/ActivityMenu'
 import { FamilyDialog } from './components/FamilyDialog'
 import { Icon } from './components/Icon'
 import { OpeningScreen } from './components/OpeningScreen'
-import { PositionIndicators } from './components/PositionIndicators'
+import { PositionIndicators, WordPositionDots } from './components/PositionIndicators'
 import { BrowserAudio, type PlaybackStatus } from './integrations/browser-audio/browser'
 import {
   activeExampleWord,
   getCollection,
   initialSession,
+  primaryExampleWord,
   type CollectionId,
   type ExampleWord,
   type LetterCase,
@@ -324,39 +325,73 @@ export function App() {
           {activity === 'explore' ? (
             <div className="explore-content" key={`${collectionId}-${card.id}-${letterCase}`}>
               <button ref={exploreButton} className="letter-panel" aria-label={`Escuchar la letra ${card.symbol}`} onClick={() => handlePlayPhoneme(card)}>
-                <span className={`hero-letter ${playing && playingKey === card.phonemeClip ? 'is-speaking' : ''}`}>{displayedSymbol(card, letterCase)}</span>
-                <span className={`sound-disc ${playing && playingKey === card.phonemeClip ? 'is-playing' : ''}`}><Icon name="sound" size={24} /></span>
-              </button>
-              <button
-                key={`${card.id}-${wordIndex}-${letterCase}`}
-                className="picture-panel"
-                aria-label={`Escuchar la palabra ${example.word}`}
-                onClick={() => handlePlayWord(example)}
-              >
-                <span className="illustration-frame">
-                  <span className="illustration-ground" />
-                  <img className={`hero-illustration ${playing && playingKey === example.wordClip ? 'is-speaking' : ''}`} src={assetUrl('images', example.image)} alt={example.word} draggable="false" />
+                <span className="letter-visual">
+                  <span className={`hero-letter ${playing && playingKey === card.phonemeClip ? 'is-speaking' : ''}`}>{displayedSymbol(card, letterCase)}</span>
                 </span>
-                <span className="picture-word"><span>{shownWord[0]}</span>{shownWord.slice(1)}</span>
+                <span className="panel-caption">
+                  <span className={`sound-disc ${playing && playingKey === card.phonemeClip ? 'is-playing' : ''}`}><Icon name="sound" size={24} /></span>
+                </span>
               </button>
+              <div className="picture-column">
+                <button
+                  key={`${card.id}-${wordIndex}-${letterCase}`}
+                  className="picture-panel"
+                  aria-label={`Escuchar la palabra ${example.word}`}
+                  onClick={() => handlePlayWord(example)}
+                >
+                  <span className="illustration-frame">
+                    <span className="illustration-ground" />
+                    <img className={`hero-illustration ${playing && playingKey === example.wordClip ? 'is-speaking' : ''}`} src={assetUrl('images', example.image)} alt={example.word} draggable="false" />
+                  </span>
+                  <span className="panel-caption">
+                    <span className="picture-word"><span>{shownWord[0]}</span>{shownWord.slice(1)}</span>
+                  </span>
+                </button>
+                <WordPositionDots
+                  wordKeys={card.examples.map((item) => item.wordClip)}
+                  activeWordIndex={wordIndex}
+                  wordPosition={examplePosition ?? { current: wordIndex + 1, total: card.examples.length }}
+                />
+              </div>
             </div>
           ) : listeningRound !== null && (
             <div className="listen-content">
               <button className={`listen-sound ${playing && playingKey === listeningRound.target.phonemeClip ? 'is-playing' : ''}`} aria-label="Escuchar la letra que buscamos" onClick={handlePlayListenPhoneme}><Icon name="sound" size={44} /></button>
               <div className="listening-choices">
-                {listeningRound.choices.map((choice) => (
-                  <button
-                    key={choice.id}
-                    className={`choice-card ${listeningRound.answer === 'found' && choice.id === listeningRound.target.id ? 'is-found' : ''}`}
-                    aria-label={`Elegir ${displayedSymbol(choice, letterCase)}`}
-                    aria-disabled={listeningRound.answer === 'found' && choice.id !== listeningRound.target.id}
-                    onClick={() => handleChooseCard(choice)}
-                    style={cardStyle(choice)}
-                  >
-                    <span>{displayedSymbol(choice, letterCase)}</span>
-                    {listeningRound.answer === 'found' && choice.id === listeningRound.target.id && <span className="found-check"><Icon name="check" size={26} /></span>}
-                  </button>
-                ))}
+                {listeningRound.choices.map((choice) => {
+                  const isFoundCard = listeningRound.answer === 'found' && choice.id === listeningRound.target.id
+                  const foundExample = primaryExampleWord(choice)
+                  const foundWord = displayedWord(foundExample, letterCase)
+                  return (
+                    <button
+                      key={choice.id}
+                      className={`choice-card ${isFoundCard ? 'is-found' : ''}`}
+                      aria-label={`Elegir ${displayedSymbol(choice, letterCase)}`}
+                      aria-disabled={listeningRound.answer === 'found' && choice.id !== listeningRound.target.id}
+                      onClick={() => handleChooseCard(choice)}
+                      style={cardStyle(choice)}
+                    >
+                      {isFoundCard ? (
+                        <span className="choice-found-layout">
+                          <img
+                            className={`choice-found-illustration ${playing && playingKey === foundExample.wordClip ? 'is-speaking' : ''}`}
+                            src={assetUrl('images', foundExample.image)}
+                            alt=""
+                            aria-hidden="true"
+                            draggable="false"
+                          />
+                          <span className="choice-found-meta">
+                            <span className="choice-found-symbol">{displayedSymbol(choice, letterCase)}</span>
+                            <span className="choice-found-word" aria-hidden="true"><span>{foundWord[0]}</span>{foundWord.slice(1)}</span>
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="choice-symbol">{displayedSymbol(choice, letterCase)}</span>
+                      )}
+                      {isFoundCard && <span className="found-check"><Icon name="check" size={24} /></span>}
+                    </button>
+                  )
+                })}
               </div>
               <div className="sr-only" aria-live="polite">
                 {listeningRound.answer === 'found' ? '¡La encontraste!' : listeningRound.answer === 'again' ? 'Escuchemos una vez más. Tú puedes.' : 'Toca la letra que escuchaste.'}
@@ -379,6 +414,7 @@ export function App() {
               wordKeys={card.examples.map((item) => item.wordClip)}
               activeWordIndex={wordIndex}
               wordPosition={examplePosition ?? { current: wordIndex + 1, total: card.examples.length }}
+              showWordDots={false}
             />
             <button className="arrow-button" aria-label="Página siguiente" onClick={() => handleNavigateCard('next')}><Icon name="arrow-right" size={28} /></button>
           </> : listeningRound?.answer === 'found' && <button className="arrow-button next-sound" aria-label="Otro sonido" onClick={handleStartRound}><Icon name="arrow-right" size={28} /></button>}
