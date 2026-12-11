@@ -1,9 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { PositionIndicators } from './PositionIndicators.tsx'
+import { PositionIndicators, WordPositionDots } from './PositionIndicators.tsx'
 
-describe('PositionIndicators (EX-13, D43, D48)', () => {
-  it('renders only letter dots when a Sound Card has a single Example Word', () => {
+describe('PositionIndicators & WordPositionDots (EX-13, D43, D48)', () => {
+  it('renders only letter dots when a Sound Card has a single Example Word or showWordDots is false', () => {
     const html = renderToStaticMarkup(
       <PositionIndicators
         cardIds={['a', 'e', 'i', 'o', 'u']}
@@ -19,6 +19,26 @@ describe('PositionIndicators (EX-13, D43, D48)', () => {
     expect(html).toContain('aria-label="Letra 1 de 5"')
     expect(html).not.toContain('word-position')
     expect(html).not.toContain('<button')
+
+    const letterOnlyHtml = renderToStaticMarkup(
+      <PositionIndicators
+        cardIds={['a', 'e', 'i', 'o', 'u']}
+        activeCardIndex={0}
+        cardPosition={{ current: 1, total: 5 }}
+        wordKeys={['abeja', 'avion']}
+        activeWordIndex={1}
+        wordPosition={{ current: 2, total: 2 }}
+        showWordDots={false}
+      />,
+    )
+    expect(letterOnlyHtml).toContain('aria-label="Letra 1 de 5"')
+    expect(letterOnlyHtml).not.toContain('word-position')
+
+    expect(
+      renderToStaticMarkup(
+        <WordPositionDots wordKeys={['abeja']} activeWordIndex={0} wordPosition={{ current: 1, total: 1 }} />,
+      ),
+    ).toBe('')
   })
 
   it.each([

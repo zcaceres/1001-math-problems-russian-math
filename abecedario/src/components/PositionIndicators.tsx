@@ -1,5 +1,28 @@
 import type { CardPosition, WordPosition } from '../explore/queries'
 
+export function WordPositionDots({
+  wordKeys,
+  activeWordIndex,
+  wordPosition,
+}: {
+  wordKeys: readonly string[]
+  activeWordIndex: number
+  wordPosition: WordPosition
+}) {
+  if (wordPosition.total <= 1) return null
+  return (
+    <div
+      className="word-position"
+      role="img"
+      aria-label={`Palabra ${wordPosition.current} de ${wordPosition.total}`}
+    >
+      {wordKeys.map((key, index) => (
+        <span key={key} className={index === activeWordIndex ? 'current' : ''} />
+      ))}
+    </div>
+  )
+}
+
 export function PositionIndicators({
   cardIds,
   activeCardIndex,
@@ -7,6 +30,7 @@ export function PositionIndicators({
   wordKeys,
   activeWordIndex,
   wordPosition,
+  showWordDots = true,
 }: {
   cardIds: readonly string[]
   activeCardIndex: number
@@ -14,6 +38,7 @@ export function PositionIndicators({
   wordKeys: readonly string[]
   activeWordIndex: number
   wordPosition: WordPosition
+  showWordDots?: boolean
 }) {
   return (
     <div className="position-indicators">
@@ -26,16 +51,12 @@ export function PositionIndicators({
           <span key={id} className={index === activeCardIndex ? 'current' : ''} />
         ))}
       </div>
-      {wordPosition.total > 1 && (
-        <div
-          className="word-position"
-          role="img"
-          aria-label={`Palabra ${wordPosition.current} de ${wordPosition.total}`}
-        >
-          {wordKeys.map((key, index) => (
-            <span key={key} className={index === activeWordIndex ? 'current' : ''} />
-          ))}
-        </div>
+      {showWordDots && (
+        <WordPositionDots
+          wordKeys={wordKeys}
+          activeWordIndex={activeWordIndex}
+          wordPosition={wordPosition}
+        />
       )}
     </div>
   )
