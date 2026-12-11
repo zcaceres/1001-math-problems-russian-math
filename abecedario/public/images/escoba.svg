@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="woodHandle" x1="150" y1="36" x2="174" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#cfa984"/>
+      <stop offset=".5" stop-color="#ad845e"/>
+      <stop offset="1" stop-color="#836044"/>
+    </linearGradient>
+    <linearGradient id="straw" x1="115" y1="152" x2="205" y2="246" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4dc8c"/>
+      <stop offset=".5" stop-color="#dab153"/>
+      <stop offset="1" stop-color="#be8a38"/>
+    </linearGradient>
+    <linearGradient id="band" x1="132" y1="146" x2="188" y2="176" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e3a18b"/>
+      <stop offset=".55" stop-color="#d98d76"/>
+      <stop offset="1" stop-color="#bd6e5a"/>
+    </linearGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="32" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g transform="rotate(24 160 144)" filter="url(#paper)">
+    <!-- Wooden broom handle -->
+    <rect x="152" y="34" width="16" height="122" rx="8" fill="url(#woodHandle)"/>
+    <!-- Handle highlight & wood grain -->
+    <path d="M156 44v102" stroke="#ecd4ba" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+    <path d="M163 58v26m-1 22v22" stroke="#745339" stroke-width="1.4" stroke-linecap="round" opacity=".4"/>
+    <!-- Little hanging loop at top of handle -->
+    <path d="M156 35c0-8 8-8 8 0" stroke="#bd6e5a" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Golden straw broom head -->
+    <path d="M142 156c-12 24-26 52-33 82 11 4 19 3 26-2 6 6 16 7 25 2 9 5 19 4 25-2 7 5 15 6 26 2-7-30-21-58-33-82Z" fill="url(#straw)"/>
+    <!-- Straw bristle texture lines -->
+    <g stroke="#a8762c" stroke-width="2" stroke-linecap="round" opacity=".5">
+      <path d="M148 172l-18 62"/>
+      <path d="M155 173l-9 65"/>
+      <path d="M163 173l3 65"/>
+      <path d="M170 172l14 63"/>
+      <path d="M176 171l23 62"/>
+    </g>
+    <!-- Sunlit straw highlights -->
+    <g stroke="#fcf0be" stroke-width="2.5" stroke-linecap="round" opacity=".55">
+      <path d="M144 176l-18 52"/>
+      <path d="M160 176v54"/>
+    </g>
+    <!-- Lower straw stitch binding line -->
+    <path d="M126 196c22 5 46 5 68 0" stroke="#c77863" stroke-width="4" stroke-linecap="round"/>
+    <path d="M123 205c24 5 50 5 74 0" stroke="#d98d76" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Terracotta top collar wrapping straw onto handle -->
+    <path d="M143 146c11-4 23-4 34 0l6 24c-15 5-31 5-46 0Z" fill="url(#band)"/>
+    <path d="M147 154c9-2 17-2 26 0" stroke="#f5d4c5" stroke-width="2.8" stroke-linecap="round" opacity=".55"/>
+    <path d="M143 163c12 3 22 3 34 0" stroke="#9e5543" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>
+  </g>
+</svg>

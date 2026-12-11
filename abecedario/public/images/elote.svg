@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="cornBody" cx=".36" cy=".3" r=".82">
+      <stop stop-color="#f9e69e"/>
+      <stop offset=".55" stop-color="#e7be58"/>
+      <stop offset="1" stop-color="#c48f38"/>
+    </radialGradient>
+    <linearGradient id="huskBack" x1="120" y1="80" x2="210" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#899e6b"/>
+      <stop offset="1" stop-color="#5d7349"/>
+    </linearGradient>
+    <linearGradient id="huskFront" x1="100" y1="120" x2="225" y2="245" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b9c591"/>
+      <stop offset=".55" stop-color="#96a871"/>
+      <stop offset="1" stop-color="#6d8356"/>
+    </linearGradient>
+    <clipPath id="cobClip">
+      <path d="M160 52c22 0 38 30 40 78 2 45-14 84-40 84s-42-39-40-84c2-48 18-78 40-78Z"/>
+    </clipPath>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="36" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-14 160 144)" filter="url(#paper)">
+    <!-- Soft golden corn silk wisps at top -->
+    <path d="M157 54c-4-12-2-20 4-25m3 25c2-11 7-18 14-21m-14 22c-8-10-15-15-21-15" stroke="#dab153" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+    <!-- Back husk leaves framing cob -->
+    <path d="M156 226c-32-12-56-48-55-96 1-24 9-44 21-54-2 22 4 46 18 72Z" fill="url(#huskBack)"/>
+    <path d="M164 226c32-12 56-48 55-96-1-24-9-44-21-54 2 22-4 46-18 72Z" fill="url(#huskBack)"/>
+    <!-- Plump golden corn cob -->
+    <path d="M160 52c22 0 38 30 40 78 2 45-14 84-40 84s-42-39-40-84c2-48 18-78 40-78Z" fill="url(#cornBody)"/>
+    <!-- Neat rounded storybook corn kernels clipped to cob -->
+    <g clip-path="url(#cobClip)">
+      <!-- Subtle kernel row dividers -->
+      <g stroke="#be8831" stroke-width="1.5" opacity=".45">
+        <path d="M137 58c-5 44-5 100 1 150"/>
+        <path d="M152 52c-2 48-2 108 0 162"/>
+        <path d="M168 52c2 48 2 108 0 162"/>
+        <path d="M183 58c5 44 5 100-1 150"/>
+      </g>
+      <g stroke="#be8831" stroke-width="1.4" opacity=".42">
+        <path d="M126 74c22 4 46 4 68 0"/>
+        <path d="M120 92c26 4 54 4 80 0"/>
+        <path d="M118 110c28 4 56 4 84 0"/>
+        <path d="M118 128c28 4 56 4 84 0"/>
+        <path d="M118 146c28 4 56 4 84 0"/>
+        <path d="M120 164c26 4 54 4 80 0"/>
+        <path d="M124 182c24 4 48 4 72 0"/>
+      </g>
+      <!-- Plump golden highlights on individual kernels -->
+      <g fill="#fff5c9" opacity=".55">
+        <ellipse cx="144" cy="83" rx="4.5" ry="5.5"/>
+        <ellipse cx="160" cy="83" rx="4.5" ry="5.5"/>
+        <ellipse cx="143" cy="101" rx="4.8" ry="5.8"/>
+        <ellipse cx="160" cy="101" rx="4.8" ry="5.8"/>
+        <ellipse cx="176" cy="101" rx="4.2" ry="5.2"/>
+        <ellipse cx="142" cy="119" rx="5" ry="5.8"/>
+        <ellipse cx="160" cy="119" rx="5" ry="5.8"/>
+        <ellipse cx="177" cy="119" rx="4.5" ry="5.2"/>
+        <ellipse cx="143" cy="137" rx="5" ry="5.8"/>
+        <ellipse cx="160" cy="137" rx="5" ry="5.8"/>
+        <ellipse cx="144" cy="155" rx="4.6" ry="5.5"/>
+        <ellipse cx="160" cy="155" rx="4.6" ry="5.5"/>
+      </g>
+    </g>
+    <!-- Peeled-back front sage husk leaves -->
+    <path d="M160 228c-28-4-56-26-74-64-9-19-10-38-3-47 17 16 40 34 61 62 11 15 16 32 16 49Z" fill="url(#huskFront)"/>
+    <path d="M160 228c28-4 56-26 74-64 9-19 10-38 3-47-17 16-40 34-61 62-11 15-16 32-16 49Z" fill="url(#huskFront)"/>
+    <!-- Front overlapping stem cup -->
+    <path d="M144 218c10-6 22-6 32 0l-8 24c-5 5-11 5-16 0Z" fill="#778d5e"/>
+    <!-- Delicate leaf veins -->
+    <path d="M98 138c17 20 34 44 49 74m75-74c-17 20-34 44-49 74" stroke="#5d7349" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+    <path d="M91 128c14 14 29 31 41 51" stroke="#d5deb2" stroke-width="2.8" stroke-linecap="round" opacity=".5"/>
+  </g>
+</svg>

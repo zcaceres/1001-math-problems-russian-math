@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="mag" cx=".34" cy=".32" r=".82">
+      <stop stop-color="#e7a68e"/>
+      <stop offset=".45" stop-color="#d98d76"/>
+      <stop offset=".82" stop-color="#bd6e5a"/>
+      <stop offset="1" stop-color="#a25a48"/>
+    </radialGradient>
+    <linearGradient id="tipL" x1="88" y1="68" x2="128" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6efe7"/>
+      <stop offset=".55" stop-color="#dbe1e0"/>
+      <stop offset="1" stop-color="#b4c0c2"/>
+    </linearGradient>
+    <linearGradient id="tipR" x1="192" y1="68" x2="232" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6efe7"/>
+      <stop offset=".55" stop-color="#dbe1e0"/>
+      <stop offset="1" stop-color="#b4c0c2"/>
+    </linearGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="15" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <g transform="rotate(-10 160 154)">
+      <path d="M90 108v52c0 45 31 76 70 76s70-31 70-76v-52h-36v52c0 24-15 40-34 40s-34-16-34-40v-52H90Z" fill="url(#mag)"/>
+      <path d="M90 78c0-6 5-10 11-10h14c6 0 11 4 11 10v32H90V78Z" fill="url(#tipL)"/>
+      <path d="M194 78c0-6 5-10 11-10h14c6 0 11 4 11 10v32h-36V78Z" fill="url(#tipR)"/>
+      <path d="M90 110h36m68 0h36" stroke="#9e5a48" stroke-width="2.2" opacity=".65"/>
+      <path d="M101 124v34c0 34 22 60 51 66" stroke="#f3cfba" stroke-width="6" stroke-linecap="round" opacity=".4"/>
+      <path d="M100 76v24m104-24v24" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      <path d="M126 118v42c0 24 15 40 34 40 19 0 34-16 34-40v-42" stroke="#9c5544" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+      <g stroke-linecap="round">
+        <path d="M138 66c12-10 32-10 44 0" stroke="#dab153" stroke-width="4"/>
+        <path d="M128 50c19-16 45-16 64 0" stroke="#e5c573" stroke-width="3.2" opacity=".8"/>
+        <path d="M148 81c7-5 17-5 24 0" stroke="#7f969e" stroke-width="3" opacity=".75"/>
+      </g>
+    </g>
+    <g fill="#dab153" opacity=".75">
+      <circle cx="110" cy="46" r="3"/>
+      <circle cx="203" cy="39" r="3.5"/>
+      <circle cx="223" cy="54" r="2.2"/>
+    </g>
+  </g>
+</svg>

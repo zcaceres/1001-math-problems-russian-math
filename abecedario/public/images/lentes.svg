@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="frame" x1="56" y1="98" x2="264" y2="198" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#dc9378"/>
+      <stop offset=".45" stop-color="#bd6e5a"/>
+      <stop offset="1" stop-color="#8b4d3c"/>
+    </linearGradient>
+    <linearGradient id="temple" x1="56" y1="90" x2="264" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9e5e4a"/>
+      <stop offset="1" stop-color="#7c4738"/>
+    </linearGradient>
+    <radialGradient id="lens" cx=".34" cy=".28" r=".82">
+      <stop stop-color="#f7faf9" stop-opacity=".75"/>
+      <stop offset=".6" stop-color="#d7e2e3" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#b2c0c2" stop-opacity=".42"/>
+    </radialGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="29" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Gently receding temple arms behind the front rims -->
+    <path d="M58 134l20-36c4-7 13-11 22-8l12 4" stroke="url(#temple)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M262 134l-20-36c-4-7-13-11-22-8l-12 4" stroke="url(#temple)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Translucent slate-cream lenses -->
+    <circle cx="104" cy="148" r="37" fill="url(#lens)"/>
+    <circle cx="216" cy="148" r="37" fill="url(#lens)"/>
+
+    <!-- Crisp diagonal cream lens reflections -->
+    <g stroke="#fffdf8" stroke-linecap="round" opacity=".78">
+      <path d="M84 139l19-19" stroke-width="5.5"/>
+      <path d="M90 151l24-24" stroke-width="2.6" opacity=".7"/>
+      <path d="M196 139l19-19" stroke-width="5.5"/>
+      <path d="M202 151l24-24" stroke-width="2.6" opacity=".7"/>
+    </g>
+
+    <!-- Chunky rounded tortoiseshell/terracotta eyeglasses front frame & keyhole bridge -->
+    <path d="M148 142c5-8 19-8 24 0" stroke="url(#frame)" stroke-width="10.5" stroke-linecap="round"/>
+    <circle cx="104" cy="148" r="42" stroke="url(#frame)" stroke-width="11"/>
+    <circle cx="216" cy="148" r="42" stroke="url(#frame)" stroke-width="11"/>
+
+    <!-- Outer temple hinge tabs -->
+    <path d="M52 134h12c3 0 5 2 5 5v4c0 3-2 5-5 5H52c-3 0-5-2-5-5v-4c0-3 2-5 5-5Z" fill="#b46551"/>
+    <path d="M256 134h12c3 0 5 2 5 5v4c0 3-2 5-5 5h-12c-3 0-5-2-5-5v-4c0-3 2-5 5-5Z" fill="#b46551"/>
+
+    <!-- Warm honey tortoiseshell mottling accents on rims -->
+    <g fill="#f3d783" opacity=".48">
+      <ellipse cx="75" cy="122" rx="6" ry="3.5" transform="rotate(-38 75 122)"/>
+      <ellipse cx="129" cy="116" rx="5.5" ry="3" transform="rotate(32 129 116)"/>
+      <ellipse cx="136" cy="175" rx="6" ry="3.2" transform="rotate(-42 136 175)"/>
+      <ellipse cx="78" cy="178" rx="5" ry="3" transform="rotate(36 78 178)"/>
+      <ellipse cx="187" cy="122" rx="6" ry="3.5" transform="rotate(-38 187 122)"/>
+      <ellipse cx="241" cy="116" rx="5.5" ry="3" transform="rotate(32 241 116)"/>
+      <ellipse cx="248" cy="175" rx="6" ry="3.2" transform="rotate(-42 248 175)"/>
+      <ellipse cx="190" cy="178" rx="5" ry="3" transform="rotate(36 190 178)"/>
+    </g>
+    <!-- Deeper umber tortoiseshell flecks -->
+    <g fill="#6b3d2d" opacity=".4">
+      <ellipse cx="104" cy="106" rx="6" ry="3"/>
+      <ellipse cx="64" cy="154" rx="3" ry="6"/>
+      <ellipse cx="110" cy="189" rx="6" ry="3"/>
+      <ellipse cx="216" cy="106" rx="6" ry="3"/>
+      <ellipse cx="256" cy="154" rx="3" ry="6"/>
+      <ellipse cx="222" cy="189" rx="6" ry="3"/>
+    </g>
+
+    <!-- Soft top rim sheen highlights -->
+    <path d="M84 109c12-4 28-4 40 0" stroke="#f2c4ad" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    <path d="M196 109c12-4 28-4 40 0" stroke="#f2c4ad" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+
+    <!-- Tiny brass hinge pins -->
+    <circle cx="56" cy="141" r="2.2" fill="#f3d783"/>
+    <circle cx="264" cy="141" r="2.2" fill="#f3d783"/>
+  </g>
+</svg>

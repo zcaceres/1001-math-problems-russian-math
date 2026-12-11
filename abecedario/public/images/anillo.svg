@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="goldBand" cx=".34" cy=".28" r=".82">
+      <stop stop-color="#faeaaf"/>
+      <stop offset=".45" stop-color="#e5be63"/>
+      <stop offset=".85" stop-color="#c4903b"/>
+      <stop offset="1" stop-color="#a5742c"/>
+    </radialGradient>
+    <linearGradient id="goldInner" x1="110" y1="120" x2="215" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b58335"/>
+      <stop offset=".5" stop-color="#e8c46e"/>
+      <stop offset="1" stop-color="#9e6f28"/>
+    </linearGradient>
+    <linearGradient id="gemMain" x1="128" y1="48" x2="195" y2="115" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d2dbb0"/>
+      <stop offset=".45" stop-color="#a5b17c"/>
+      <stop offset="1" stop-color="#6e8559"/>
+    </linearGradient>
+    <linearGradient id="gemFacet" x1="138" y1="54" x2="180" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eef2dc"/>
+      <stop offset="1" stop-color="#98a971"/>
+    </linearGradient>
+    <radialGradient id="gemWarm" cx=".5" cy=".5" r=".6">
+      <stop stop-color="#e5a68f"/>
+      <stop offset="1" stop-color="#c4745f"/>
+    </radialGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="27" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Soft golden glow behind gem -->
+    <circle cx="160" cy="80" r="46" fill="#f3d783" opacity=".18"/>
+    <!-- Ring band outer and inner cutout using evenodd -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M160 104c-40 0-72 31-72 70s32 70 72 70 72-31 72-70-32-70-72-70Zm0 20c-28 0-50 22-50 50s22 50 50 50 50-22 50-50-22-50-50-50Z" fill="url(#goldBand)"/>
+    <!-- Inner band rim depth -->
+    <circle cx="160" cy="174" r="50" stroke="url(#goldInner)" stroke-width="3.5" opacity=".7"/>
+    <!-- Soft golden specular highlights on band -->
+    <path d="M106 146c8-18 24-30 44-34" stroke="#fff7d8" stroke-width="5.5" stroke-linecap="round" opacity=".65"/>
+    <path d="M180 232c19-7 33-22 39-41" stroke="#fff4cc" stroke-width="4.5" stroke-linecap="round" opacity=".45"/>
+    <!-- Gold setting cradle -->
+    <path d="M134 106l12 12h28l12-12-8-12h-36Z" fill="url(#goldBand)" stroke="#b88434" stroke-width="1.4" stroke-linejoin="round"/>
+    <!-- Faceted sage storybook gem -->
+    <path d="M136 56h48l16 20-40 33-40-33Z" fill="url(#gemMain)" stroke="#6e8559" stroke-width="1.4" stroke-linejoin="round"/>
+    <!-- Gem top table & facets -->
+    <path d="M145 58h30l10 15h-50Z" fill="url(#gemFacet)"/>
+    <path d="M135 73h50l-25 32Z" fill="#899d68" opacity=".65"/>
+    <path d="M121 76h14l25 32Z" fill="#6b8054" opacity=".45"/>
+    <path d="M199 76h-14l-25 32Z" fill="#b7c391" opacity=".45"/>
+    <path d="M146 62h22" stroke="#fbf9ef" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+    <!-- Small terracotta accent side beads on setting -->
+    <circle cx="129" cy="103" r="6" fill="url(#gemWarm)"/>
+    <circle cx="191" cy="103" r="6" fill="url(#gemWarm)"/>
+    <!-- Gold prongs -->
+    <path d="M136 104l-4-16m52 16l4-16" stroke="#e8c46e" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Gentle storybook sparkles -->
+    <path d="M107 62v12m-6-6h12" stroke="#f3d783" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M214 54v10m-5-5h10" stroke="#e8b89f" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="160" cy="39" r="3" fill="#f3d783"/>
+    <circle cx="222" cy="84" r="2.2" fill="#f3d783" opacity=".8"/>
+  </g>
+</svg>

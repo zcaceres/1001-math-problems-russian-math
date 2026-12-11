@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="skin" cx=".38" cy=".28" r=".88"><stop stop-color="#f0ccb0"/><stop offset=".55" stop-color="#dea988"/><stop offset="1" stop-color="#c38968"/></radialGradient>
+    <linearGradient id="shade" x1="120" y1="160" x2="205" y2="235" gradientUnits="userSpaceOnUse"><stop stop-color="#cc9372" stop-opacity=".45"/><stop offset="1" stop-color="#b47a5b" stop-opacity=".65"/></linearGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="30" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <path d="M128 242v-22c-16-8-29-22-38-40l-17-27c-6-10-2-22 8-27 10-5 21-1 27 9l10 16-10-72c-2-12 6-22 17-24 11-2 21 6 23 18l7 47 2-58c1-12 10-21 21-21 12 0 21 10 21 22l-2 57 12-49c3-11 14-18 25-15 11 3 17 14 14 25l-15 55 15-30c5-10 16-14 26-9 10 5 13 17 8 27l-24 47c-10 21-24 35-42 42v21c0 7-84 7-84 0Z" fill="url(#skin)"/>
+    <path d="M107 175c18-10 38-3 46 15 5 11 4 24-2 34-15-6-29-18-38-35Z" fill="url(#shade)"/>
+    <path d="M132 146c19-7 41-5 58 6" stroke="#b57c5d" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
+    <path d="M138 164c17-3 35 1 49 11" stroke="#b57c5d" stroke-width="2.2" stroke-linecap="round" opacity=".42"/>
+    <path d="M119 162c18 6 31 20 35 39" stroke="#b57c5d" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+    <g stroke="#f7e2cf" stroke-width="4" stroke-linecap="round" opacity=".48">
+      <path d="M84 144c1-6 5-10 10-11"/>
+      <path d="M118 74c2-7 6-11 11-12"/>
+      <path d="M167 56c3-6 7-9 12-9"/>
+      <path d="M214 70c3-5 8-8 13-7"/>
+      <path d="M244 106c3-4 7-6 12-5"/>
+    </g>
+    <path d="M132 232c19 4 40 4 59 0" stroke="#b87e5f" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>
+  </g>
+</svg>

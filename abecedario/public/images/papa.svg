@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="skin" cx=".4" cy=".3" r=".85">
+      <stop stop-color="#efd1b5"/>
+      <stop offset=".6" stop-color="#dfb793"/>
+      <stop offset="1" stop-color="#c99b76"/>
+    </radialGradient>
+    <radialGradient id="hair" cx=".38" cy=".25" r=".88">
+      <stop stop-color="#765740"/>
+      <stop offset=".6" stop-color="#5d4330"/>
+      <stop offset="1" stop-color="#483324"/>
+    </radialGradient>
+    <linearGradient id="sweater" x1="86" y1="184" x2="234" y2="246" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#aeb986"/>
+      <stop offset=".55" stop-color="#8b9d6a"/>
+      <stop offset="1" stop-color="#6e8559"/>
+    </linearGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="29" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Cozy sage sweater shoulders -->
+    <path d="M78 242c4-38 33-60 82-60s78 22 82 60Z" fill="url(#sweater)"/>
+    <!-- Subtle knit texture lines on sweater -->
+    <path d="M110 218c0 8-1 16-2 24m102-24c0 8 1 16 2 24" stroke="#62784e" stroke-width="2" stroke-linecap="round" opacity=".32"/>
+    <!-- Warm cream collar trim -->
+    <path d="M128 183c10 17 54 17 64 0 3 6 2 14-3 17-16 12-42 12-58 0-5-3-6-11-3-17Z" fill="#f4e9df"/>
+    <!-- Neck -->
+    <path d="M141 158h38v28c0 11-38 11-38 0Z" fill="#d3a782"/>
+    <!-- Soft ears -->
+    <ellipse cx="111" cy="122" rx="11" ry="15" fill="url(#skin)"/>
+    <ellipse cx="209" cy="122" rx="11" ry="15" fill="url(#skin)"/>
+    <path d="M110 117c-3 3-3 8 0 11m100-11c3 3 3 8 0 11" stroke="#b98a67" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+    <!-- Back hair volume -->
+    <path d="M107 110c-4-40 16-70 53-70s57 30 53 70c-4 14-12 20-12 20H119s-8-6-12-20Z" fill="url(#hair)"/>
+    <!-- Rounded warm face -->
+    <path d="M114 114c0-34 20-52 46-52s46 18 46 52c0 37-20 62-46 62s-46-25-46-62Z" fill="url(#skin)"/>
+    <!-- Gentle beard & stubble hugging lower jaw -->
+    <path d="M115 126c1 32 20 53 45 53s44-21 45-53c-4 10-12 18-24 20-6 1-11-3-21-3s-15 4-21 3c-12-2-20-10-24-20Z" fill="#6f533d" opacity=".78"/>
+    <!-- Soft mustache arch -->
+    <path d="M142 146c5-5 13-5 18-2 5-3 13-3 18 2-5 5-12 5-18 2-6 3-13 3-18-2Z" fill="#684d38" opacity=".82"/>
+    <!-- Soft swept hair fringe -->
+    <path d="M111 106c2-32 23-56 54-56 26 0 43 17 44 46-12-12-28-18-48-17-22 1-38 11-50 27Z" fill="url(#hair)"/>
+    <path d="M132 62c16-7 35-8 50-1" stroke="#967458" stroke-width="3.2" stroke-linecap="round" opacity=".38"/>
+    <!-- Soft cheeks -->
+    <ellipse cx="131" cy="130" rx="9" ry="5.5" fill="#d98d76" opacity=".32"/>
+    <ellipse cx="189" cy="130" rx="9" ry="5.5" fill="#d98d76" opacity=".32"/>
+    <!-- Warm eyebrows -->
+    <path d="M130 105c5-4 13-4 18-1m24 0c5-3 13-3 18 1" stroke="#59402e" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Loving eyes -->
+    <ellipse cx="140" cy="117" rx="4.6" ry="5.4" fill="#443a2d"/>
+    <ellipse cx="180" cy="117" rx="4.6" ry="5.4" fill="#443a2d"/>
+    <circle cx="141.4" cy="115.2" r="1.5" fill="#f9efda"/>
+    <circle cx="181.4" cy="115.2" r="1.5" fill="#f9efda"/>
+    <!-- Gentle rounded nose -->
+    <path d="M160 119v13c0 3 4 4 6 2" stroke="#b68663" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Warm happy smile -->
+    <path d="M148 153c7 8 17 8 24 0" stroke="#f4e9df" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

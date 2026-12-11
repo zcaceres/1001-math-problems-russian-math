@@ -1,12 +1,21 @@
 import {
+  activeExampleWord,
   getCollection,
+  primaryExampleWord,
   SoundCardId,
   type CollectionId,
+  type ExampleWord,
   type NavigateDirection,
   type NavigateTarget,
   type SoundCard,
 } from '../../src/explore/nouns.ts'
-import { cardPosition, displayedSymbol, displayedWord, playbackStatus } from '../../src/explore/queries.ts'
+import {
+  cardPosition,
+  displayedSymbol,
+  displayedWord,
+  playbackStatus,
+  wordPosition,
+} from '../../src/explore/queries.ts'
 import { parseSwipeGesture } from '../../src/explore/swipe.ts'
 import {
   enterApp,
@@ -31,6 +40,12 @@ const currentCard = (world: World): SoundCard | undefined => {
   return getCollection(world.session.collectionId).cards[world.session.index]
 }
 
+const currentExampleWord = (world: World): ExampleWord | undefined => {
+  if (world.session.screen !== 'active') return undefined
+  const card = currentCard(world)
+  return card === undefined ? undefined : activeExampleWord(card, world.session.wordIndex)
+}
+
 export const enterAppCommand: Command = {
   kind: 'domain',
   usage: 'enter-app',
@@ -48,7 +63,7 @@ export const enterAppCommand: Command = {
     const letterCase = currentLetterCase(world)
     const pos = cardPosition(world.session, collection)
     const symbol = displayedSymbol(firstCard, letterCase)
-    const word = displayedWord(firstCard, letterCase)
+    const word = displayedWord(primaryExampleWord(firstCard), letterCase)
     return ok([
       `entered explore: ${collection.label} ${pos?.current ?? 1}/${pos?.total ?? collection.cards.length} (${symbol} — ${word})`,
       ...applyPlaybackEffect(result.value.effect, world),
@@ -86,15 +101,16 @@ export const playPhonemeCommand: Command = {
 export const playWordCommand: Command = {
   kind: 'domain',
   usage: 'play-word',
-  summary: 'play the current Sound Card example-word clip',
+  summary: 'play the current Sound Card active Example Word clip',
   run: async (args, world) => {
     const parsed = requireNoArgs(args, 'play-word')
     if (!parsed.ok) return parsed
     const fallbackCard = getCollection('vowels').cards[0]
-    const card = currentCard(world) ?? fallbackCard
-    if (card === undefined) return err('collection must contain at least one Sound Card')
+    const example =
+      currentExampleWord(world) ?? (fallbackCard === undefined ? undefined : primaryExampleWord(fallbackCard))
+    if (example === undefined) return err('collection must contain at least one Sound Card')
     const wasMuted = world.session.screen === 'active' && world.session.muted
-    const result = playWord(world.session, card)
+    const result = playWord(world.session, example)
     if (!result.ok) return err(result.error)
     world.session = result.value.session
     const prefix = wasMuted && world.session.screen === 'active' && !world.session.muted ? ['unmuted'] : []
@@ -147,13 +163,13 @@ export const displayedSymbolCommand: Command = {
 export const displayedWordCommand: Command = {
   kind: 'domain',
   usage: 'displayed-word',
-  summary: 'derive the Displayed Word for the current Sound Card and letterCase',
+  summary: 'derive the Displayed Word for the active Example Word and letterCase',
   run: async (args, world) => {
     const parsed = requireNoArgs(args, 'displayed-word')
     if (!parsed.ok) return parsed
-    const card = currentCard(world)
-    if (card === undefined) return ok(['opening screen (no active Sound Card)'])
-    return ok([displayedWord(card, currentLetterCase(world))])
+    const example = currentExampleWord(world)
+    if (example === undefined) return ok(['opening screen (no active Sound Card)'])
+    return ok([displayedWord(example, currentLetterCase(world))])
   },
 }
 
@@ -167,6 +183,20 @@ export const cardPositionCommand: Command = {
     if (world.session.screen !== 'active') return ok(['opening screen (no active Card Position)'])
     const pos = cardPosition(world.session, getCollection(world.session.collectionId))
     if (pos === null) return ok(['opening screen (no active Card Position)'])
+    return ok([`${pos.current}/${pos.total}`])
+  },
+}
+
+export const wordPositionCommand: Command = {
+  kind: 'domain',
+  usage: 'word-position',
+  summary: 'derive the 1-based Word Position within the current Sound Card',
+  run: async (args, world) => {
+    const parsed = requireNoArgs(args, 'word-position')
+    if (!parsed.ok) return parsed
+    if (world.session.screen !== 'active') return ok(['opening screen (no active Word Position)'])
+    const pos = wordPosition(world.session, getCollection(world.session.collectionId))
+    if (pos === null) return ok(['opening screen (no active Word Position)'])
     return ok([`${pos.current}/${pos.total}`])
   },
 }
@@ -199,7 +229,7 @@ export const cardStatusCommand: Command = {
     if (card === undefined || pos === null) return err('current Sound Card is unavailable')
     const letterCase = currentLetterCase(world)
     const symbol = displayedSymbol(card, letterCase)
-    const word = displayedWord(card, letterCase)
+    const word = displayedWord(activeExampleWord(card, world.session.wordIndex), letterCase)
     const status = playbackStatus(audioState)
     const clipSuffix = audioState.currentClip === null ? '' : ` (${audioState.currentClip}.mp3)`
     return ok([`${collection.label} ${pos.current}/${pos.total} | ${symbol} (${word}) | audio: ${status}${clipSuffix}`])
@@ -243,7 +273,7 @@ const parseCollectionId = (args: readonly string[]): Result<CollectionId, string
 export const navigateCardCommand: Command = {
   kind: 'domain',
   usage: NAVIGATE_USAGE,
-  summary: 'move to next/previous Sound Card, jump directly to a card, or test a horizontal swipe',
+  summary: 'turn pages to the next/previous Example Word across Sound Cards, jump directly to a card, or test a horizontal swipe',
   run: async (args, world) => {
     const parsed = parseNavigateArgs(args)
     if (!parsed.ok) return parsed
@@ -277,11 +307,14 @@ export const navigateCardCommand: Command = {
       world.listeningRound = null
     }
     const nextCard = currentCard(world)
+    const nextExample = currentExampleWord(world)
     const pos = cardPosition(world.session, collection)
-    if (nextCard === undefined || pos === null) return err('current Sound Card is unavailable')
+    if (nextCard === undefined || nextExample === undefined || pos === null) {
+      return err('current Sound Card is unavailable')
+    }
     const letterCase = currentLetterCase(world)
     const symbol = displayedSymbol(nextCard, letterCase)
-    const word = displayedWord(nextCard, letterCase)
+    const word = displayedWord(nextExample, letterCase)
     return ok([
       ...prefix,
       `card: ${collection.label} ${pos.current}/${pos.total} (${symbol} — ${word})`,
@@ -320,10 +353,13 @@ export const switchCollectionCommand: Command = {
       return ok(lines)
     }
     const firstCard = currentCard(world)
+    const firstExample = currentExampleWord(world)
     const pos = cardPosition(world.session, collection)
-    if (firstCard === undefined || pos === null) return err('current Sound Card is unavailable')
+    if (firstCard === undefined || firstExample === undefined || pos === null) {
+      return err('current Sound Card is unavailable')
+    }
     const symbol = displayedSymbol(firstCard, letterCase)
-    const word = displayedWord(firstCard, letterCase)
+    const word = displayedWord(firstExample, letterCase)
     return ok([
       `collection: ${collection.label} ${pos.current}/${pos.total} (${symbol} — ${word})`,
       ...applyPlaybackEffect(result.value.effect, world),

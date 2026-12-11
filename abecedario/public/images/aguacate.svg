@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="skin" cx=".34" cy=".28" r=".85">
+      <stop stop-color="#6c8056"/>
+      <stop offset=".65" stop-color="#536843"/>
+      <stop offset="1" stop-color="#425335"/>
+    </radialGradient>
+    <radialGradient id="flesh" cx=".44" cy=".42" r=".72">
+      <stop stop-color="#eef0c8"/>
+      <stop offset=".45" stop-color="#cdd698"/>
+      <stop offset=".8" stop-color="#a5b17c"/>
+      <stop offset="1" stop-color="#7c925e"/>
+    </radialGradient>
+    <radialGradient id="pit" cx=".34" cy=".3" r=".78">
+      <stop stop-color="#cf9f76"/>
+      <stop offset=".48" stop-color="#9e6d49"/>
+      <stop offset="1" stop-color="#714b31"/>
+    </radialGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="29" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-10 160 142)" filter="url(#paper)">
+    <!-- Tiny stem nub at top -->
+    <path d="M160 40c1-7 4-11 8-13" stroke="#7d6143" stroke-width="5.5" stroke-linecap="round"/>
+    <!-- Outer dark green rind -->
+    <path d="M160 41c24 0 42 22 52 54 10 31 24 54 22 86-2 38-34 64-74 64s-72-26-74-64c-2-32 12-55 22-86 10-32 28-54 52-54Z" fill="url(#skin)"/>
+    <!-- Rich sage & buttery creamy flesh -->
+    <path d="M160 51c20 0 35 19 44 48 9 28 21 49 19 78-2 33-29 56-63 56s-61-23-63-56c-2-29 10-50 19-78 9-29 24-48 44-48Z" fill="url(#flesh)"/>
+    <!-- Soft inner creamy glow rim -->
+    <path d="M160 66c14 0 26 15 33 38 7 22 15 39 14 64-1 26-21 44-47 44s-46-18-47-44c-1-25 7-42 14-64 7-23 19-38 33-38Z" fill="#f3eccb" opacity=".55"/>
+    <!-- Subtle shadow recess under pit -->
+    <ellipse cx="163" cy="176" rx="35" ry="37" fill="#7c8f5e" opacity=".35"/>
+    <!-- Glossy round warm-brown pit -->
+    <ellipse cx="160" cy="171" rx="33" ry="37" fill="url(#pit)"/>
+    <!-- Pit specular highlights -->
+    <path d="M142 153c-7 10-8 23-3 33" stroke="#f4e2cf" stroke-width="5.5" stroke-linecap="round" opacity=".55"/>
+    <circle cx="145" cy="193" r="2.6" fill="#f4e2cf" opacity=".45"/>
+    <!-- Subtle flesh highlight -->
+    <path d="M132 79c-8 14-12 28-14 42" stroke="#faf7e2" stroke-width="4.5" stroke-linecap="round" opacity=".5"/>
+  </g>
+</svg>

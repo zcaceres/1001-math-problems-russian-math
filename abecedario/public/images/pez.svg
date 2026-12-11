@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="body" cx=".42" cy=".3" r=".82">
+      <stop stop-color="#c6d4d6"/>
+      <stop offset=".55" stop-color="#9db1b7"/>
+      <stop offset="1" stop-color="#768d96"/>
+    </radialGradient>
+    <linearGradient id="fin" x1="56" y1="95" x2="120" y2="195" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f3d783"/>
+      <stop offset=".6" stop-color="#dab153"/>
+      <stop offset="1" stop-color="#c4903b"/>
+    </linearGradient>
+    <linearGradient id="stripe" x1="150" y1="88" x2="175" y2="195" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f3d783"/>
+      <stop offset="1" stop-color="#d4a448"/>
+    </linearGradient>
+    <clipPath id="fishClip">
+      <path d="M96 144c18-40 62-60 105-52 33 6 51 28 53 50-2 26-22 48-55 54-42 7-84-12-103-52Z"/>
+    </clipPath>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="22" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Fanned tail fin -->
+    <path d="M104 144c-16-24-34-44-49-48-4 18-3 33 4 48-7 15-8 31-4 49 15-4 33-24 49-49Z" fill="url(#fin)"/>
+    <path d="M95 144 63 116m32 28-33 0m33 0-32 28" stroke="#b98636" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+    <!-- Dorsal fin -->
+    <path d="M128 102c12-27 42-38 72-24 7 4 10 11 8 19-26-5-55-3-80 5Z" fill="url(#fin)"/>
+    <path d="M148 92c6-9 13-14 21-17m-2 18c6-8 12-12 19-14" stroke="#b98636" stroke-width="1.5" stroke-linecap="round" opacity=".45"/>
+    <!-- Bottom pelvic fin -->
+    <path d="M142 186c7 22 25 32 45 27 5-2 6-10 3-17-16-2-32-5-48-10Z" fill="url(#fin)"/>
+    <!-- Plump fish body -->
+    <path d="M96 144c18-40 62-60 105-52 33 6 51 28 53 50-2 26-22 48-55 54-42 7-84-12-103-52Z" fill="url(#body)"/>
+    <!-- Clipped honey stripes & soft scales -->
+    <g clip-path="url(#fishClip)">
+      <path d="M142 84c-14 38-14 82 2 118h21c-15-36-15-80-1-118Z" fill="url(#stripe)" opacity=".88"/>
+      <path d="M180 86c-13 38-13 80 1 114h19c-13-34-13-76 0-114Z" fill="url(#stripe)" opacity=".85"/>
+      <!-- Soft scalloped scale accents -->
+      <path d="M121 130c5 4 5 11 0 15m11 10c5 4 5 11 0 15m-14 0c5 4 5 11 0 15m45-42c5 4 5 11 0 15m-2 15c5 4 5 11 0 15" stroke="#f4e9df" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+      <!-- Gentle highlight on back -->
+      <path d="M134 103c26-10 56-10 82 2" stroke="#f4e9df" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+    </g>
+    <!-- Side pectoral fin -->
+    <path d="M167 148c-16 4-25 18-20 31 12 4 28-4 32-18 2-8-4-15-12-13Z" fill="url(#fin)"/>
+    <path d="M168 156c-8 4-13 9-16 15" stroke="#b98636" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+    <!-- Gill curve -->
+    <path d="M206 116c-9 17-9 37 0 53" stroke="#687f88" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+    <!-- Cheek blush -->
+    <ellipse cx="222" cy="146" rx="8" ry="5" fill="#d98d76" opacity=".32"/>
+    <!-- Friendly eye -->
+    <circle cx="223" cy="129" r="9.5" fill="#f4e9df"/>
+    <ellipse cx="225" cy="129" rx="5.2" ry="5.8" fill="#443a2d"/>
+    <circle cx="226.5" cy="126.8" r="1.7" fill="#f9efda"/>
+    <!-- Smiling mouth -->
+    <path d="M236 153c7 2 13-1 17-6" stroke="#5d727b" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Two tiny water bubbles -->
+    <circle cx="264" cy="112" r="7.5" fill="#b2c0c2" opacity=".45" stroke="#7f969e" stroke-width="1.5"/>
+    <path d="M260.5 109.5c1.2-2 3.2-2.6 5-1.8" stroke="#f4e9df" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="274" cy="86" r="11" fill="#b2c0c2" opacity=".4" stroke="#7f969e" stroke-width="1.6"/>
+    <path d="M269 82c1.8-3 4.8-4 7.4-2.6" stroke="#f4e9df" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

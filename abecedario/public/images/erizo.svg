@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="quillsBack" cx=".38" cy=".3" r=".82">
+      <stop stop-color="#9e7858"/>
+      <stop offset=".6" stop-color="#7c5b40"/>
+      <stop offset="1" stop-color="#5e432e"/>
+    </radialGradient>
+    <radialGradient id="quillsFront" cx=".35" cy=".28" r=".82">
+      <stop stop-color="#ba926e"/>
+      <stop offset=".55" stop-color="#8f6b4c"/>
+      <stop offset="1" stop-color="#6e4f37"/>
+    </radialGradient>
+    <radialGradient id="snout" cx=".38" cy=".34" r=".82">
+      <stop stop-color="#f7efe3"/>
+      <stop offset=".65" stop-color="#e9dbc7"/>
+      <stop offset="1" stop-color="#d2be9f"/>
+    </radialGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="31" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Soft ground shadow -->
+    <ellipse cx="164" cy="212" rx="88" ry="10" fill="#c4b29c" opacity=".35"/>
+    <!-- Little rounded back & front feet -->
+    <ellipse cx="116" cy="206" rx="16" ry="9" fill="#c4a686"/>
+    <ellipse cx="176" cy="207" rx="16" ry="9" fill="#c4a686"/>
+    <!-- Outer silhouette of soft rounded layered quills -->
+    <path d="M56 178c-10-12-4-27 8-30-9-15-1-32 14-32-5-17 7-33 23-29 1-17 17-29 33-20 8-15 27-19 39-6 14-11 33-7 39 9 14-3 26 9 22 25 10 12 4 38-10 56-16 20-34 52-92 52-44 0-68-8-76-25Z" fill="url(#quillsBack)"/>
+    <!-- Mid dome of cozy rounded quills -->
+    <path d="M68 184c-4-44 26-88 76-94 40-5 74 16 84 52 8 28-14 60-66 62-48 2-91-4-94-20Z" fill="url(#quillsFront)"/>
+    <!-- Gentle layered quill texture strokes -->
+    <g stroke="#e6d3bd" stroke-width="3" stroke-linecap="round" opacity=".48">
+      <path d="M116 108l-14 8m36-13l-15 6m40-2l-15 5"/>
+      <path d="M96 132l-16 6m42-8l-16 5m44-2l-16 5m40 4l-14 5"/>
+      <path d="M88 158l-15 5m40-4l-15 4m42-1l-15 4"/>
+      <path d="M106 180l-14 3m36-1l-14 3"/>
+    </g>
+    <g stroke="#5e432e" stroke-width="2.2" stroke-linecap="round" opacity=".32">
+      <path d="M108 119l-14 6m38-9l-14 5m38 0l-14 5"/>
+      <path d="M92 145l-15 5m42-5l-15 4m42 1l-14 4"/>
+    </g>
+    <!-- Soft cream face & tapered snout -->
+    <path d="M174 126c28-1 54 11 76 28 9 7 15 14 14 21-1 9-12 16-28 21-19 6-46 10-70 7-15-2-23-17-20-38 3-20 13-39 28-39Z" fill="url(#snout)"/>
+    <!-- Cute rounded ear -->
+    <circle cx="187" cy="127" r="14" fill="#d9c4aa"/>
+    <circle cx="188" cy="128" r="8" fill="#c9a58c" opacity=".65"/>
+    <!-- Rosy cheek -->
+    <ellipse cx="222" cy="176" rx="8.5" ry="5.5" fill="#d98d76" opacity=".42"/>
+    <!-- Friendly dark-umber eye with cream catchlight -->
+    <ellipse cx="218" cy="159" rx="5.5" ry="6.5" fill="#443a2d"/>
+    <circle cx="219.8" cy="157" r="2" fill="#fff7e8"/>
+    <!-- Tiny dark nose -->
+    <ellipse cx="264" cy="167" rx="6.5" ry="5.5" fill="#443a2d"/>
+    <circle cx="262.5" cy="165" r="1.6" fill="#e8dccb" opacity=".7"/>
+    <!-- Gentle smile -->
+    <path d="M238 184c7 4 15 3 20-2" stroke="#664f3b" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Front paws peeking out -->
+    <ellipse cx="144" cy="208" rx="15" ry="8.5" fill="#d9bfa2"/>
+    <ellipse cx="204" cy="206" rx="15" ry="8.5" fill="#d9bfa2"/>
+  </g>
+</svg>

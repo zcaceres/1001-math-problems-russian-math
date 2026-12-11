@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="bowl" cx=".34" cy=".3" r=".86">
+      <stop stop-color="#b4bf8b"/>
+      <stop offset=".55" stop-color="#8c9f6d"/>
+      <stop offset="1" stop-color="#657b50"/>
+    </radialGradient>
+    <radialGradient id="soup" cx=".42" cy=".38" r=".72">
+      <stop stop-color="#f0b974"/>
+      <stop offset=".55" stop-color="#dd9369"/>
+      <stop offset="1" stop-color="#c27154"/>
+    </radialGradient>
+    <linearGradient id="spoon" x1="185" y1="68" x2="245" y2="144" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#cea67d"/>
+      <stop offset="1" stop-color="#966e4a"/>
+    </linearGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="34" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Soft rising steam curls -->
+    <path d="M122 100c-8-12-8-22 2-32 8-8 8-17 0-25" stroke="#c8c0b4" stroke-width="4" stroke-linecap="round" opacity=".62"/>
+    <path d="M160 94c-7-12-7-23 3-34 8-8 8-17 1-24" stroke="#c8c0b4" stroke-width="4.5" stroke-linecap="round" opacity=".7"/>
+    <path d="M196 102c-7-11-7-21 2-30 7-8 7-15 0-22" stroke="#c8c0b4" stroke-width="3.8" stroke-linecap="round" opacity=".55"/>
+    <!-- Wooden spoon handle resting out of the right side -->
+    <path d="M188 134 244 74c5-5 13-3 14 3 1 5-1 9-5 13l-54 52Z" fill="url(#spoon)"/>
+    <path d="M204 122 246 79" stroke="#e4c29d" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    <!-- Footed base of ceramic bowl -->
+    <path d="M116 222h88l-5 14c-18 6-60 6-78 0Z" fill="#5d7249"/>
+    <!-- Deep rounded ceramic sage bowl -->
+    <path d="M64 134c0 58 40 96 96 96s96-38 96-96Z" fill="url(#bowl)"/>
+    <!-- Ceramic glaze highlight on left side -->
+    <path d="M84 166c5 24 20 42 40 50" stroke="#dce4be" stroke-width="6.5" stroke-linecap="round" opacity=".4"/>
+    <!-- Warm cream bowl rim -->
+    <ellipse cx="160" cy="134" rx="96" ry="30" fill="#f4e9df"/>
+    <ellipse cx="160" cy="135" rx="87" ry="25" fill="#e5d8c7"/>
+    <!-- Golden-terracotta soup surface -->
+    <ellipse cx="160" cy="138" rx="84" ry="22" fill="url(#soup)"/>
+    <!-- Gentle cream swirl in soup -->
+    <path d="M116 140c18-9 48-11 72-3 11 4 12 10-4 13-18 3-44 2-56-4" stroke="#f6ecdd" stroke-width="3" stroke-linecap="round" opacity=".52"/>
+    <!-- Cozy little veggie bits floating -->
+    <rect x="122" y="132" width="10" height="8" rx="3" transform="rotate(-12 122 132)" fill="#e8ab5a"/>
+    <rect x="172" y="141" width="11" height="8" rx="3" transform="rotate(14 172 141)" fill="#e8ab5a"/>
+    <rect x="148" y="126" width="9" height="7" rx="3" transform="rotate(8 148 126)" fill="#f3d783"/>
+    <circle cx="144" cy="144" r="4.5" fill="#7c9360"/>
+    <circle cx="166" cy="130" r="4" fill="#7c9360"/>
+    <circle cx="195" cy="136" r="4.2" fill="#7c9360"/>
+    <ellipse cx="136" cy="138" rx="5.5" ry="3.5" fill="#f4e9df" opacity=".88"/>
+    <ellipse cx="182" cy="131" rx="5" ry="3.2" fill="#f4e9df" opacity=".85"/>
+    <!-- Bowl front lip arc overlapping spoon slightly for depth -->
+    <path d="M74 146c26 19 146 19 172 0" stroke="#f4e9df" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

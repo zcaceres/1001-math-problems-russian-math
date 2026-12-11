@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="mane" cx=".38" cy=".3" r=".85">
+      <stop stop-color="#e39d7b"/>
+      <stop offset=".55" stop-color="#ce7c5e"/>
+      <stop offset="1" stop-color="#a85c45"/>
+    </radialGradient>
+    <radialGradient id="body" cx=".36" cy=".25" r=".88">
+      <stop stop-color="#f3d783"/>
+      <stop offset=".6" stop-color="#dfb762"/>
+      <stop offset="1" stop-color="#c4903b"/>
+    </radialGradient>
+    <radialGradient id="belly" cx=".5" cy=".35" r=".75">
+      <stop stop-color="#f7ebd4"/>
+      <stop offset="1" stop-color="#e7cfa1"/>
+    </radialGradient>
+    <radialGradient id="face" cx=".38" cy=".28" r=".85">
+      <stop stop-color="#f6df97"/>
+      <stop offset=".65" stop-color="#e3bc68"/>
+      <stop offset="1" stop-color="#c99946"/>
+    </radialGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="21" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Tail curling gracefully on the right -->
+    <path d="M196 218c26 4 46-8 49-29 2-14-4-25-11-31" stroke="#c99744" stroke-width="8" stroke-linecap="round"/>
+    <path d="M235 159c-5-11 2-22 12-23 5 10 3 23-8 27-3 1-3-1-4-4Z" fill="url(#mane)"/>
+    <path d="M242 142c-2 5-3 10-3 15" stroke="#eab090" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+
+    <!-- Sitting body & hind paws -->
+    <ellipse cx="158" cy="193" rx="50" ry="47" fill="url(#body)"/>
+    <ellipse cx="158" cy="198" rx="31" ry="34" fill="url(#belly)"/>
+    <ellipse cx="112" cy="222" rx="22" ry="17" transform="rotate(-12 112 222)" fill="url(#body)"/>
+    <ellipse cx="204" cy="222" rx="22" ry="17" transform="rotate(12 204 222)" fill="url(#body)"/>
+
+    <!-- Front legs & resting paws -->
+    <path d="M132 168c-3 22-4 44-2 60 1 8 20 8 21 0 1-16 1-38-1-58Z" fill="url(#body)"/>
+    <path d="M184 168c3 22 4 44 2 60-1 8-20 8-21 0-1-16-1-38 1-58Z" fill="url(#body)"/>
+    <ellipse cx="140" cy="231" rx="16" ry="11" fill="#e9c87a"/>
+    <ellipse cx="176" cy="231" rx="16" ry="11" fill="#e9c87a"/>
+    <path d="M134 234v-5m7 6v-6m30 6v-6m7 5v-5" stroke="#b2803a" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+
+    <!-- Fluffy scalloped terracotta-amber mane -->
+    <path d="M158 41c10 0 18 6 22 14 9-5 20-3 27 4 7 7 8 18 3 27 9 4 15 12 15 22 0 10-6 18-14 23 5 9 4 20-3 27-7 7-17 9-26 4-4 9-13 15-24 15s-20-6-24-15c-9 5-19 3-26-4-7-7-8-18-3-27-8-5-14-13-14-23 0-10 6-18 15-22-5-9-4-20 3-27 7-7 18-9 27-4 4-8 12-14 22-14Z" fill="url(#mane)"/>
+    <path d="M111 84c4-11 12-18 22-21m54-1c10 3 18 10 22 20" stroke="#ecb292" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+
+    <!-- Rounded ears tucked into mane -->
+    <circle cx="122" cy="70" r="16" fill="url(#face)"/>
+    <circle cx="194" cy="70" r="16" fill="url(#face)"/>
+    <circle cx="122" cy="71" r="8.5" fill="#c98067" opacity=".7"/>
+    <circle cx="194" cy="71" r="8.5" fill="#c98067" opacity=".7"/>
+
+    <!-- Lion face -->
+    <path d="M114 108c0-28 18-45 44-45s44 17 44 45c0 28-19 42-44 42s-44-14-44-42Z" fill="url(#face)"/>
+    <path d="M126 83c9-10 22-13 36-12" stroke="#faecc1" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+
+    <!-- Warm cream muzzle & sweet smile -->
+    <ellipse cx="147" cy="123" rx="14" ry="11" fill="#f5e7cb"/>
+    <ellipse cx="169" cy="123" rx="14" ry="11" fill="#f5e7cb"/>
+    <ellipse cx="158" cy="130" rx="11" ry="8" fill="#f5e7cb"/>
+
+    <!-- Eyes -->
+    <ellipse cx="139" cy="103" rx="4.4" ry="5.3" fill="#443a2d"/>
+    <ellipse cx="177" cy="103" rx="4.4" ry="5.3" fill="#443a2d"/>
+    <circle cx="140.4" cy="101.2" r="1.4" fill="#f9efda"/>
+    <circle cx="178.4" cy="101.2" r="1.4" fill="#f9efda"/>
+
+    <!-- Soft cheeks -->
+    <ellipse cx="128" cy="117" rx="7" ry="4.5" fill="#d98d76" opacity=".3"/>
+    <ellipse cx="188" cy="117" rx="7" ry="4.5" fill="#d98d76" opacity=".3"/>
+
+    <!-- Nose & friendly smile -->
+    <path d="M150 115c0-4 16-4 16 0 0 5-5.5 8.5-8 8.5s-8-3.5-8-8.5Z" fill="#7d533c"/>
+    <path d="M158 123v6m-10 0c3 5 7.5 5 10 0 2.5 5 7 5 10 0" stroke="#7d533c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Subtle whisker dots -->
+    <g fill="#9e744c" opacity=".55">
+      <circle cx="141" cy="121" r="1.2"/>
+      <circle cx="136" cy="124" r="1.2"/>
+      <circle cx="175" cy="121" r="1.2"/>
+      <circle cx="180" cy="124" r="1.2"/>
+    </g>
+  </g>
+</svg>

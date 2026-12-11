@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="woodSide" x1="110" y1="54" x2="224" y2="244" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b46752"/>
+      <stop offset=".55" stop-color="#995341"/>
+      <stop offset="1" stop-color="#7f4233"/>
+    </linearGradient>
+    <linearGradient id="woodFace" x1="108" y1="42" x2="216" y2="236" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ebb085"/>
+      <stop offset=".42" stop-color="#dc9372"/>
+      <stop offset=".85" stop-color="#c3735b"/>
+      <stop offset="1" stop-color="#b1644e"/>
+    </linearGradient>
+    <clipPath id="oneClip">
+      <path d="M156 44h16c10 0 18 8 18 18v132h22c10 0 18 8 18 18v4c0 10-8 18-18 18H112c-10 0-18-8-18-18v-4c0-10 8-18 18-18h24V96l-18 13c-8 6-19 4-25-4l-2-3c-6-8-4-19 4-25l43-30c5-2 11-3 18-3Z"/>
+    </clipPath>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="23" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <path d="M164 51h16c10 0 18 8 18 18v132h22c10 0 18 8 18 18v4c0 10-8 18-18 18H120c-10 0-18-8-18-18v-4c0-10 8-18 18-18h24V103l-18 13c-8 6-19 4-25-4l-2-3c-6-8-4-19 4-25l43-30c5-2 11-3 18-3Z" fill="url(#woodSide)"/>
+    <path d="M156 44h16c10 0 18 8 18 18v132h22c10 0 18 8 18 18v4c0 10-8 18-18 18H112c-10 0-18-8-18-18v-4c0-10 8-18 18-18h24V96l-18 13c-8 6-19 4-25-4l-2-3c-6-8-4-19 4-25l43-30c5-2 11-3 18-3Z" fill="url(#woodFace)"/>
+    <g clip-path="url(#oneClip)" stroke="#a85b46" stroke-width="2.4" stroke-linecap="round" opacity=".26">
+      <path d="M148 44c-4 58 6 116-2 192"/>
+      <path d="M164 44c5 56-5 118 4 192"/>
+      <path d="M180 46c-4 64 4 126-3 190"/>
+      <path d="M98 208c44-5 88 5 130-2"/>
+      <path d="M98 222c42-4 86 4 130-1"/>
+    </g>
+    <path d="M104 86l39-28c5-3 11-5 19-5h8" stroke="#f7dcc2" stroke-width="5.5" stroke-linecap="round" opacity=".58"/>
+    <path d="M145 95v96" stroke="#f5d4b6" stroke-width="4.5" stroke-linecap="round" opacity=".38"/>
+    <path d="M107 204h31" stroke="#f6d8bc" stroke-width="4.5" stroke-linecap="round" opacity=".48"/>
+    <path d="M196 204h18" stroke="#f6d8bc" stroke-width="4.5" stroke-linecap="round" opacity=".4"/>
+  </g>
+</svg>

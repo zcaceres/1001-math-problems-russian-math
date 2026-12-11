@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="straw" cx=".38" cy=".25" r=".86">
+      <stop stop-color="#f5df94"/>
+      <stop offset=".52" stop-color="#e1bd64"/>
+      <stop offset="1" stop-color="#c49440"/>
+    </radialGradient>
+    <linearGradient id="brimShade" x1="50" y1="150" x2="270" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ecd081"/>
+      <stop offset=".5" stop-color="#d7ae55"/>
+      <stop offset="1" stop-color="#b98938"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="102" y1="138" x2="218" y2="162" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e09882"/>
+      <stop offset=".55" stop-color="#cf7d68"/>
+      <stop offset="1" stop-color="#b56452"/>
+    </linearGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="33" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Soft shadow underside of wide brim -->
+    <ellipse cx="160" cy="174" rx="112" ry="42" fill="#b48335" opacity=".55"/>
+    <!-- Classic gently wavy wide woven brim -->
+    <path d="M48 168c0-25 50-44 112-44s112 19 112 44c0 27-50 46-112 46S48 195 48 168Z" fill="url(#brimShade)"/>
+    <!-- Concentric woven straw texture lines on brim -->
+    <path d="M68 172c22 19 62 28 92 28s70-9 92-28m-168-8c20 15 52 22 76 22s56-7 76-22" stroke="#b38132" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 5" opacity=".48"/>
+    <path d="M62 162c18 14 48 22 98 22s80-8 98-22" stroke="#f9ecc0" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>
+    <!-- Rounded domed straw crown -->
+    <path d="M101 154c2-50 18-82 59-82s57 32 59 82c-20 14-98 14-118 0Z" fill="url(#straw)"/>
+    <!-- Woven horizontal straw texture on crown -->
+    <path d="M112 114c28 7 68 7 96 0m-91-18c24 6 62 6 86 0m-75-14c18 4 46 4 64 0" stroke="#b88738" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4" opacity=".45"/>
+    <!-- Terracotta ribbon tails tucked on the right -->
+    <path d="M210 152c16 8 28 22 34 38-9 2-17-1-24-6-4-11-10-20-16-26Z" fill="#bd6e5a"/>
+    <path d="M204 156c10 14 14 27 14 41-8 0-15-4-20-10 0-10-1-19-4-26Z" fill="#d98d76"/>
+    <!-- Terracotta ribbon band hugging crown base -->
+    <path d="M101 136c28 13 90 13 118 0l2 19c-30 14-92 14-122 0Z" fill="url(#ribbon)"/>
+    <!-- Little ribbon knot accent -->
+    <ellipse cx="209" cy="153" rx="8.5" ry="6.5" transform="rotate(-12 209 153)" fill="#e39d87"/>
+    <!-- Soft highlight on ribbon & crown -->
+    <path d="M114 146c22 7 50 9 76 6" stroke="#f0c1b0" stroke-width="2.6" stroke-linecap="round" opacity=".45"/>
+    <path d="M123 92c10-10 24-14 39-14" stroke="#fbf0c4" stroke-width="5.5" stroke-linecap="round" opacity=".48"/>
+  </g>
+</svg>

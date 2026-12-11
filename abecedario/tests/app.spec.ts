@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { getCollection } from '../src/explore/nouns'
+import { getCollection, primaryExampleWord } from '../src/explore/nouns'
 
 async function openMenu(page: Page) {
   await page.getByRole('button', { name: 'Menú de actividades' }).click()
@@ -73,10 +73,10 @@ test('plays separate human letter and word recordings on deliberate taps', async
 })
 
 test('navigates both ways and changes the letter collection', async ({ page }) => {
-  await page.getByRole('button', { name: 'Letra siguiente' }).click()
+  await page.getByRole('button', { name: 'Página siguiente' }).click()
   await expect(page.getByRole('button', { name: 'Escuchar la letra e', exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Letra anterior' }).click()
-  await page.getByRole('button', { name: 'Letra anterior' }).click()
+  await page.getByRole('button', { name: 'Página anterior' }).click()
+  await page.getByRole('button', { name: 'Página anterior' }).click()
   await expect(page.getByRole('img', { name: 'uvas', exact: true })).toBeVisible()
   await page.evaluate(() => sessionStorage.removeItem('last-audio'))
   await selectMenuOption(page, 'Primeras consonantes')
@@ -103,7 +103,7 @@ test('mute stops audio and an explicit listen action restores it', async ({ page
   await openMenu(page)
   await expect(page.getByRole('button', { name: 'Activar sonido' })).toBeVisible()
   await page.getByRole('button', { name: 'Cerrar menú' }).click()
-  await page.getByRole('button', { name: 'Letra siguiente' }).click()
+  await page.getByRole('button', { name: 'Página siguiente' }).click()
   expect(await page.evaluate(() => sessionStorage.getItem('last-audio'))).toBeNull()
   await page.getByRole('button', { name: 'Escuchar la letra e', exact: true }).click()
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/e.mp3')
@@ -127,7 +127,7 @@ test('listening activity autoplays, allows immediate taps, gentle retry, post-ma
   await page.getByRole('button', { name: `Elegir ${target}`, exact: true }).click()
   await expect(page.locator('.found-check')).toBeVisible()
   await expect(page.locator('.listen-content [aria-live]')).toHaveText('¡La encontraste!')
-  const targetWord = getCollection('vowels').cards.find((item) => item.symbol === target)!.wordClip
+  const targetWord = primaryExampleWord(getCollection('vowels').cards.find((item) => item.symbol === target)!).wordClip
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain(`/audio/${targetWord}.mp3`)
   // Post-match: tapping matched card replays its word (D34); distractor is settled/disabled
   await expect(wrong).toHaveAttribute('aria-disabled', 'true')
@@ -191,7 +191,7 @@ test('shows a retryable message when audio cannot load', async ({ page }) => {
   await page.getByRole('button', { name: 'Escuchar la letra a', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('No pudimos reproducir')
   await page.unroute('**/audio/a.mp3')
-  await page.getByRole('button', { name: 'Letra siguiente' }).click()
+  await page.getByRole('button', { name: 'Página siguiente' }).click()
   await expect(page.locator('.hero-letter')).toHaveText('e')
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain('/audio/e.mp3')
   await expect(page.getByRole('status')).not.toContainText('No pudimos')
@@ -204,18 +204,20 @@ test('all nine human-recorded pairs load and play without runtime errors', async
     const collection = getCollection(collectionId)
     await selectMenuOption(page, collection.label)
     for (const card of collection.cards) {
-      await expect(page.locator('.hero-letter')).toHaveText(card.symbol)
-      await expect(page.locator('.hero-illustration')).toBeVisible()
-      await expect.poll(() => page.locator('.hero-illustration').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
-      for (const [label, audio] of [
-        [`Escuchar la letra ${card.symbol}`, card.phonemeClip],
-        [`Escuchar la palabra ${card.word}`, card.wordClip],
-      ]) {
-        await page.evaluate(() => sessionStorage.removeItem('last-audio'))
-        await page.getByRole('button', { name: label, exact: true }).click()
-        await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain(`/audio/${audio}.mp3`)
+      for (const example of card.examples) {
+        await expect(page.locator('.hero-letter')).toHaveText(card.symbol)
+        await expect(page.locator('.hero-illustration')).toBeVisible()
+        await expect.poll(() => page.locator('.hero-illustration').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
+        for (const [label, audio] of [
+          [`Escuchar la letra ${card.symbol}`, card.phonemeClip],
+          [`Escuchar la palabra ${example.word}`, example.wordClip],
+        ]) {
+          await page.evaluate(() => sessionStorage.removeItem('last-audio'))
+          await page.getByRole('button', { name: label, exact: true }).click()
+          await expect.poll(() => page.evaluate(() => sessionStorage.getItem('last-audio'))).toContain(`/audio/${audio}.mp3`)
+        }
+        await page.getByRole('button', { name: 'Página siguiente' }).click()
       }
-      await page.getByRole('button', { name: 'Letra siguiente' }).click()
     }
   }
   expect(errors).toEqual([])
@@ -248,7 +250,7 @@ test('exploration, listening, popover and family settings pass automated accessi
     const count = collection === 'Las vocales' ? 5 : 4
     for (let index = 0; index < count; index++) {
       await check()
-      await page.getByRole('button', { name: 'Letra siguiente' }).click()
+      await page.getByRole('button', { name: 'Página siguiente' }).click()
     }
   }
   await openMenu(page)
@@ -282,7 +284,7 @@ test('both activities fit the viewport without scrolling in either orientation',
 })
 
 test('popover dismisses by outside tap, Escape and close, preserving the current letter', async ({ page, browserName }) => {
-  await page.getByRole('button', { name: 'Letra siguiente' }).click()
+  await page.getByRole('button', { name: 'Página siguiente' }).click()
   await openMenu(page)
   await page.mouse.click(4, 100)
   await expect(page.getByRole('dialog', { name: 'El abecedario de Penélope', exact: true })).not.toBeVisible()

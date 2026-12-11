@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="skin" cx=".4" cy=".3" r=".85">
+      <stop stop-color="#f2d6ba"/>
+      <stop offset=".6" stop-color="#e3bc97"/>
+      <stop offset="1" stop-color="#cb9f7a"/>
+    </radialGradient>
+    <radialGradient id="hair" cx=".38" cy=".25" r=".88">
+      <stop stop-color="#765640"/>
+      <stop offset=".55" stop-color="#5c412f"/>
+      <stop offset="1" stop-color="#453022"/>
+    </radialGradient>
+    <linearGradient id="tail" x1="116" y1="154" x2="246" y2="238" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#aec2b3"/>
+      <stop offset=".5" stop-color="#87a29e"/>
+      <stop offset="1" stop-color="#688488"/>
+    </linearGradient>
+    <linearGradient id="fluke" x1="210" y1="176" x2="256" y2="228" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b8c9bc"/>
+      <stop offset="1" stop-color="#7f969e"/>
+    </linearGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="37" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Dark wavy hair flowing behind shoulders -->
+    <path d="M100 84c-12 22-22 46-12 68 8 16 26 18 36 8 14 14 48 14 62-4 14-18 8-48-2-68-12-26-30-42-50-42-18 0-26 16-34 38Z" fill="url(#hair)"/>
+    <!-- Shimmering fanned fish tail fluke -->
+    <path d="M214 198c10-18 26-26 42-22-4 15-12 26-24 31 12 7 18 19 16 32-16-2-30-14-36-30Z" fill="url(#fluke)"/>
+    <path d="M222 198c8-7 17-12 26-14m-25 18c8 4 15 11 19 20" stroke="#5f7b7f" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+    <!-- Curving sage-slate mermaid tail -->
+    <path d="M116 156c-10 34 8 76 52 80 28 3 48-10 56-30-6-8-14-10-20-6-10 12-24 16-36 10-16-8-14-28-8-52Z" fill="url(#tail)"/>
+    <!-- Gentle scalloped shimmer scales on tail -->
+    <path d="M126 176c5 4 12 4 17 0m-14 16c5 4 12 4 17 0m10 14c5 4 12 4 17 0m18 4c5 4 12 4 17 0m-36-22c5 4 12 4 17 0" stroke="#e4efe9" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    <!-- Soft scalloped waist fin trim -->
+    <path d="M113 158c8-7 17-7 25 0 8-7 17-7 25 0-8 7-17 7-25 1-8 6-17 6-25-1Z" fill="#b9cabd"/>
+    <!-- Warm torso & friendly arms -->
+    <path d="M120 122h36l4 36c-12 4-32 4-44 0Z" fill="url(#skin)"/>
+    <path d="M122 128c-16 8-28 20-34 32-3 6 4 11 9 6 8-8 16-16 26-21Z" fill="url(#skin)"/>
+    <path d="M154 128c16 6 28 16 36 28 4 6-3 11-8 7-9-8-18-14-29-18Z" fill="url(#skin)"/>
+    <!-- Cozy dusty-rose seashell top -->
+    <circle cx="129" cy="140" r="10.5" fill="#d98d76"/>
+    <circle cx="147" cy="140" r="10.5" fill="#d98d76"/>
+    <path d="M124 138l5 4 5-4m8 0 5 4 5-4" stroke="#b96d59" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+    <!-- Neck -->
+    <rect x="131" y="109" width="14" height="16" rx="6" fill="#ddb590"/>
+    <!-- Friendly rounded head -->
+    <circle cx="138" cy="86" r="29" fill="url(#skin)"/>
+    <!-- Wavy dark hair bangs framing forehead -->
+    <path d="M108 86c0-22 14-36 33-36 17 0 28 13 28 32-12-9-26-14-42-12-10 1-16 8-19 16Z" fill="url(#hair)"/>
+    <path d="M122 57c11-4 23-4 32 1" stroke="#937055" stroke-width="2.8" stroke-linecap="round" opacity=".4"/>
+    <!-- Tiny dusty-rose starfish hair clip -->
+    <path d="m163 62 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#d98d76"/>
+    <!-- Rosy cheeks -->
+    <ellipse cx="120" cy="95" rx="6.5" ry="4" fill="#d98d76" opacity=".36"/>
+    <ellipse cx="156" cy="95" rx="6.5" ry="4" fill="#d98d76" opacity=".36"/>
+    <!-- Sweet eyes -->
+    <ellipse cx="127" cy="86" rx="3.8" ry="4.6" fill="#443a2d"/>
+    <ellipse cx="149" cy="86" rx="3.8" ry="4.6" fill="#443a2d"/>
+    <circle cx="128.2" cy="84.4" r="1.2" fill="#f9efda"/>
+    <circle cx="150.2" cy="84.4" r="1.2" fill="#f9efda"/>
+    <!-- Happy gentle smile -->
+    <path d="M131 99c4 5 10 5 14 0" stroke="#9e6d52" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

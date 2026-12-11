@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="frame" x1="88" y1="40" x2="232" y2="236" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#967050"/>
+      <stop offset=".55" stop-color="#7f5c41"/>
+      <stop offset="1" stop-color="#684a33"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="100" y1="52" x2="220" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#cca57f"/>
+      <stop offset=".5" stop-color="#b48a64"/>
+      <stop offset="1" stop-color="#936c4b"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="118" y1="80" x2="202" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ba916a"/>
+      <stop offset="1" stop-color="#9c7552"/>
+    </linearGradient>
+    <radialGradient id="brass" cx=".35" cy=".3" r=".75">
+      <stop stop-color="#f5df94"/>
+      <stop offset=".6" stop-color="#dab153"/>
+      <stop offset="1" stop-color="#b28231"/>
+    </radialGradient>
+    <linearGradient id="stone" x1="78" y1="228" x2="242" y2="246" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#cbc7bc"/>
+      <stop offset="1" stop-color="#a49e93"/>
+    </linearGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="27" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Arched outer wooden frame -->
+    <path d="M90 232V112c0-40 31-72 70-72s70 32 70 72v120Z" fill="url(#frame)"/>
+    <!-- Inner arched door leaf -->
+    <path d="M102 230V114c0-33 26-60 58-60s58 27 58 60v116Z" fill="url(#wood)"/>
+    <!-- Subtle vertical wood plank seams -->
+    <path d="M131 62v168m29-176v176m29-168v168" stroke="#855f40" stroke-width="1.4" opacity=".32"/>
+    <!-- Recessed arched upper panel -->
+    <path d="M120 140v-26c0-22 18-40 40-40s40 18 40 40v26Z" fill="url(#panel)" stroke="#7c593c" stroke-width="2.2"/>
+    <path d="M124 137v-23c0-20 16-36 36-36s36 16 36 36v23" stroke="#d8b590" stroke-width="1.6" opacity=".45"/>
+    <!-- Recessed lower rectangular panel -->
+    <rect x="120" y="160" width="80" height="52" rx="6" fill="url(#panel)" stroke="#7c593c" stroke-width="2.2"/>
+    <path d="M125 208v-42c0-2 2-3 4-3h62" stroke="#d8b590" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+    <!-- Left wrought-iron/brown hinges -->
+    <rect x="98" y="114" width="16" height="8" rx="3" fill="#634834"/>
+    <rect x="98" y="186" width="16" height="8" rx="3" fill="#634834"/>
+    <!-- Brass backplate & doorknob -->
+    <rect x="196" y="140" width="13" height="28" rx="6.5" fill="#b98a39"/>
+    <circle cx="202.5" cy="151" r="8.5" fill="url(#brass)"/>
+    <circle cx="200" cy="148.5" r="2.2" fill="#fbf0c5" opacity=".85"/>
+    <circle cx="202.5" cy="162.5" r="1.8" fill="#634834"/>
+    <!-- Soft arch highlight on frame -->
+    <path d="M100 108c2-31 28-56 60-56" stroke="#c7a07a" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>
+    <!-- Tiny stone threshold -->
+    <rect x="78" y="228" width="164" height="16" rx="7" fill="url(#stone)"/>
+    <path d="M88 232h144" stroke="#e4e0d6" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+    <path d="M132 228v16m58-16v16" stroke="#8f897e" stroke-width="1.4" opacity=".35"/>
+  </g>
+</svg>

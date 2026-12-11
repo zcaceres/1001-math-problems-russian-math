@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="oakLight" x1="90" y1="45" x2="220" y2="235" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f0d598"/>
+      <stop offset=".55" stop-color="#dab163"/>
+      <stop offset="1" stop-color="#be8e44"/>
+    </linearGradient>
+    <linearGradient id="oakMid" x1="95" y1="50" x2="215" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e3be76"/>
+      <stop offset=".6" stop-color="#c99b52"/>
+      <stop offset="1" stop-color="#a87938"/>
+    </linearGradient>
+    <linearGradient id="oakDark" x1="100" y1="150" x2="230" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bd8d47"/>
+      <stop offset="1" stop-color="#966a30"/>
+    </linearGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="31" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Back right leg (behind seat) -->
+    <path d="M192 52c0-6 5-10 10-10s10 4 10 10l6 172c0 5-4 8-8 8s-8-3-8-8Z" fill="url(#oakDark)"/>
+    <!-- Back left upright post & leg -->
+    <path d="M98 48c0-6 5-10 11-10s10 4 10 10l-4 178c0 5-4 8-9 8s-8-3-8-8Z" fill="url(#oakMid)"/>
+    <!-- Rounded horizontal backrest slats -->
+    <path d="M107 62c32-5 66-5 96-1v24c-30-4-64-4-96 1Z" fill="url(#oakLight)"/>
+    <path d="M107 98c32-4 66-4 96-1v22c-30-3-64-3-96 1Z" fill="url(#oakLight)"/>
+    <path d="M112 67c28-4 58-4 86-1m-86 36c28-3 58-3 86-1" stroke="#f7e5b8" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    <!-- Lower side stretchers -->
+    <path d="M106 196l17 8m84-10l19 8" stroke="#a67838" stroke-width="9" stroke-linecap="round"/>
+    <!-- Back stretcher -->
+    <path d="M106 194h98" stroke="#9e7134" stroke-width="9" stroke-linecap="round"/>
+    <!-- Sturdy front legs -->
+    <path d="M114 164h17l-4 72c0 5-4 8-9 8s-8-3-8-8Z" fill="url(#oakMid)"/>
+    <path d="M214 164h17l4 72c0 5-4 8-9 8s-8-3-8-8Z" fill="url(#oakMid)"/>
+    <!-- Front horizontal stretcher -->
+    <path d="M122 204h101" stroke="url(#oakDark)" stroke-width="9" stroke-linecap="round"/>
+    <!-- Seat underside apron -->
+    <path d="M92 155c4-7 13-11 22-11h98c10 0 21 5 24 14l2 8c0 6-6 10-14 10H108c-10 0-17-4-17-10Z" fill="url(#oakDark)"/>
+    <!-- Thick rounded honey-oak seat top -->
+    <path d="M92 146c3-11 14-17 26-17h86c14 0 26 7 32 18 3 6-2 13-12 13H106c-11 0-17-6-14-14Z" fill="url(#oakLight)"/>
+    <!-- Gentle beveled edge highlight & subtle grain -->
+    <path d="M108 136h94m-96 16h118" stroke="#f8e8c1" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+    <path d="M124 143c22-2 46-2 68 0m-56 5c18-1 36-1 54 0" stroke="#c3944c" stroke-width="1.4" stroke-linecap="round" opacity=".35"/>
+    <!-- Soft rounded dowel joint dots -->
+    <g fill="#8c622b" opacity=".55">
+      <circle cx="109" cy="73" r="2.2"/><circle cx="202" cy="73" r="2.2"/>
+      <circle cx="109" cy="109" r="2.2"/><circle cx="202" cy="109" r="2.2"/>
+    </g>
+  </g>
+</svg>

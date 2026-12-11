@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="100" y1="110" x2="220" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f9f2e9"/>
+      <stop offset=".65" stop-color="#efe3d4"/>
+      <stop offset="1" stop-color="#dfd0be"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="90" y1="98" x2="230" y2="146" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e39d85"/>
+      <stop offset=".55" stop-color="#d2826c"/>
+      <stop offset="1" stop-color="#b46652"/>
+    </linearGradient>
+    <linearGradient id="door" x1="142" y1="168" x2="178" y2="226" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b8916d"/>
+      <stop offset="1" stop-color="#836044"/>
+    </linearGradient>
+    <radialGradient id="bell" cx=".38" cy=".3" r=".8">
+      <stop stop-color="#f3d783"/>
+      <stop offset=".6" stop-color="#dab153"/>
+      <stop offset="1" stop-color="#b88435"/>
+    </radialGradient>
+    <linearGradient id="meadow" x1="60" y1="224" x2="260" y2="244" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b3be8b"/>
+      <stop offset="1" stop-color="#7c9365"/>
+    </linearGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="18" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <ellipse cx="160" cy="232" rx="104" ry="15" fill="url(#meadow)"/>
+    <path d="M160 40v24m-9-15h18" stroke="#9e7a57" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M132 104V76c0-10 12-16 28-16s28 6 28 16v28h-56Z" fill="url(#wall)"/>
+    <path d="M126 78c10-12 22-18 34-18s24 6 34 18" stroke="#c97a64" stroke-width="7" stroke-linecap="round"/>
+    <path d="M146 104V83c0-8 6-14 14-14s14 6 14 14v21h-28Z" fill="#7f969e"/>
+    <path d="M160 71v6" stroke="#836044" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M151 94c1-11 4-16 9-16s8 5 9 16h-18Z" fill="url(#bell)"/>
+    <circle cx="160" cy="96" r="2.6" fill="#8f662b"/>
+    <rect x="86" y="138" width="148" height="90" rx="5" fill="url(#wall)"/>
+    <path d="M74 142 160 96l86 46c4 2 2 9-4 9H78c-6 0-8-7-4-9Z" fill="url(#roof)"/>
+    <path d="M92 135l68-36" stroke="#f4c7b3" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+    <g stroke="#a35845" stroke-width="1.6" stroke-linecap="round" opacity=".38">
+      <path d="M112 134h16m24 0h16m24 0h16"/>
+      <path d="M124 123h16m24 0h16"/>
+      <path d="M142 112h16m14 0h10"/>
+    </g>
+    <circle cx="160" cy="144" r="14" fill="#f3d783" stroke="#d9c6b2" stroke-width="3"/>
+    <path d="M160 131v26m-13-13h26" stroke="#b59d84" stroke-width="1.8" opacity=".65"/>
+    <path d="M104 196v-18c0-7 5-12 12-12s12 5 12 12v18h-24Z" fill="#f3d783" stroke="#d8c6b2" stroke-width="2.5"/>
+    <path d="M192 196v-18c0-7 5-12 12-12s12 5 12 12v18h-24Z" fill="#f3d783" stroke="#d8c6b2" stroke-width="2.5"/>
+    <path d="M142 228v-38c0-10 8-18 18-18s18 8 18 18v38h-36Z" fill="url(#door)"/>
+    <path d="M139 228v-38c0-12 9-21 21-21s21 9 21 21v38" stroke="#d5c2ae" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M153 175v53m14-53v53" stroke="#6f5038" stroke-width="1.6" opacity=".45"/>
+    <circle cx="171" cy="204" r="2.5" fill="#e6c46d"/>
+    <path d="M134 228h52" stroke="#cfc0ae" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

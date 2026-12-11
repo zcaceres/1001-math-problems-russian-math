@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="dropMain" cx=".34" cy=".34" r=".78">
+      <stop stop-color="#e3ecec"/>
+      <stop offset=".42" stop-color="#b2c6c9"/>
+      <stop offset=".8" stop-color="#87a0a7"/>
+      <stop offset="1" stop-color="#6e8991"/>
+    </radialGradient>
+    <radialGradient id="dropSoft" cx=".34" cy=".32" r=".8">
+      <stop stop-color="#ebf2f1"/>
+      <stop offset=".48" stop-color="#bdd0d2"/>
+      <stop offset="1" stop-color="#859fa6"/>
+    </radialGradient>
+    <linearGradient id="ripple" x1="70" y1="224" x2="250" y2="236" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b2c0c2" stop-opacity=".2"/>
+      <stop offset=".5" stop-color="#7f969e" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#b2c0c2" stop-opacity=".2"/>
+    </linearGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="23" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Soft water ripple arcs below -->
+    <path d="M84 226c22 14 130 14 152 0" stroke="url(#ripple)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M114 239c16 8 76 8 92 0" stroke="url(#ripple)" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+    <!-- Main large droplet (right-center) -->
+    <path d="M188 48c3 28 52 72 52 114 0 31-24 54-52 54s-52-23-52-54c0-42 49-86 52-114Z" fill="url(#dropMain)"/>
+    <path d="M161 132c-10 17-12 37-3 52" stroke="#f4f8f7" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+    <circle cx="164" cy="194" r="4" fill="#f4f8f7" opacity=".55"/>
+    <path d="M180 204c18 2 35-7 44-22" stroke="#dbe7e8" stroke-width="4" stroke-linecap="round" opacity=".38"/>
+    <!-- Medium droplet (upper left) -->
+    <path d="M108 66c2 18 32 45 32 71 0 19-15 33-32 33s-32-14-32-33c0-26 30-53 32-71Z" fill="url(#dropSoft)"/>
+    <path d="M92 119c-6 10-7 22-1 31" stroke="#f7fbfa" stroke-width="5.5" stroke-linecap="round" opacity=".65"/>
+    <circle cx="96" cy="157" r="2.8" fill="#f7fbfa" opacity=".55"/>
+    <!-- Small droplet (lower left) -->
+    <path d="M118 175c1 10 18 24 18 38 0 10-8 18-18 18s-18-8-18-18c0-14 17-28 18-38Z" fill="url(#dropSoft)"/>
+    <path d="M109 203c-3 6-3 12 0 17" stroke="#f7fbfa" stroke-width="3.5" stroke-linecap="round" opacity=".65"/>
+  </g>
+</svg>

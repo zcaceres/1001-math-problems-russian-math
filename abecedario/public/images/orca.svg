@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="orca" cx=".38" cy=".25" r=".88"><stop stop-color="#69777e"/><stop offset=".55" stop-color="#4d5a60"/><stop offset="1" stop-color="#3a454b"/></radialGradient>
+    <linearGradient id="cream" x1="64" y1="130" x2="215" y2="215" gradientUnits="userSpaceOnUse"><stop stop-color="#f7efe5"/><stop offset="1" stop-color="#e4d8ca"/></linearGradient>
+    <clipPath id="orcaClip"><path d="M52 146c3-36 39-63 92-62 56 1 101 34 114 82 5 18 2 29-7 34-15 8-34-11-56-20-26-10-58-4-91 4-31 7-54-11-52-38Z"/></clipPath>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="27" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <path d="M136 86c7-24 18-39 30-42 6-1 8 6 4 15-5 12-5 24-3 33Z" fill="url(#orca)"/>
+    <path d="M236 184c17-10 31-8 36 2 4 8-5 19-20 20 8 11 4 22-6 23-12 1-23-12-23-29Z" fill="url(#orca)"/>
+    <path d="M52 146c3-36 39-63 92-62 56 1 101 34 114 82 5 18 2 29-7 34-15 8-34-11-56-20-26-10-58-4-91 4-31 7-54-11-52-38Z" fill="url(#orca)"/>
+    <g clip-path="url(#orcaClip)">
+      <path d="M158 88c17 2 32 10 42 22-14 6-30 4-42-6-6-5-7-17 0-16Z" fill="#89989f" opacity=".45"/>
+      <path d="M56 165c24 8 54 6 82-5 14-6 25-21 38-18 12 3 15 19 3 29 14-5 33 0 46 13l-14 24-155-8Z" fill="url(#cream)"/>
+    </g>
+    <path d="M106 164c-11 19-9 41 6 47 14 5 26-11 26-34Z" fill="url(#orca)"/>
+    <ellipse cx="111" cy="127" rx="19" ry="9" transform="rotate(-14 111 127)" fill="url(#cream)"/>
+    <circle cx="84" cy="144" r="4.2" fill="#2c3235"/><circle cx="85.2" cy="142.6" r="1.3" fill="#f9efda"/>
+    <path d="M56 161c14 5 28 4 41-2" stroke="#4c5960" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M84 103c32-12 69-12 103 1" stroke="#9aa8ae" stroke-width="4.5" stroke-linecap="round" opacity=".35"/>
+    <g fill="#b2c0c2" opacity=".55">
+      <circle cx="256" cy="156" r="4.5"/>
+      <circle cx="268" cy="166" r="3"/>
+      <circle cx="52" cy="189" r="3.5"/>
+    </g>
+  </g>
+</svg>

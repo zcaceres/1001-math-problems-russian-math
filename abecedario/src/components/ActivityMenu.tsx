@@ -2,6 +2,7 @@ import { useRef, useState, type RefObject } from 'react'
 import {
   COLLECTION_IDS,
   getCollection,
+  primaryExampleWord,
   type Collection,
   type CollectionId,
   type LetterCase,
@@ -114,7 +115,7 @@ export function ActivityMenu({
             {collection.cards.map((card, cardIndex) => (
               <button
                 key={card.id}
-                aria-label={`Explorar ${displayedSymbol(card, letterCase)}, ${card.word}`}
+                aria-label={`Explorar ${displayedSymbol(card, letterCase)}, ${primaryExampleWord(card).word}`}
                 aria-pressed={activity === 'explore' && cardIndex === index}
                 onClick={() => select(() => onSelectCard(cardIndex))}
               >{displayedSymbol(card, letterCase)}</button>

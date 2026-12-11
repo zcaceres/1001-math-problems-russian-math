@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="crustDome" cx=".38" cy=".34" r=".78">
+      <stop stop-color="#f7dfa3"/>
+      <stop offset=".48" stop-color="#e2b061"/>
+      <stop offset=".85" stop-color="#c68a3f"/>
+      <stop offset="1" stop-color="#a86d2e"/>
+    </radialGradient>
+    <linearGradient id="repulgue" x1="65" y1="80" x2="255" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#efd08b"/>
+      <stop offset=".5" stop-color="#d89d4e"/>
+      <stop offset="1" stop-color="#b47733"/>
+    </linearGradient>
+    <radialGradient id="toastedBlush" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#c87b46" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#c87b46" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="37" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-7 160 150)" filter="url(#paper)">
+    <!-- Soft warm shadow beneath empanada -->
+    <ellipse cx="160" cy="212" rx="94" ry="12" fill="#c4b29c" opacity=".32"/>
+    <!-- Classic scalloped braided repulgue outer edge -->
+    <path d="M54 184c-8-14 0-30 14-35-3-16 8-30 24-31 2-16 16-27 32-24 6-14 23-20 36-13 13-7 30-1 36 13 16-3 30 8 32 24 16 1 27 15 24 31 14 5 22 21 14 35-6 11-19 16-34 19-34 6-110 6-144 0-15-3-28-8-34-19Z" fill="url(#repulgue)"/>
+    <!-- Plump golden crescent pastry body -->
+    <path d="M68 186c4-47 42-84 92-84s88 37 92 84c1 12-10 20-26 22-40 6-92 6-132 0-16-2-27-10-26-22Z" fill="url(#crustDome)"/>
+    <!-- Warm golden toasted blush on top of dome -->
+    <ellipse cx="158" cy="146" rx="64" ry="34" fill="url(#toastedBlush)"/>
+    <!-- Soft flaky highlight arc on crust -->
+    <path d="M104 134c18-16 44-23 70-20" stroke="#fff6d6" stroke-width="6.5" stroke-linecap="round" opacity=".52"/>
+    <!-- Individual braided repulgue crimp lines curving around the rim -->
+    <g stroke="#9d6428" stroke-width="2.4" stroke-linecap="round" opacity=".55">
+      <path d="M67 168l-11-4"/>
+      <path d="M74 148l-10-7"/>
+      <path d="M87 130l-8-9"/>
+      <path d="M106 115l-5-11"/>
+      <path d="M129 105l-2-12"/>
+      <path d="M156 101l1-12"/>
+      <path d="M183 104l4-12"/>
+      <path d="M208 113l7-10"/>
+      <path d="M228 128l9-8"/>
+      <path d="M243 147l11-5"/>
+      <path d="M251 167l12-2"/>
+    </g>
+    <!-- Soft cream highlights along repulgue scallops -->
+    <g stroke="#faecc4" stroke-width="2.2" stroke-linecap="round" opacity=".55">
+      <path d="M78 134c3-5 7-8 12-10"/>
+      <path d="M111 107c5-3 10-5 15-5"/>
+      <path d="M150 96c6-1 12-1 18 0"/>
+      <path d="M192 103c5 2 10 4 14 7"/>
+    </g>
+    <!-- Cute traditional steam fork-prick dots -->
+    <g fill="#9e652a" opacity=".55">
+      <circle cx="150" cy="156" r="2.4"/>
+      <circle cx="160" cy="154" r="2.4"/>
+      <circle cx="170" cy="156" r="2.4"/>
+    </g>
+    <!-- Subtle baked crust underside contour -->
+    <path d="M90 198c44 5 96 5 140 0" stroke="#9d6428" stroke-width="2.4" stroke-linecap="round" opacity=".32"/>
+  </g>
+</svg>

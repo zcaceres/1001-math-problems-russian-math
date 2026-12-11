@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="fuselage" cx=".35" cy=".25" r=".85">
+      <stop stop-color="#f7f0e6"/>
+      <stop offset=".6" stop-color="#e8dccb"/>
+      <stop offset="1" stop-color="#d2c3b0"/>
+    </radialGradient>
+    <linearGradient id="wingBlue" x1="80" y1="80" x2="230" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c2cfd0"/>
+      <stop offset=".55" stop-color="#98aeb2"/>
+      <stop offset="1" stop-color="#768f97"/>
+    </linearGradient>
+    <linearGradient id="terracotta" x1="70" y1="120" x2="265" y2="155" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e2a089"/>
+      <stop offset=".55" stop-color="#d98d76"/>
+      <stop offset="1" stop-color="#bd6e5a"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="150" y1="86" x2="185" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ecf2f0"/>
+      <stop offset="1" stop-color="#9db4b8"/>
+    </linearGradient>
+    <radialGradient id="propWood" cx=".4" cy=".3" r=".8">
+      <stop stop-color="#c9a581"/>
+      <stop offset="1" stop-color="#836044"/>
+    </radialGradient>
+    <clipPath id="bodyClip">
+      <path d="M72 141c6-20 44-34 106-34 54 0 80 12 85 31 4 15-16 32-66 36-54 4-112-4-122-17-4-5-5-11-3-16Z"/>
+    </clipPath>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="21" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-11 160 144)" filter="url(#paper)">
+    <!-- Back wing -->
+    <path d="M138 112c-16-26-4-44 26-44 26 0 43 16 42 42Z" fill="#89a0a6"/>
+    <!-- Tail fin -->
+    <path d="M64 137c-8-26-4-48 12-52 14-3 24 14 29 44Z" fill="url(#wingBlue)"/>
+    <path d="M68 106c5-12 13-16 20-12l4 15c-9-3-17-1-24-3Z" fill="url(#terracotta)" opacity=".9"/>
+    <!-- Tail horizontal stabilizer -->
+    <ellipse cx="78" cy="144" rx="22" ry="8" fill="#7f969e"/>
+    <!-- Landing gear struts & wheel -->
+    <path d="M168 171l-10 30m26-29l12 28" stroke="#836044" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="157" cy="204" r="13" fill="#6f543d"/>
+    <circle cx="157" cy="204" r="6" fill="#e8dccb"/>
+    <circle cx="198" cy="202" r="11" fill="#7d6048"/>
+    <circle cx="198" cy="202" r="5" fill="#e8dccb"/>
+    <!-- Fuselage -->
+    <path d="M72 141c6-20 44-34 106-34 54 0 80 12 85 31 4 15-16 32-66 36-54 4-112-4-122-17-4-5-5-11-3-16Z" fill="url(#fuselage)"/>
+    <!-- Terracotta stripe & nose -->
+    <g clip-path="url(#bodyClip)">
+      <path d="M68 145c52 4 124 2 198-7v15c-74 9-148 9-198 1Z" fill="url(#terracotta)"/>
+      <path d="M236 104h34v72h-32c-10-20-10-48-2-72Z" fill="url(#wingBlue)"/>
+    </g>
+    <!-- Cockpit canopy -->
+    <path d="M144 109c6-22 28-27 48-20 12 4 19 12 21 21-24 2-46 2-69-1Z" fill="url(#glass)" stroke="#889fa4" stroke-width="1.5"/>
+    <path d="M155 103c7-11 20-14 33-10" stroke="#f7f0e6" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+    <path d="M178 88l-4 21" stroke="#889fa4" stroke-width="2" stroke-linecap="round"/>
+    <!-- Front rounded wing -->
+    <path d="M144 152c24-6 58-5 74 4 11 6 5 18-16 27-26 11-62 12-78 3-11-6-4-28 20-34Z" fill="url(#wingBlue)"/>
+    <path d="M148 160c18-4 44-4 58 2" stroke="#dce5e6" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+    <!-- Subtle fuselage highlight -->
+    <path d="M104 123c32-8 76-10 116-5" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+    <!-- Porthole windows -->
+    <circle cx="127" cy="133" r="6" fill="url(#glass)" stroke="#8e9ea1" stroke-width="1.5"/>
+    <circle cx="145" cy="132" r="6" fill="url(#glass)" stroke="#8e9ea1" stroke-width="1.5"/>
+    <!-- Nose spinner -->
+    <path d="M259 125c14 2 22 8 22 15s-8 13-22 15c3-10 3-20 0-30Z" fill="url(#terracotta)"/>
+    <!-- Propeller blades -->
+    <ellipse cx="268" cy="109" rx="6" ry="22" transform="rotate(6 268 109)" fill="url(#propWood)"/>
+    <ellipse cx="266" cy="170" rx="6" ry="22" transform="rotate(-6 266 170)" fill="url(#propWood)"/>
+    <circle cx="270" cy="140" r="6.5" fill="#f3d783" stroke="#c4903b" stroke-width="1.5"/>
+    <!-- Soft motion swoosh -->
+    <path d="M286 114c6 15 6 37-1 52" stroke="#b2c0c2" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+  </g>
+</svg>

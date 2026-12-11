@@ -14,6 +14,7 @@ import {
   stopAudioCommand,
   switchCollectionCommand,
   toggleMuteCommand,
+  wordPositionCommand,
 } from './explore.ts'
 import {
   closeFamilySettingsCommand,
@@ -54,6 +55,7 @@ export const commands: Readonly<Record<string, Command>> = {
   'displayed-symbol': displayedSymbolCommand,
   'displayed-word': displayedWordCommand,
   'card-position': cardPositionCommand,
+  'word-position': wordPositionCommand,
   'playback-status': playbackStatusCommand,
   'card-status': cardStatusCommand,
   'open-family-settings': openFamilySettingsCommand,

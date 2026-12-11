@@ -203,6 +203,7 @@ svg { flex-shrink: 0; }
   border-radius: 32px;
   background: transparent;
 }
+.picture-panel { animation: enter 200ms ease-out; }
 
 .hero-letter {
   font: 500 min(48vmin, 460px, 56dvh)/1 "Quicksand", sans-serif;
@@ -266,9 +267,13 @@ svg { flex-shrink: 0; }
   background: #ebeee1;
 }
 .arrow-button:hover { background: #e1e8d3; }
+.position-indicators { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .letter-position { display: flex; justify-content: center; align-items: center; gap: 12px; }
 .letter-position > span { width: 6px; height: 6px; border-radius: 8px; background: #d5dbc7; }
 .letter-position > .current { width: 20px; background: #879874; }
+.word-position { display: flex; justify-content: center; align-items: center; gap: 6px; }
+.word-position > span { width: 4px; height: 4px; border-radius: 4px; background: #dfe3d2; }
+.word-position > .current { width: 12px; background: color-mix(in srgb, var(--letter-color) 60%, #879874); }
 
 .audio-error {
   position: absolute;

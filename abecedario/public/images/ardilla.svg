@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="fur" cx=".38" cy=".28" r=".82">
+      <stop stop-color="#d59c73"/>
+      <stop offset=".55" stop-color="#b87c54"/>
+      <stop offset="1" stop-color="#8b5a3c"/>
+    </radialGradient>
+    <radialGradient id="tailFur" cx=".3" cy=".25" r=".85">
+      <stop stop-color="#dda67d"/>
+      <stop offset=".5" stop-color="#be8058"/>
+      <stop offset="1" stop-color="#915f40"/>
+    </radialGradient>
+    <radialGradient id="belly" cx=".4" cy=".35" r=".8">
+      <stop stop-color="#f7efe3"/>
+      <stop offset="1" stop-color="#e3d3bc"/>
+    </radialGradient>
+    <radialGradient id="acornNut" cx=".35" cy=".3" r=".75">
+      <stop stop-color="#dfb578"/>
+      <stop offset=".6" stop-color="#b9864c"/>
+      <stop offset="1" stop-color="#8b5f35"/>
+    </radialGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="26" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Big plush curled fluffy tail -->
+    <path d="M140 208c-48 8-88-22-88-68 0-47 33-86 73-86 24 0 42 18 39 41-3 19-18 33-37 34-14 1-23 14-20 30 3 17 17 27 36 27Z" fill="url(#tailFur)"/>
+    <!-- Fluffy tail highlight & soft curl crease -->
+    <path d="M66 136c1-30 19-57 44-66" stroke="#f2cca8" stroke-width="6" stroke-linecap="round" opacity=".48"/>
+    <path d="M126 95c9 1 15-7 13-15-2-7-10-11-18-8" stroke="#855538" stroke-width="2.4" stroke-linecap="round" opacity=".4"/>
+    <path d="M74 166c8 16 24 27 44 29" stroke="#855538" stroke-width="2.5" stroke-linecap="round" opacity=".3"/>
+    <!-- Back ear -->
+    <path d="M180 86c-3-16 5-27 14-24 8 2 11 14 8 26Z" fill="#9c6746"/>
+    <!-- Seated squirrel body -->
+    <path d="M130 198c-6-36 10-72 40-82 26-9 48 10 51 42 3 32-12 58-42 62-25 4-45-3-49-22Z" fill="url(#fur)"/>
+    <!-- Soft cream tummy -->
+    <path d="M182 134c18 10 28 32 23 58-3 14-14 24-27 25-12-16-12-56 4-83Z" fill="url(#belly)"/>
+    <!-- Hind foot -->
+    <path d="M168 214c16-4 37-2 45 6 4 4 1 10-8 10h-42c-9 0-12-12 5-16Z" fill="#a26d4a"/>
+    <!-- Rounded head -->
+    <path d="M162 102c5-20 26-31 47-26 20 4 36 19 37 35 1 13-11 23-29 25-19 2-40-4-49-14-6-6-8-13-6-20Z" fill="url(#fur)"/>
+    <!-- Front ear with cute little tuft -->
+    <path d="M170 88c-6-18 1-32 12-30 10 2 16 17 13 32Z" fill="url(#fur)"/>
+    <path d="M175 84c-3-10 1-18 7-17 5 1 8 9 6 17Z" fill="#e5c5ae" opacity=".7"/>
+    <!-- Cheek & snout highlight -->
+    <ellipse cx="222" cy="121" rx="11" ry="7" fill="#eccdb5" opacity=".45"/>
+    <!-- Eye -->
+    <ellipse cx="212" cy="105" rx="5.2" ry="6" fill="#443a2d"/>
+    <circle cx="213.8" cy="103" r="1.8" fill="#fff7e8"/>
+    <!-- Cute dark nose & gentle smile -->
+    <ellipse cx="244" cy="112" rx="4.2" ry="3.2" fill="#443a2d"/>
+    <path d="M234 121c4 3 9 2 11-1" stroke="#5d4230" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Little acorn held in paws -->
+    <g transform="rotate(14 236 164)">
+      <path d="M225 157c0 16 8 24 14 25 6-1 14-9 14-25Z" fill="url(#acornNut)"/>
+      <path d="M221 157c2-9 10-13 18-13s16 4 18 13c-11 3-25 3-36 0Z" fill="#7c563a"/>
+      <path d="M239 144c1-5 3-8 6-9" stroke="#6d4b32" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M230 163c0 6 2 11 5 14" stroke="#f5dfbe" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+    </g>
+    <!-- Front paws hugging acorn -->
+    <path d="M196 149c13 2 24 7 31 14 3 3 1 9-4 9-9 0-21-4-32-11Z" fill="#b47851"/>
+    <path d="M193 158c12 4 23 10 30 15 3 3 0 8-5 8-10-1-22-6-30-13Z" fill="#c68961"/>
+  </g>
+</svg>

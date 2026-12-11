@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="abdomen" cx=".36" cy=".3" r=".82">
+      <stop stop-color="#c69f7b"/>
+      <stop offset=".55" stop-color="#9e7655"/>
+      <stop offset="1" stop-color="#75543a"/>
+    </radialGradient>
+    <radialGradient id="head" cx=".35" cy=".3" r=".8">
+      <stop stop-color="#b9906d"/>
+      <stop offset=".6" stop-color="#8d684a"/>
+      <stop offset="1" stop-color="#6b4d36"/>
+    </radialGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="24" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Delicate silk thread -->
+    <path d="M160 18v72" stroke="#b2c0c2" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+    <circle cx="160" cy="46" r="2.2" fill="#d9e3e4" opacity=".8"/>
+    <!-- 8 friendly curved legs (4 left, 4 right) -->
+    <g stroke="#7d5c41" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left legs -->
+      <path d="M122 132c-22-26-44-28-56-8"/>
+      <path d="M116 146c-28-14-50-4-58 20"/>
+      <path d="M118 162c-26 2-46 18-48 42"/>
+      <path d="M127 176c-18 14-30 30-26 52"/>
+      <!-- Right legs -->
+      <path d="M198 132c22-26 44-28 56-8"/>
+      <path d="M204 146c28-14 50-4 58 20"/>
+      <path d="M202 162c26 2 46 18 48 42"/>
+      <path d="M193 176c18 14 30 30 26 52"/>
+    </g>
+    <!-- Soft highlight on top leg bends -->
+    <g stroke="#c69f7b" stroke-width="2" stroke-linecap="round" opacity=".5">
+      <path d="M110 120c-12-10-24-11-32-3"/>
+      <path d="M210 120c12-10 24-11 32-3"/>
+    </g>
+    <!-- Round plump abdomen -->
+    <ellipse cx="160" cy="134" rx="48" ry="44" fill="url(#abdomen)"/>
+    <!-- Subtle warm storybook stripes on abdomen -->
+    <path d="M125 117c22-10 48-10 70 0" stroke="#e4cbb0" stroke-width="4.5" stroke-linecap="round" opacity=".32"/>
+    <path d="M120 133c26-8 54-8 80 0" stroke="#e4cbb0" stroke-width="4" stroke-linecap="round" opacity=".25"/>
+    <path d="M135 103c14-7 36-7 50 0" stroke="#f4e9df" stroke-width="5" stroke-linecap="round" opacity=".3"/>
+    <!-- Cute rounded head -->
+    <ellipse cx="160" cy="184" rx="34" ry="29" fill="url(#head)"/>
+    <!-- Soft rosy cheeks -->
+    <ellipse cx="137" cy="191" rx="6.5" ry="4" fill="#d98d76" opacity=".45"/>
+    <ellipse cx="183" cy="191" rx="6.5" ry="4" fill="#d98d76" opacity=".45"/>
+    <!-- Big gentle storybook eyes -->
+    <circle cx="146" cy="182" r="9.5" fill="#f4e9df"/>
+    <circle cx="174" cy="182" r="9.5" fill="#f4e9df"/>
+    <circle cx="147.5" cy="182.5" r="6" fill="#443a2d"/>
+    <circle cx="172.5" cy="182.5" r="6" fill="#443a2d"/>
+    <circle cx="149.5" cy="180" r="2.2" fill="#fff7e8"/>
+    <circle cx="174.5" cy="180" r="2.2" fill="#fff7e8"/>
+    <!-- Two tiny extra friendly spider eyes above -->
+    <circle cx="136" cy="171" r="2.6" fill="#443a2d"/>
+    <circle cx="184" cy="171" r="2.6" fill="#443a2d"/>
+    <!-- Sweet little smile -->
+    <path d="M153 197c4 4 10 4 14 0" stroke="#443a2d" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <radialGradient id="iron" cx=".38" cy=".34" r=".82">
+      <stop stop-color="#69757b"/>
+      <stop offset=".55" stop-color="#4e585d"/>
+      <stop offset="1" stop-color="#3c4449"/>
+    </radialGradient>
+    <radialGradient id="ironBase" cx=".45" cy=".45" r=".75">
+      <stop stop-color="#556066"/>
+      <stop offset="1" stop-color="#3d454a"/>
+    </radialGradient>
+    <linearGradient id="woodHandle" x1="196" y1="126" x2="270" y2="74" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#cfa77d"/>
+      <stop offset=".55" stop-color="#b4885f"/>
+      <stop offset="1" stop-color="#8b6343"/>
+    </linearGradient>
+    <radialGradient id="eggWhite" cx=".42" cy=".36" r=".78">
+      <stop stop-color="#fbf6ec"/>
+      <stop offset=".75" stop-color="#f1e7d5"/>
+      <stop offset="1" stop-color="#e3d3b6"/>
+    </radialGradient>
+    <radialGradient id="yolk" cx=".36" cy=".32" r=".78">
+      <stop stop-color="#f7e296"/>
+      <stop offset=".55" stop-color="#e6b94e"/>
+      <stop offset="1" stop-color="#c98f32"/>
+    </radialGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="38" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- Soft steam wisps rising gently from fried egg -->
+    <path d="M118 96c-5-9-5-17 2-24 6-6 6-13 0-19m34 38c-5-10-5-18 2-26 6-6 6-13 0-19" stroke="#c8c0b4" stroke-width="3.6" stroke-linecap="round" opacity=".58"/>
+    <!-- Cast-iron handle collar & warm wooden handle -->
+    <path d="M192 128 212 114l9 13-20 14Z" fill="#464f54"/>
+    <path d="M204 118 256 76c7-5 16-3 18 4 2 6 0 12-5 16l-52 38Z" fill="url(#woodHandle)"/>
+    <path d="M214 118 258 84" stroke="#e8c8a2" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>
+    <!-- Brass hanging eyelet ring at tip -->
+    <circle cx="261" cy="86" r="4.5" fill="#464f54" stroke="#dab153" stroke-width="2.2"/>
+    <!-- Outer depth of cast-iron skillet -->
+    <ellipse cx="136" cy="176" rx="84" ry="60" fill="#3a4247"/>
+    <!-- Little cast-iron pour spouts on sides -->
+    <ellipse cx="54" cy="164" rx="10" ry="12" fill="#495358"/>
+    <ellipse cx="144" cy="226" rx="14" ry="8" fill="#434c51"/>
+    <!-- Cast-iron skillet top rim -->
+    <ellipse cx="136" cy="162" rx="86" ry="62" fill="url(#iron)"/>
+    <!-- Inner recessed cooking surface -->
+    <ellipse cx="136" cy="164" rx="74" ry="51" fill="url(#ironBase)"/>
+    <!-- Rim metallic highlight arc -->
+    <path d="M68 134c18-20 52-31 86-28" stroke="#8a979e" stroke-width="3.2" stroke-linecap="round" opacity=".55"/>
+    <!-- Organic cozy fried egg white sizzling inside -->
+    <path d="M84 166c-6-18 10-36 34-40 24-4 46-6 62 8 14 12 14 34-4 46-18 12-40 16-62 12-20-3-26-12-30-26Z" fill="url(#eggWhite)" stroke="#d9b67a" stroke-width="2"/>
+    <!-- Sunny golden fried egg yolk -->
+    <ellipse cx="139" cy="158" rx="25" ry="21" fill="url(#yolk)"/>
+    <!-- Glossy catchlight arc on yolk -->
+    <path d="M126 150c4-5 11-8 18-7" stroke="#fbf3d4" stroke-width="4" stroke-linecap="round" opacity=".78"/>
+    <circle cx="122" cy="157" r="2.2" fill="#fbf3d4" opacity=".68"/>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-import type { Collection, Session, SoundCard, SoundCardId } from '../explore/nouns.ts'
+import { primaryExampleWord, type Collection, type Session, type SoundCard, type SoundCardId } from '../explore/nouns.ts'
 import { err, ok, type Result } from '../shared/types.ts'
 import type {
   Activity,
@@ -110,12 +110,13 @@ export const chooseCard = (
   }
   if (currentRound.answer === 'found') {
     if (chosen.id === currentRound.target.id) {
+      const primary = primaryExampleWord(chosen)
       return ok({
         kind: 'replay-word',
         card: chosen,
         session: session.muted ? { ...session, muted: false } : session,
         round: currentRound,
-        effect: { kind: 'play', clip: chosen.wordClip, clipKind: 'word' },
+        effect: { kind: 'play', clip: primary.wordClip, clipKind: 'word' },
       })
     }
     return ok({
@@ -127,12 +128,13 @@ export const chooseCard = (
     })
   }
   if (chosen.id === currentRound.target.id) {
+    const primary = primaryExampleWord(chosen)
     return ok({
       kind: 'found',
       card: chosen,
       session: session.muted ? { ...session, muted: false } : session,
       round: { ...currentRound, answer: 'found' },
-      effect: { kind: 'play', clip: chosen.wordClip, clipKind: 'word' },
+      effect: { kind: 'play', clip: primary.wordClip, clipKind: 'word' },
     })
   }
   return ok({

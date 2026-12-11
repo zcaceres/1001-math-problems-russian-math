@@ -1,6 +1,7 @@
 import { err, ok, type Result } from '../shared/types.ts'
 import type {
   Collection,
+  ExampleWord,
   NavigateTarget,
   Session,
   SessionActionResult,
@@ -24,6 +25,7 @@ export const enterApp = (
       activity: 'explore',
       collectionId: collection.id,
       index: 0,
+      wordIndex: 0,
       muted: false,
     },
     effect: { kind: 'play', clip: firstCard.phonemeClip, clipKind: 'phoneme' },
@@ -46,7 +48,7 @@ export const playPhoneme = (
 
 export const playWord = (
   session: Session,
-  card: SoundCard,
+  example: ExampleWord,
 ): Result<SessionActionResult, string> => {
   if (session.screen !== 'active') {
     return err('enter the app before interacting with Sound Cards')
@@ -57,7 +59,7 @@ export const playWord = (
   const nextSession: Session = session.muted ? { ...session, muted: false } : session
   return ok({
     session: nextSession,
-    effect: { kind: 'play', clip: card.wordClip, clipKind: 'word' },
+    effect: { kind: 'play', clip: example.wordClip, clipKind: 'word' },
   })
 }
 
@@ -94,22 +96,44 @@ export const navigateCard = (
   }
 
   let nextIndex: number
-  if (typeof target === 'string') {
-    const delta = target === 'next' ? 1 : -1
-    nextIndex = (session.index + delta + total) % total
+  let nextWordIndex: number
+  if (target === 'next') {
+    const currentCard = collection.cards[session.index]
+    if (currentCard !== undefined && session.wordIndex + 1 < currentCard.examples.length) {
+      nextIndex = session.index
+      nextWordIndex = session.wordIndex + 1
+    } else {
+      nextIndex = (session.index + 1) % total
+      nextWordIndex = 0
+    }
+  } else if (target === 'previous') {
+    if (session.wordIndex > 0) {
+      nextIndex = session.index
+      nextWordIndex = session.wordIndex - 1
+    } else {
+      nextIndex = (session.index - 1 + total) % total
+      const prevCard = collection.cards[nextIndex]
+      nextWordIndex = prevCard === undefined ? 0 : prevCard.examples.length - 1
+    }
   } else {
     nextIndex = collection.cards.findIndex((card) => card.id === target.id)
     if (nextIndex === -1) {
       return err(`Sound Card "${target.id}" is not in collection "${collection.label}"`)
     }
+    nextWordIndex = 0
   }
 
   const nextCard = collection.cards[nextIndex]
   if (nextCard === undefined) {
     return err('collection must contain at least one Sound Card')
   }
-  // Direct Sound Card selection from listen exits into explore (D37).
-  const nextSession: Session = { ...session, activity: 'explore', index: nextIndex }
+  // Direct Sound Card selection from listen exits into explore (D37); every page turn autoplays phoneme (D42).
+  const nextSession: Session = {
+    ...session,
+    activity: 'explore',
+    index: nextIndex,
+    wordIndex: nextWordIndex,
+  }
   const effect = session.muted
     ? ({ kind: 'stop' } as const)
     : ({ kind: 'play', clip: nextCard.phonemeClip, clipKind: 'phoneme' } as const)
@@ -131,6 +155,7 @@ export const switchCollection = (
     ...session,
     collectionId: collection.id,
     index: 0,
+    wordIndex: 0,
   }
   const effect = session.muted
     ? ({ kind: 'stop' } as const)
