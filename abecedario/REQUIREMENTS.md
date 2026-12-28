@@ -343,7 +343,7 @@ for an undecided rule and will change with it.
   - `p` (10): `pato`, `perro`, `pez`, `pelota`, `pera`, `piña`, `pulpo`, `puerta`, `pan`, `papá`
   - `s` (10): `sol`, `sapo`, `silla`, `sandía`, `sombrero`, `sopa`, `serpiente`, `sofá`, `sirena`, `sartén`
   - `l` (10): `luna`, `león`, `libro`, `lápiz`, `limón`, `leche`, `lobo`, `loro`, `lámpara`, `lentes`
-  Production Sound Cards remain on their 1 existing verified primary Example Word until all 75 new human-recorded MP3 clips and calm SVG illustrations are complete (`D8`, `D41`, `I2`).
+  All 84 Example Words ship in production with complete human-recorded MP3 clips and calm SVG illustrations (`D8`, `D41`, `I2`).
 
 ### D49. Spanish page-turn accessible labels on Explore navigation arrows
 

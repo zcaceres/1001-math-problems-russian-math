@@ -22,7 +22,7 @@ import {
   toggleMute,
 } from './verbs.ts'
 
-describe('explore domain — Slice 01 (enter and hear)', () => {
+describe('explore domain', () => {
   const vowels = getCollection('vowels')
   const consonants = getCollection('consonants')
   const cardA = vowels.cards[0]!
@@ -351,7 +351,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
     })
   })
 
-  describe('Example Words & Word Position (Slice 05 — EX-13, EX-14, EX-15, D41-D47)', () => {
+  describe('Example Words & Word Position (EX-13, EX-14, EX-15, D41-D47)', () => {
     const aExamples: readonly [ExampleWord, ...ExampleWord[]] = [
       { word: 'abeja', wordClip: 'abeja', image: 'abeja' },
       { word: 'avión', wordClip: 'avion', image: 'avion' },

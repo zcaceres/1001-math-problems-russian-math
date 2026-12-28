@@ -58,8 +58,10 @@ screen layouts are maintained in the [Paper Design System](https://app.paper.des
   shelf, decorative copy, or scrolling through the main activity.
 - **Explorar:** one large Sound Card symbol and one familiar illustration with
   its Displayed Word underneath. Tap the symbol to hear its isolated phoneme, or
-  the picture to hear the word. Arrows and horizontal swipe gestures (`D21`)
-  wrap around the active Collection; small dots indicate Card Position.
+  the picture to hear the active Example Word. Arrows and horizontal swipe
+  gestures (`D21`, `D41`, `D45`) turn pages word-by-word across up to 10
+  Example Words per Sound Card and wrap around the active Collection; visual-only
+  dots indicate both Word Position and Card Position (`D43`).
 - **Collapsible options:** the subtle three-dot button opens a native popover
   for activities, collections, direct Sound Card selection, sound, and family
   controls. Selecting an option, tapping outside, or pressing Escape closes it.
@@ -92,8 +94,11 @@ the exploration mode also presents the letter, word and illustration visually.
 
 ## Human-recorded audio
 
-All **18 audio clips** come from supplied human recordings (`abecedario-recording.m4a`
-for vowels and example words, and `Consonantes.m4a` for isolated consonant phonemes).
+All **93 audio clips** (9 isolated phonemes + 84 curated Latin American Spanish
+Example Words per `D48`) come from supplied human recordings
+(`abecedario-recording.m4a` for vowels and primary example words,
+`Consonantes.m4a` for isolated consonant phonemes, `abc-1.m4a` for vowel
+Example Words, and `abc-2.m4a` for consonant Example Words).
 No synthesized voices, generated tones or browser speech synthesis remain.
 
 All letters—including **m, p, s and l**—play isolated Spanish **phonemes**
@@ -112,17 +117,17 @@ source's SHA-256, transcripts and cut times in decoded PCM seconds.
 `recording-checksums.json` records the recipe fingerprint and exported clip
 hashes, durations and peaks so tests catch missing, stale or mismatched audio.
 
-| Letter | Letter recording | Word |
+| Letter | Letter recording | Example Words (`D48`) |
 | --- | --- | --- |
-| a | `a.mp3` | `abeja.mp3` |
-| e | `e.mp3` | `elefante.mp3` |
-| i | `i.mp3` | `iglu.mp3` (spoken “iglú”) |
-| o | `o.mp3` | `oso.mp3` |
-| u | `u.mp3` | `uvas.mp3` |
-| m | `m.mp3` (“mmm”) | `manzana.mp3` |
-| p | `p.mp3` (“p”) | `pato.mp3` |
-| s | `s.mp3` (“sss”) | `sol.mp3` |
-| l | `l.mp3` (“lll”) | `luna.mp3` |
+| a | `a.mp3` | 10 words (`abeja`, `avión`, `árbol`, `agua`, `araña`, `arcoíris`, `ardilla`, `anillo`, `almohada`, `aguacate`) |
+| e | `e.mp3` | 10 words (`elefante`, `estrella`, `erizo`, `escoba`, `espejo`, `escalera`, `esponja`, `elote`, `empanada`, `escuela`) |
+| i | `i.mp3` | 8 words (`iglú`, `isla`, `imán`, `iguana`, `insecto`, `iglesia`, `invierno`, `idea`) |
+| o | `o.mp3` | 10 words (`oso`, `ojo`, `oreja`, `oveja`, `ola`, `olla`, `oruga`, `orca`, `ocho`, `orangután`) |
+| u | `u.mp3` | 6 words (`uvas`, `unicornio`, `uña`, `uno`, `universo`, `ukelele`) |
+| m | `m.mp3` (“mmm”) | 10 words (`manzana`, `mano`, `mariposa`, `mesa`, `mono`, `montaña`, `mamá`, `miel`, `maíz`, `mochila`) |
+| p | `p.mp3` (“p”) | 10 words (`pato`, `perro`, `pez`, `pelota`, `pera`, `piña`, `pulpo`, `puerta`, `pan`, `papá`) |
+| s | `s.mp3` (“sss”) | 10 words (`sol`, `sapo`, `silla`, `sandía`, `sombrero`, `sopa`, `serpiente`, `sofá`, `sirena`, `sartén`) |
+| l | `l.mp3` (“lll”) | 10 words (`luna`, `león`, `libro`, `lápiz`, `limón`, `leche`, `lobo`, `loro`, `lámpara`, `lentes`) |
 
 ### Regenerating the clips
 
@@ -206,6 +211,6 @@ by a Spanish educator.
 
 ## Asset credits
 
-The nine SVG illustrations and interface icons were made for this project.
+The 84 SVG illustrations and interface icons were made for this project.
 DM Sans, Fraunces and Quicksand are self-hosted under the SIL Open Font License;
 their licenses are included alongside the font files in `src/assets/`.

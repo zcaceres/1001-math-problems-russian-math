@@ -18,7 +18,7 @@ const okFetcher = (path: string) => {
   return asset ? ok(asset) : err('not found')
 }
 
-describe('offline domain — Slice 01 (precache and offline)', () => {
+describe('offline domain (precache and offline)', () => {
   describe('installOfflineCache (PW-1, PW-7, D10, D27, D30, I3, I8)', () => {
     it('refuses an empty Build Manifest', () => {
       expect(installOfflineCache({ version: CacheVersion('v1'), assets: [] }, okFetcher)).toEqual({
