@@ -23,6 +23,11 @@ test('production build emits a complete same-origin Build Manifest and stamped s
   expect(manifest.assets).toContain('icons/icon-512-maskable.png')
   expect(manifest.assets.every((asset) => !/^(https?:|\/\/|\.\.)/i.test(asset))).toBe(true)
 
+  const imageAssets = manifest.assets.filter((asset) => /^images\/.+\.svg$/.test(asset))
+  const audioAssets = manifest.assets.filter((asset) => /^audio\/.+\.mp3$/.test(asset))
+  expect(imageAssets).toHaveLength(84)
+  expect(audioAssets).toHaveLength(93)
+
   for (const card of SOUND_CARDS) {
     expect(manifest.assets).toContain(`audio/${card.phonemeClip}.mp3`)
     for (const example of card.examples) {

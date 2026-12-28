@@ -2,15 +2,39 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import d48Words from '../../scripts/audio-sources/d48-words.json'
 import recordingChecksums from '../../scripts/audio-sources/recording-checksums.json'
 import recording from '../../scripts/audio-sources/recording.json'
 import { COLLECTION_IDS, getCollection, SOUND_CARDS } from './nouns.ts'
 import { displayedSymbol } from './queries.ts'
 
-describe('Sound Card catalog and audio provenance (D1, D4, D8, I2)', () => {
+describe('Sound Card catalog and audio provenance (D1, D4, D8, D41, D48, I2)', () => {
   it('starts with five vowels and introduces four simple consonants separately', () => {
     expect(getCollection('vowels').cards.map((card) => card.symbol)).toEqual(['a', 'e', 'i', 'o', 'u'])
     expect(getCollection('consonants').cards.map((card) => card.symbol)).toEqual(['m', 'p', 's', 'l'])
+  })
+
+  it('ships the exact D48 84-word Example Word catalog with unique slugs (D41, D48)', () => {
+    const countsByLetter = Object.fromEntries(
+      SOUND_CARDS.map((card) => [card.symbol, card.examples.length]),
+    )
+    expect(countsByLetter).toEqual(d48Words.countsByLetter)
+
+    const allExamples = SOUND_CARDS.flatMap((card) => card.examples)
+    expect(allExamples).toHaveLength(84)
+    expect(new Set(allExamples.map((example) => example.wordClip)).size).toBe(84)
+    expect(new Set(allExamples.map((example) => example.image)).size).toBe(84)
+
+    for (const card of SOUND_CARDS) {
+      const expectedNew = d48Words.newWords.filter((entry) => entry.letter === card.symbol)
+      expect(card.examples.slice(1)).toEqual(
+        expectedNew.map((entry) => ({
+          word: entry.text,
+          wordClip: entry.id,
+          image: entry.id,
+        })),
+      )
+    }
   })
 
   it('uses unique Sound Cards and matching initial sounds across every Example Word', () => {

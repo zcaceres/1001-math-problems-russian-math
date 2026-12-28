@@ -14,40 +14,40 @@ entered explore: Las vocales 1/5 (a — abeja)
 playing phoneme: a.mp3
 
 > word-position
-1/1
+1/10
 
 > displayed-word
 abeja
 
-# Forward page turn advances to the next page and autoplays its phoneme (EX-13, D41, D42, D48)
+# Forward page turn advances to the next Example Word ("avión") and autoplays its phoneme (EX-13, D41, D42, D48)
 > navigate-card next
-card: Las vocales 2/5 (e — elefante)
+card: Las vocales 1/5 (a — avión)
 stopped: a.mp3
-playing phoneme: e.mp3
-
-> word-position
-1/1
-
-> displayed-word
-elefante
-
-# Backward page turn returns to "a" at its last Example Word and autoplays "a.mp3" (EX-14, D42, D45, D48)
-> navigate-card previous
-card: Las vocales 1/5 (a — abeja)
-stopped: e.mp3
 playing phoneme: a.mp3
 
 > word-position
-1/1
+2/10
 
-# Backward page turn from card 1 word 1 wraps to "u" at its last Example Word (EX-14, D20, D45, D48)
+> displayed-word
+avión
+
+# Backward page turn returns to "a" word 1 ("abeja") and autoplays "a.mp3" (EX-14, D42, D45, D48)
 > navigate-card previous
-card: Las vocales 5/5 (u — uvas)
+card: Las vocales 1/5 (a — abeja)
+stopped: a.mp3
+playing phoneme: a.mp3
+
+> word-position
+1/10
+
+# Backward page turn from card 1 word 1 wraps to "u" at its last Example Word ("ukelele") (EX-14, D20, D45, D48)
+> navigate-card previous
+card: Las vocales 5/5 (u — ukelele)
 stopped: a.mp3
 playing phoneme: u.mp3
 
 > word-position
-1/1
+6/6
 
 # Switching to listen uses primary Example Word on match; returning to explore preserves Sound Card and Word Position (EX-15, D46, D47)
 > rng queue 0 0.25 0.6
@@ -65,11 +65,11 @@ playing word: abeja.mp3
 
 > switch-activity explore
 stopped: abeja.mp3
-returned explore: Las vocales 5/5 (u — uvas)
+returned explore: Las vocales 5/5 (u — ukelele)
 playing phoneme: u.mp3
 
 > word-position
-1/1
+6/6
 
 # Direct menu jump and Collection switch reset Word Position to 1 (EX-15, D46)
 > navigate-card to e
@@ -78,7 +78,7 @@ stopped: u.mp3
 playing phoneme: e.mp3
 
 > word-position
-1/1
+1/10
 
 > switch-collection consonants
 collection: Primeras consonantes 1/4 (m — manzana)
@@ -86,4 +86,4 @@ stopped: e.mp3
 playing phoneme: m.mp3
 
 > word-position
-1/1
+1/10

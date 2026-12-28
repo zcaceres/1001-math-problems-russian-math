@@ -13,6 +13,20 @@
       "kind": "human-recording",
       "decodedSampleRate": 48000,
       "decodedDurationSeconds": 23.188
+    },
+    "words-vowels": {
+      "filename": "abc-1.m4a",
+      "sha256": "c235f7f8597571514253325e91a741a4d24c884cbe4754d9922ae484334cab07",
+      "kind": "human-recording",
+      "decodedSampleRate": 48000,
+      "decodedDurationSeconds": 131.889354
+    },
+    "words-consonants": {
+      "filename": "abc-2.m4a",
+      "sha256": "3a5c244c759313fdf348bd5c912e9e43110c9058ea5e492403801eed565a39d4",
+      "kind": "human-recording",
+      "decodedSampleRate": 48000,
+      "decodedDurationSeconds": 93.71575
     }
   },
   "letterPlayback": "phonemes",
@@ -20,27 +34,753 @@
     "outputSampleRate": 44100,
     "bitrateKbps": 128,
     "targetPeakDbfs": -6,
-    "maxGainDb": 18,
+    "maxGainDb": 30,
     "fadeSeconds": 0.005
   },
   "clips": [
-    { "id": "a", "source": "original", "kind": "letter", "text": "a", "start": 2.24, "end": 2.76 },
-    { "id": "abeja", "source": "original", "kind": "word", "text": "abeja", "start": 3.67, "end": 4.60 },
-    { "id": "e", "source": "original", "kind": "letter", "text": "e", "start": 6.20, "end": 6.75 },
-    { "id": "elefante", "source": "original", "kind": "word", "text": "elefante", "start": 7.88, "end": 9.05 },
-    { "id": "i", "source": "original", "kind": "letter", "text": "i", "start": 10.79, "end": 11.34 },
-    { "id": "iglu", "source": "original", "kind": "word", "text": "iglú", "start": 12.46, "end": 13.26 },
-    { "id": "o", "source": "original", "kind": "letter", "text": "o", "start": 14.90, "end": 15.48 },
-    { "id": "oso", "source": "original", "kind": "word", "text": "oso", "start": 16.73, "end": 17.48 },
-    { "id": "u", "source": "original", "kind": "letter", "text": "u", "start": 19.09, "end": 19.66 },
-    { "id": "uvas", "source": "original", "kind": "word", "text": "uvas", "start": 20.92, "end": 21.82 },
-    { "id": "m", "source": "consonants", "kind": "letter", "text": "mmm", "start": 2.25, "end": 3.52 },
-    { "id": "manzana", "source": "original", "kind": "word", "text": "manzana", "start": 25.34, "end": 26.39 },
-    { "id": "p", "source": "consonants", "kind": "letter", "text": "p", "start": 6.60, "end": 7.05 },
-    { "id": "pato", "source": "original", "kind": "word", "text": "pato", "start": 30.20, "end": 31.02 },
-    { "id": "s", "source": "consonants", "kind": "letter", "text": "sss", "start": 10.86, "end": 12.06 },
-    { "id": "sol", "source": "original", "kind": "word", "text": "sol", "start": 34.87, "end": 35.72 },
-    { "id": "l", "source": "consonants", "kind": "letter", "text": "lll", "start": 15.98, "end": 17.94 },
-    { "id": "luna", "source": "original", "kind": "word", "text": "luna", "start": 39.49, "end": 40.42 }
+    {
+      "id": "a",
+      "source": "original",
+      "kind": "letter",
+      "text": "a",
+      "start": 2.24,
+      "end": 2.76
+    },
+    {
+      "id": "abeja",
+      "source": "original",
+      "kind": "word",
+      "text": "abeja",
+      "start": 3.67,
+      "end": 4.6
+    },
+    {
+      "id": "e",
+      "source": "original",
+      "kind": "letter",
+      "text": "e",
+      "start": 6.2,
+      "end": 6.75
+    },
+    {
+      "id": "elefante",
+      "source": "original",
+      "kind": "word",
+      "text": "elefante",
+      "start": 7.88,
+      "end": 9.05
+    },
+    {
+      "id": "i",
+      "source": "original",
+      "kind": "letter",
+      "text": "i",
+      "start": 10.79,
+      "end": 11.34
+    },
+    {
+      "id": "iglu",
+      "source": "original",
+      "kind": "word",
+      "text": "iglú",
+      "start": 12.46,
+      "end": 13.26
+    },
+    {
+      "id": "o",
+      "source": "original",
+      "kind": "letter",
+      "text": "o",
+      "start": 14.9,
+      "end": 15.48
+    },
+    {
+      "id": "oso",
+      "source": "original",
+      "kind": "word",
+      "text": "oso",
+      "start": 16.73,
+      "end": 17.48
+    },
+    {
+      "id": "u",
+      "source": "original",
+      "kind": "letter",
+      "text": "u",
+      "start": 19.09,
+      "end": 19.66
+    },
+    {
+      "id": "uvas",
+      "source": "original",
+      "kind": "word",
+      "text": "uvas",
+      "start": 20.92,
+      "end": 21.82
+    },
+    {
+      "id": "m",
+      "source": "consonants",
+      "kind": "letter",
+      "text": "mmm",
+      "start": 2.25,
+      "end": 3.52
+    },
+    {
+      "id": "manzana",
+      "source": "original",
+      "kind": "word",
+      "text": "manzana",
+      "start": 25.34,
+      "end": 26.39
+    },
+    {
+      "id": "p",
+      "source": "consonants",
+      "kind": "letter",
+      "text": "p",
+      "start": 6.6,
+      "end": 7.05
+    },
+    {
+      "id": "pato",
+      "source": "original",
+      "kind": "word",
+      "text": "pato",
+      "start": 30.2,
+      "end": 31.02
+    },
+    {
+      "id": "s",
+      "source": "consonants",
+      "kind": "letter",
+      "text": "sss",
+      "start": 10.86,
+      "end": 12.06
+    },
+    {
+      "id": "sol",
+      "source": "original",
+      "kind": "word",
+      "text": "sol",
+      "start": 34.87,
+      "end": 35.72
+    },
+    {
+      "id": "l",
+      "source": "consonants",
+      "kind": "letter",
+      "text": "lll",
+      "start": 15.98,
+      "end": 17.94
+    },
+    {
+      "id": "luna",
+      "source": "original",
+      "kind": "word",
+      "text": "luna",
+      "start": 39.49,
+      "end": 40.42
+    },
+    {
+      "id": "avion",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "avión",
+      "start": 2.85,
+      "end": 3.59
+    },
+    {
+      "id": "arbol",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "árbol",
+      "start": 6.2,
+      "end": 6.97
+    },
+    {
+      "id": "agua",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "agua",
+      "start": 9.28,
+      "end": 9.94
+    },
+    {
+      "id": "arana",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "araña",
+      "start": 11.88,
+      "end": 12.84
+    },
+    {
+      "id": "arcoiris",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "arcoíris",
+      "start": 15.04,
+      "end": 16.12
+    },
+    {
+      "id": "ardilla",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "ardilla",
+      "start": 18.01,
+      "end": 18.81
+    },
+    {
+      "id": "anillo",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "anillo",
+      "start": 21.07,
+      "end": 21.88
+    },
+    {
+      "id": "almohada",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "almohada",
+      "start": 24.15,
+      "end": 25.08
+    },
+    {
+      "id": "aguacate",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "aguacate",
+      "start": 27.2,
+      "end": 28.17
+    },
+    {
+      "id": "estrella",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "estrella",
+      "start": 30.87,
+      "end": 31.8
+    },
+    {
+      "id": "erizo",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "erizo",
+      "start": 34.07,
+      "end": 34.9
+    },
+    {
+      "id": "escoba",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "escoba",
+      "start": 36.85,
+      "end": 37.75
+    },
+    {
+      "id": "espejo",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "espejo",
+      "start": 40.13,
+      "end": 41.03
+    },
+    {
+      "id": "escalera",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "escalera",
+      "start": 43.49,
+      "end": 44.49
+    },
+    {
+      "id": "esponja",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "esponja",
+      "start": 46.57,
+      "end": 47.49
+    },
+    {
+      "id": "elote",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "elote",
+      "start": 49.27,
+      "end": 50.07
+    },
+    {
+      "id": "empanada",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "empanada",
+      "start": 52.01,
+      "end": 53.02
+    },
+    {
+      "id": "escuela",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "escuela",
+      "start": 54.89,
+      "end": 55.76
+    },
+    {
+      "id": "isla",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "isla",
+      "start": 58.22,
+      "end": 59.05
+    },
+    {
+      "id": "iman",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "imán",
+      "start": 60.6,
+      "end": 61.39
+    },
+    {
+      "id": "iguana",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "iguana",
+      "start": 63.17,
+      "end": 64.03
+    },
+    {
+      "id": "insecto",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "insecto",
+      "start": 65.99,
+      "end": 66.94
+    },
+    {
+      "id": "iglesia",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "iglesia",
+      "start": 68.9,
+      "end": 69.86
+    },
+    {
+      "id": "invierno",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "invierno",
+      "start": 71.7,
+      "end": 72.65
+    },
+    {
+      "id": "idea",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "idea",
+      "start": 74.69,
+      "end": 75.45
+    },
+    {
+      "id": "ojo",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "ojo",
+      "start": 77.91,
+      "end": 78.66
+    },
+    {
+      "id": "oreja",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "oreja",
+      "start": 80.34,
+      "end": 81.2
+    },
+    {
+      "id": "oveja",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "oveja",
+      "start": 82.88,
+      "end": 83.81
+    },
+    {
+      "id": "ola",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "ola",
+      "start": 85.72,
+      "end": 86.36
+    },
+    {
+      "id": "olla",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "olla",
+      "start": 88.1,
+      "end": 88.78
+    },
+    {
+      "id": "oruga",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "oruga",
+      "start": 90.52,
+      "end": 91.39
+    },
+    {
+      "id": "orca",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "orca",
+      "start": 93.24,
+      "end": 94.02
+    },
+    {
+      "id": "ocho",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "ocho",
+      "start": 95.83,
+      "end": 96.53
+    },
+    {
+      "id": "orangutan",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "orangután",
+      "start": 97.96,
+      "end": 98.98
+    },
+    {
+      "id": "unicornio",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "unicornio",
+      "start": 101.19,
+      "end": 102.2
+    },
+    {
+      "id": "una",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "uña",
+      "start": 103.98,
+      "end": 104.6
+    },
+    {
+      "id": "uno",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "uno",
+      "start": 106.66,
+      "end": 107.26
+    },
+    {
+      "id": "universo",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "universo",
+      "start": 108.9,
+      "end": 109.87
+    },
+    {
+      "id": "ukelele",
+      "source": "words-vowels",
+      "kind": "word",
+      "text": "ukelele",
+      "start": 111.63,
+      "end": 112.63
+    },
+    {
+      "id": "mano",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "mano",
+      "start": 2.01,
+      "end": 2.66
+    },
+    {
+      "id": "mariposa",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "mariposa",
+      "start": 3.83,
+      "end": 4.83
+    },
+    {
+      "id": "mesa",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "mesa",
+      "start": 6.42,
+      "end": 7.16
+    },
+    {
+      "id": "mono",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "mono",
+      "start": 9.15,
+      "end": 9.84
+    },
+    {
+      "id": "montana",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "montaña",
+      "start": 11.49,
+      "end": 12.58
+    },
+    {
+      "id": "mama",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "mamá",
+      "start": 14.14,
+      "end": 15.05
+    },
+    {
+      "id": "miel",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "miel",
+      "start": 16.78,
+      "end": 17.6
+    },
+    {
+      "id": "maiz",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "maíz",
+      "start": 19.16,
+      "end": 20.3
+    },
+    {
+      "id": "mochila",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "mochila",
+      "start": 21.74,
+      "end": 22.82
+    },
+    {
+      "id": "perro",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "perro",
+      "start": 24.77,
+      "end": 25.48
+    },
+    {
+      "id": "pez",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "pez",
+      "start": 27.15,
+      "end": 27.89
+    },
+    {
+      "id": "pelota",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "pelota",
+      "start": 29.75,
+      "end": 30.6
+    },
+    {
+      "id": "pera",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "pera",
+      "start": 32.71,
+      "end": 33.34
+    },
+    {
+      "id": "pina",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "piña",
+      "start": 35.46,
+      "end": 36.15
+    },
+    {
+      "id": "pulpo",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "pulpo",
+      "start": 38.45,
+      "end": 39.24
+    },
+    {
+      "id": "puerta",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "puerta",
+      "start": 40.91,
+      "end": 41.84
+    },
+    {
+      "id": "pan",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "pan",
+      "start": 43.52,
+      "end": 44.31
+    },
+    {
+      "id": "papa",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "papá",
+      "start": 45.97,
+      "end": 46.66
+    },
+    {
+      "id": "sapo",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "sapo",
+      "start": 48.81,
+      "end": 49.65
+    },
+    {
+      "id": "silla",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "silla",
+      "start": 51.31,
+      "end": 52.14
+    },
+    {
+      "id": "sandia",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "sandía",
+      "start": 53.88,
+      "end": 54.9
+    },
+    {
+      "id": "sombrero",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "sombrero",
+      "start": 56.72,
+      "end": 57.94
+    },
+    {
+      "id": "sopa",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "sopa",
+      "start": 59.53,
+      "end": 60.38
+    },
+    {
+      "id": "serpiente",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "serpiente",
+      "start": 62.13,
+      "end": 63.33
+    },
+    {
+      "id": "sofa",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "sofá",
+      "start": 64.49,
+      "end": 65.33
+    },
+    {
+      "id": "sirena",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "sirena",
+      "start": 67.08,
+      "end": 68.07
+    },
+    {
+      "id": "sarten",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "sartén",
+      "start": 69.18,
+      "end": 70.13
+    },
+    {
+      "id": "leon",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "león",
+      "start": 71.98,
+      "end": 72.84
+    },
+    {
+      "id": "libro",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "libro",
+      "start": 74.35,
+      "end": 75.28
+    },
+    {
+      "id": "lapiz",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "lápiz",
+      "start": 76.55,
+      "end": 77.73
+    },
+    {
+      "id": "limon",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "limón",
+      "start": 79.09,
+      "end": 79.96
+    },
+    {
+      "id": "leche",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "leche",
+      "start": 81.7,
+      "end": 82.66
+    },
+    {
+      "id": "lobo",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "lobo",
+      "start": 84.22,
+      "end": 85.09
+    },
+    {
+      "id": "loro",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "loro",
+      "start": 86.65,
+      "end": 87.48
+    },
+    {
+      "id": "lampara",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "lámpara",
+      "start": 89.35,
+      "end": 90.31
+    },
+    {
+      "id": "lentes",
+      "source": "words-consonants",
+      "kind": "word",
+      "text": "lentes",
+      "start": 91.84,
+      "end": 92.9
+    }
   ]
 }

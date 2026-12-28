@@ -27,7 +27,7 @@ muted: true
 stopped: a.mp3
 
 > navigate-card next
-card: Las vocales 2/5 (e — elefante)
+card: Las vocales 1/5 (a — avión)
 audio idle
 
 > switch-collection consonants
@@ -69,11 +69,11 @@ audio unavailable: m.mp3
 Primeras consonantes 1/4 | m (manzana) | audio: unavailable
 
 > navigate-card next
-card: Primeras consonantes 2/4 (p — pato)
-playing phoneme: p.mp3
+card: Primeras consonantes 1/4 (m — mano)
+playing phoneme: m.mp3
 
 > card-status
-Primeras consonantes 2/4 | p (pato) | audio: playing (p.mp3)
+Primeras consonantes 1/4 | m (mano) | audio: playing (m.mp3)
 
 # Unblocked Local Storage persists uppercase under abecedario-letter-case (EX-12, D3, D11, D23, D25)
 > storage unblock
@@ -83,4 +83,4 @@ local storage unblocked
 stored abecedario-letter-case: upper
 
 > card-status
-Primeras consonantes 2/4 | P (PATO) | audio: playing (p.mp3)
+Primeras consonantes 1/4 | M (MANO) | audio: playing (m.mp3)

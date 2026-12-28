@@ -1,9 +1,11 @@
 {
   "sourcesSha256": {
     "original": "8d00095c67929fc59ac83ac0bdf86f25c8420aa95d20290c109d0b6d415574d6",
-    "consonants": "debf96a9b8abba3249b26372d2af412f81c7c822b285a457931d722b29e9754b"
+    "consonants": "debf96a9b8abba3249b26372d2af412f81c7c822b285a457931d722b29e9754b",
+    "words-vowels": "c235f7f8597571514253325e91a741a4d24c884cbe4754d9922ae484334cab07",
+    "words-consonants": "3a5c244c759313fdf348bd5c912e9e43110c9058ea5e492403801eed565a39d4"
   },
-  "recipeSha256": "1605acbc95325c351e9e560da9439a1ee2121ecb10ed50579f5e942c6d0145f0",
+  "recipeSha256": "65138cc0f66eeeb0f60bd037deedd9c6ed040110adcf093bbcb3b9ea53dd5986",
   "clips": {
     "a": {
       "sha256": "dfd7dbc673142d09fb30525c9354104540af18e88eec6da6061d75fac060a787",
@@ -112,6 +114,456 @@
       "durationSeconds": 0.93,
       "peakDbfs": -6.5,
       "gainDb": 12.44
+    },
+    "avion": {
+      "sha256": "f847a3491f118b435713d66aa37d3026959109b61c1b10edd0317da7f2c641be",
+      "durationSeconds": 0.74,
+      "peakDbfs": -6.34,
+      "gainDb": 21.97
+    },
+    "arbol": {
+      "sha256": "d8dde83b278fc3777e745844370fde74c3a8d5440a89852a0746b094b277164d",
+      "durationSeconds": 0.77,
+      "peakDbfs": -6.37,
+      "gainDb": 20.9
+    },
+    "agua": {
+      "sha256": "4f3a44d6eb405cc030a684af08437f6545039f0b8a6eb7b4479399fb40aac3c1",
+      "durationSeconds": 0.66,
+      "peakDbfs": -6.49,
+      "gainDb": 23.27
+    },
+    "arana": {
+      "sha256": "ac796a6b92b7cd08b900c165105c13542fc665f05cb1a0ce69b156ef4d88c821",
+      "durationSeconds": 0.96,
+      "peakDbfs": -6.43,
+      "gainDb": 22.54
+    },
+    "arcoiris": {
+      "sha256": "3ec12fd4289f45d37c84f72ba793b5f42fc927e051b1443cedb2d9620b8f43a2",
+      "durationSeconds": 1.08,
+      "peakDbfs": -6.53,
+      "gainDb": 19.77
+    },
+    "ardilla": {
+      "sha256": "604c2df0f55e8e64afc5e68d085ae06cbd621be06b7a78edfd0879adcd3437c2",
+      "durationSeconds": 0.8,
+      "peakDbfs": -6.46,
+      "gainDb": 21.1
+    },
+    "anillo": {
+      "sha256": "9e79d0c3480fdd010f23d0d8d7183ec9475332cb2a1f77021006de4d06b7c453",
+      "durationSeconds": 0.810862,
+      "peakDbfs": -6.3,
+      "gainDb": 28.5
+    },
+    "almohada": {
+      "sha256": "73cad902bfdb1fff72e0b36ec2bac049ad1a59a8641627566a99294e2b44f3c8",
+      "durationSeconds": 0.93,
+      "peakDbfs": -6.44,
+      "gainDb": 26.52
+    },
+    "aguacate": {
+      "sha256": "45b0fc32d12aff2eb51ad3d85fb3a7350a1dec7c2e388c5d8e4d73004b24284e",
+      "durationSeconds": 0.97,
+      "peakDbfs": -6.43,
+      "gainDb": 25.53
+    },
+    "estrella": {
+      "sha256": "649bd393662c78fc10a5fed11cda931f929146cbd113441986893fdedf49bed6",
+      "durationSeconds": 0.93,
+      "peakDbfs": -6.44,
+      "gainDb": 23.23
+    },
+    "erizo": {
+      "sha256": "a19961ad6a42755477d7d8598d63a42fa7d488465cbe7bbbf53553d39b81f576",
+      "durationSeconds": 0.83,
+      "peakDbfs": -6.47,
+      "gainDb": 26.5
+    },
+    "escoba": {
+      "sha256": "a0cb274f95b1b3475f19cbf85a3336ffdb477d48d29508bc0ab3de8354a18742",
+      "durationSeconds": 0.9,
+      "peakDbfs": -6.55,
+      "gainDb": 25.63
+    },
+    "espejo": {
+      "sha256": "d5c8f83ea5743efccb5aab5e6b5d8493ba6bf5f47c09447eec2f703c7da74930",
+      "durationSeconds": 0.9,
+      "peakDbfs": -6.42,
+      "gainDb": 25.76
+    },
+    "escalera": {
+      "sha256": "b840ed35877a221131f0785e3b1da65791532f8f32dc095170d324e22964dbc0",
+      "durationSeconds": 1.0,
+      "peakDbfs": -6.45,
+      "gainDb": 25.53
+    },
+    "esponja": {
+      "sha256": "ef01be05592b1e297bfc7063a82ac08187102ad53b4a35061cdca08f244731ee",
+      "durationSeconds": 0.92,
+      "peakDbfs": -6.43,
+      "gainDb": 23.11
+    },
+    "elote": {
+      "sha256": "15d8c34b8a8c0505a0d7e569d9b4e3905dd18c31e610a78e1f59076c4b2d99cf",
+      "durationSeconds": 0.8,
+      "peakDbfs": -6.45,
+      "gainDb": 23.93
+    },
+    "empanada": {
+      "sha256": "bc2523a92e97400a8f70c3c073bec2bcb05d3bc362b42555cf00354fcb69f8af",
+      "durationSeconds": 1.01,
+      "peakDbfs": -6.44,
+      "gainDb": 25.61
+    },
+    "escuela": {
+      "sha256": "43939b7932c0164205ac89323538309264e74374404a1884329c7e9a01686702",
+      "durationSeconds": 0.87,
+      "peakDbfs": -6.47,
+      "gainDb": 25.56
+    },
+    "isla": {
+      "sha256": "1319b585b081ea6bf434969873e5fb70e43fc548124b42721b03d3bce2d6e105",
+      "durationSeconds": 0.83,
+      "peakDbfs": -6.52,
+      "gainDb": 27.71
+    },
+    "iman": {
+      "sha256": "c170591ee6dcf6df53bfe7ce19419e5d3e4e0eea9f8b9ae8b3fe2593c2f2d5d1",
+      "durationSeconds": 0.79,
+      "peakDbfs": -6.45,
+      "gainDb": 26.0
+    },
+    "iguana": {
+      "sha256": "bcff4243f450feab34b77d58e257abd3406c81f55b3dc00fdb94948c9e9a832b",
+      "durationSeconds": 0.86,
+      "peakDbfs": -6.44,
+      "gainDb": 21.19
+    },
+    "insecto": {
+      "sha256": "187395e1c279d7086d80fc878b062903503389d980aa516a51f01014cae47510",
+      "durationSeconds": 0.95,
+      "peakDbfs": -6.46,
+      "gainDb": 25.76
+    },
+    "iglesia": {
+      "sha256": "4045e11294eee4b91447d330e560fb6ac47acb8ff528784a213586fc02534cde",
+      "durationSeconds": 0.96,
+      "peakDbfs": -6.49,
+      "gainDb": 24.93
+    },
+    "invierno": {
+      "sha256": "1ec59cc3c115378a6514396fbf0b961f8ad40b3a2ec32bd8d9bcbc6519f0a347",
+      "durationSeconds": 0.95,
+      "peakDbfs": -6.46,
+      "gainDb": 23.24
+    },
+    "idea": {
+      "sha256": "42dbcfb71843984c825110bf0da0c7c9c4600d6bed8c8bf565f6740f87cd8761",
+      "durationSeconds": 0.76,
+      "peakDbfs": -6.37,
+      "gainDb": 26.4
+    },
+    "ojo": {
+      "sha256": "513568a2c0f48c62a8ef8470074607fb4c80f2df6726d611cf4523df7406b9a4",
+      "durationSeconds": 0.75,
+      "peakDbfs": -6.46,
+      "gainDb": 18.26
+    },
+    "oreja": {
+      "sha256": "5be6d892e48806f15e5ae0bf8a2cd262c2a3bb3f7c06cbb4d7595b5108f1dce3",
+      "durationSeconds": 0.86,
+      "peakDbfs": -6.42,
+      "gainDb": 27.12
+    },
+    "oveja": {
+      "sha256": "dbb018c6af96dc6b464d7f75e1764694e8c5b38d3f9ef84764c69d4206c0d2c6",
+      "durationSeconds": 0.93,
+      "peakDbfs": -6.45,
+      "gainDb": 23.3
+    },
+    "ola": {
+      "sha256": "3a14b2dbdc5182de65007800876489be1d9970a547022ed59b04e3c72c10abbe",
+      "durationSeconds": 0.64,
+      "peakDbfs": -6.45,
+      "gainDb": 22.27
+    },
+    "olla": {
+      "sha256": "9f37bd63c92373d1261033f405d0a68584f83767eeb9e44afd25d9a9829bcdc7",
+      "durationSeconds": 0.680249,
+      "peakDbfs": -6.46,
+      "gainDb": 22.56
+    },
+    "oruga": {
+      "sha256": "1489c10e37c0c40ba5599f966a96ae9ec085946198c126f506e8fd6cbefef4c1",
+      "durationSeconds": 0.87,
+      "peakDbfs": -6.44,
+      "gainDb": 24.7
+    },
+    "orca": {
+      "sha256": "b7353da03eb7ded8431b25f3989ec7c355cfea54b60daae4808c96e53f4b22b3",
+      "durationSeconds": 0.78,
+      "peakDbfs": -6.44,
+      "gainDb": 22.6
+    },
+    "ocho": {
+      "sha256": "0f3ff63b572b95bebc445021b1c7576ba0afe223e26f24010a908bb14ac13b6c",
+      "durationSeconds": 0.7,
+      "peakDbfs": -6.45,
+      "gainDb": 23.59
+    },
+    "orangutan": {
+      "sha256": "f8a6f482c54f73b7c616697ccb1e47f669ca0e832850c9511014a88574d3607d",
+      "durationSeconds": 1.02,
+      "peakDbfs": -6.46,
+      "gainDb": 18.39
+    },
+    "unicornio": {
+      "sha256": "14ac957f2f922e59b63c9c5919da7b05510331fc70d94dbb46cc4f14991a6882",
+      "durationSeconds": 1.01,
+      "peakDbfs": -6.46,
+      "gainDb": 20.29
+    },
+    "una": {
+      "sha256": "3850273dd67760fc08654152f2eb5b6aea217b4fc1ece9d1f5603a927a513bc0",
+      "durationSeconds": 0.62,
+      "peakDbfs": -6.42,
+      "gainDb": 24.87
+    },
+    "uno": {
+      "sha256": "a6e26ab0cb5176350b7e8a2eaa791f9039a90a8bc8fb0c900e1c3406fb60e9fb",
+      "durationSeconds": 0.6,
+      "peakDbfs": -6.44,
+      "gainDb": 24.15
+    },
+    "universo": {
+      "sha256": "dd7ec1d2bea5c9147341d60d7d7f3ece3dd3a035f4c94072c1a21e98986f04bf",
+      "durationSeconds": 0.97,
+      "peakDbfs": -6.44,
+      "gainDb": 25.65
+    },
+    "ukelele": {
+      "sha256": "eceabe3e9fe83309944bac9b5f50a653e3a1bab68b3b363d73e74af779c9ebeb",
+      "durationSeconds": 1.0,
+      "peakDbfs": -6.44,
+      "gainDb": 24.5
+    },
+    "mano": {
+      "sha256": "fbda095a63f4e077bd657ab1390b85013441f3e8623fb48070f0155b43157cce",
+      "durationSeconds": 0.65,
+      "peakDbfs": -6.45,
+      "gainDb": 25.1
+    },
+    "mariposa": {
+      "sha256": "cf9e2e5c3db4a6edc49361d2a295895616242f3c15b773bd6fac6c1e4b4750e0",
+      "durationSeconds": 1.0,
+      "peakDbfs": -6.45,
+      "gainDb": 25.64
+    },
+    "mesa": {
+      "sha256": "9165fcfbd092ec933d88c8cb36cffcb70a20697e099dadc6056bc5042098f28d",
+      "durationSeconds": 0.74,
+      "peakDbfs": -6.44,
+      "gainDb": 25.41
+    },
+    "mono": {
+      "sha256": "897bf92251babc337d515185d7c71d850e22357bcb45895ac84dcd9204e69168",
+      "durationSeconds": 0.69,
+      "peakDbfs": -6.45,
+      "gainDb": 24.18
+    },
+    "montana": {
+      "sha256": "01b849c9fd031033f8bfc9eb5e965923708051090b4f3ba6207fe6be7eb35ba9",
+      "durationSeconds": 1.09,
+      "peakDbfs": -6.41,
+      "gainDb": 26.23
+    },
+    "mama": {
+      "sha256": "e4bf1524aa61d8abbbef8863f34ffe93af7db9e6e3644c790bf79df827ed452f",
+      "durationSeconds": 0.91,
+      "peakDbfs": -6.44,
+      "gainDb": 28.2
+    },
+    "miel": {
+      "sha256": "5f585f23be3052f561b31b3e638adc641c70944543a17476fea2eb95f81d8e78",
+      "durationSeconds": 0.82,
+      "peakDbfs": -6.48,
+      "gainDb": 26.66
+    },
+    "maiz": {
+      "sha256": "bcf491e8d85cd29ad66e776dcbe95ba9e33a279513604f0705dbcbf38c12228f",
+      "durationSeconds": 1.14,
+      "peakDbfs": -6.44,
+      "gainDb": 25.87
+    },
+    "mochila": {
+      "sha256": "86025afe1f9c666f7803e4afde406d315ac4096f72b6181dffbd7b509ac631bd",
+      "durationSeconds": 1.08,
+      "peakDbfs": -6.44,
+      "gainDb": 23.74
+    },
+    "perro": {
+      "sha256": "8646ab2487c38b75a911faeca658a3ab5a2ee5db09c949490e7e990b4c8c732a",
+      "durationSeconds": 0.71,
+      "peakDbfs": -6.5,
+      "gainDb": 21.05
+    },
+    "pez": {
+      "sha256": "8a4e30f10e02cfb8b0bd3428237fdbf1531fb35ad11ee88e8c63b3249b30584b",
+      "durationSeconds": 0.74,
+      "peakDbfs": -6.47,
+      "gainDb": 21.24
+    },
+    "pelota": {
+      "sha256": "d6656d3c92b19476cdd57a628de82a8531d083858966009b8f2a42d9e6df301d",
+      "durationSeconds": 0.85,
+      "peakDbfs": -6.46,
+      "gainDb": 24.37
+    },
+    "pera": {
+      "sha256": "13e6dd3a957f72db305660a9e0384802a92694bd41e61eeea1f1f05b81f8c445",
+      "durationSeconds": 0.63,
+      "peakDbfs": -6.46,
+      "gainDb": 20.3
+    },
+    "pina": {
+      "sha256": "900651e351d2cc79a3ccd4586500f5137bca43c40e4f0c4cabbd1a27b287e928",
+      "durationSeconds": 0.69,
+      "peakDbfs": -6.43,
+      "gainDb": 24.42
+    },
+    "pulpo": {
+      "sha256": "b8af3e3e3db14670946faa74cdbe60ba3faec42032db8d345ca3b768c2244194",
+      "durationSeconds": 0.79,
+      "peakDbfs": -6.45,
+      "gainDb": 24.61
+    },
+    "puerta": {
+      "sha256": "0dfe5f90a4c828e6557e4036ce53bda1ef5efe130f5b5d0f98ce4f7a019d8666",
+      "durationSeconds": 0.93,
+      "peakDbfs": -6.45,
+      "gainDb": 24.02
+    },
+    "pan": {
+      "sha256": "30b8e0dc585b3bcdb3587de2b4bf0d39db675c1886cec4deaf52b1faf89bef47",
+      "durationSeconds": 0.79,
+      "peakDbfs": -6.44,
+      "gainDb": 22.27
+    },
+    "papa": {
+      "sha256": "7769909e4845bda1af3d66ea6e9057b1431421fd9c63b9f576a24d8419837766",
+      "durationSeconds": 0.69,
+      "peakDbfs": -6.45,
+      "gainDb": 20.23
+    },
+    "sapo": {
+      "sha256": "b537053051a081baac2650d529cd087a637e1d8086000aa7b29bd316bbbf9719",
+      "durationSeconds": 0.84,
+      "peakDbfs": -6.44,
+      "gainDb": 22.27
+    },
+    "silla": {
+      "sha256": "13995f8182c86bfef6e8acf82739599fddc1ffe9d6963ad82dac13909fca4b93",
+      "durationSeconds": 0.83,
+      "peakDbfs": -6.41,
+      "gainDb": 27.14
+    },
+    "sandia": {
+      "sha256": "93f4370aa3e235f61bef486af1c803c3393cc7f683d687195075094472e1e2d6",
+      "durationSeconds": 1.02,
+      "peakDbfs": -6.41,
+      "gainDb": 26.76
+    },
+    "sombrero": {
+      "sha256": "dbb735d65033b40bdc0bf854041cf2a3327ffe68cb6cb8a89f0598e5933dd276",
+      "durationSeconds": 1.22,
+      "peakDbfs": -6.48,
+      "gainDb": 24.82
+    },
+    "sopa": {
+      "sha256": "6d9efc97b966af095d427d3d174b320e89da0474074afc65a02be6d8a1d0566e",
+      "durationSeconds": 0.85,
+      "peakDbfs": -6.44,
+      "gainDb": 24.29
+    },
+    "serpiente": {
+      "sha256": "6a0567350ab1a0c95e33c65bb98d48daa09e050c2f558f399d80f74fe626386a",
+      "durationSeconds": 1.2,
+      "peakDbfs": -6.42,
+      "gainDb": 22.54
+    },
+    "sofa": {
+      "sha256": "9011454163a33fa17f5c64bca05114b59de3693ca534af906769557893fcfd9b",
+      "durationSeconds": 0.84,
+      "peakDbfs": -6.45,
+      "gainDb": 20.68
+    },
+    "sirena": {
+      "sha256": "84b0cded42210b558f2bee0ee4c89f81f84de9a9bd73585550bf15078f30d38c",
+      "durationSeconds": 0.99,
+      "peakDbfs": -6.43,
+      "gainDb": 26.11
+    },
+    "sarten": {
+      "sha256": "c97cecca6efe933a141f518ea50409550d77f9e181616172125b820a9fc986d0",
+      "durationSeconds": 0.95,
+      "peakDbfs": -6.49,
+      "gainDb": 22.63
+    },
+    "leon": {
+      "sha256": "90457af7f6f9652779034e9036546f5be40bee2fd262f40d51b2adbcd666a7fc",
+      "durationSeconds": 0.86,
+      "peakDbfs": -6.45,
+      "gainDb": 23.55
+    },
+    "libro": {
+      "sha256": "faa04ae74b15ba2b3fd2fd77487c1b8ef660f1b8a13861b072abd12caa6655d9",
+      "durationSeconds": 0.93,
+      "peakDbfs": -6.44,
+      "gainDb": 23.72
+    },
+    "lapiz": {
+      "sha256": "2519f19330ed1b266d853b6efeb3d82b73b78c103e119139c3150a7f57fe4727",
+      "durationSeconds": 1.18,
+      "peakDbfs": -6.42,
+      "gainDb": 25.04
+    },
+    "limon": {
+      "sha256": "634dfd842adf5bebf84f9864750333874898279130ec6bcedcc1707577475634",
+      "durationSeconds": 0.87,
+      "peakDbfs": -6.43,
+      "gainDb": 24.23
+    },
+    "leche": {
+      "sha256": "e1d07f096b8a8eb19b85048e6f202d791658f281a4549b6b39b655a3aa42a6da",
+      "durationSeconds": 0.96,
+      "peakDbfs": -6.46,
+      "gainDb": 25.04
+    },
+    "lobo": {
+      "sha256": "8f234306d7b266bc3eca980ec51b19fbd4dd1c5f4e74a4cf6761b4fcb94a8bd9",
+      "durationSeconds": 0.87,
+      "peakDbfs": -6.45,
+      "gainDb": 26.42
+    },
+    "loro": {
+      "sha256": "1cf7378086e70dd3932aeb8fc70ace79877c57e9fa718406f922d4d9f3a59c7b",
+      "durationSeconds": 0.83,
+      "peakDbfs": -6.44,
+      "gainDb": 27.27
+    },
+    "lampara": {
+      "sha256": "eaf9c4098ed0a5753d6c82bc29bf8e2488bdb6d4b0d01c7712167fcd59ca14dd",
+      "durationSeconds": 0.96,
+      "peakDbfs": -6.37,
+      "gainDb": 23.78
+    },
+    "lentes": {
+      "sha256": "08d246799af28b0a141f11a0e48df0986a35b3d44c05c081dc38544887dee0ef",
+      "durationSeconds": 1.06,
+      "peakDbfs": -6.46,
+      "gainDb": 22.38
     }
   }
 }
