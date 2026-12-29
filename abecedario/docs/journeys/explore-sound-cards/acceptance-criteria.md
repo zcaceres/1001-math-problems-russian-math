@@ -68,23 +68,31 @@ Scenario: Rapid repeated taps cancel active playback and ignore stale callbacks
 ## 3. Browse the Collection
 
 ```gherkin
-@EX-5 @D5 @D20 @D22
-Scenario: Previous and next navigation wraps around within the active Collection and autoplays phonemes
-  Given Child is in explore on "Las vocales" at Card Position 1 of 5 ("a") and Session is unmuted
+@EX-5 @D5 @D20 @D22 @D41 @D45 @D48
+Scenario: Backward navigation from the first Sound Card's first Example Word wraps to the last Sound Card's last Example Word
+  Given Child is in explore on "Las vocales" at Card Position 1 of 5 ("a") and Word Position 1 of 10 ("abeja") and Session is unmuted
   When Child performs navigate card previous
-  Then the active Sound Card wraps to "u" at Card Position 5 of 5 (D20)
-  And play phoneme starts "u.mp3" automatically (D22)
-  When Child performs navigate card next
-  Then the active Sound Card wraps to "a" at Card Position 1 of 5 (D20)
-  And play phoneme starts "a.mp3" automatically (D22)
+  Then the active Sound Card wraps to "u" at Card Position 5 of 5 and Word Position 6 of 6 ("ukelele")
+  And play phoneme starts "u.mp3" automatically
 
-@EX-6 @D21 @D22
-Scenario: Horizontal swipe navigates cards without triggering an underlying tap
-  Given Child is in explore on "Las vocales" at Card Position 1 of 5 ("a")
+@EX-5 @D5 @D20 @D22 @D41 @D42 @D48
+Scenario: Forward navigation past the last Sound Card's last Example Word wraps back to the first Sound Card's first Example Word
+  Given Child is in explore on "Las vocales" at Card Position 5 of 5 ("u") and Word Position 6 of 6 ("ukelele") and Session is unmuted
+  When Child performs navigate card next
+  Then the active Sound Card wraps to "a" at Card Position 1 of 5 and Word Position 1 of 10 ("abeja")
+  And play phoneme starts "a.mp3" automatically
+
+@EX-6 @D21 @D22 @D41 @D42
+Scenario: Horizontal swipe left advances to the next Example Word without triggering an underlying tap
+  Given Child is in explore on "Las vocales" at Card Position 1 of 5 ("a") and Word Position 1 of 10 ("abeja")
   When Child swipes horizontally left across the canvas past the swipe threshold
-  Then navigate card advances to "e" at Card Position 2 of 5 and plays "e.mp3" without triggering the card underneath (D21, D22)
+  Then navigate card advances to Word Position 2 of 10 ("avión") on "a" and plays "a.mp3" without triggering the card underneath
+
+@EX-6 @D21 @D22 @D45
+Scenario: Horizontal swipe right returns to the previous Example Word without triggering an underlying tap
+  Given Child is in explore on "Las vocales" at Card Position 1 of 5 ("a") and Word Position 2 of 10 ("avión")
   When Child swipes horizontally right across the canvas past the swipe threshold
-  Then navigate card returns to "a" at Card Position 1 of 5 and plays "a.mp3" (D21, D22)
+  Then navigate card returns to Word Position 1 of 10 ("abeja") on "a" and plays "a.mp3" without triggering the card underneath
 
 @EX-6 @D21
 Scenario: Short or mostly vertical touches remain normal taps
@@ -115,15 +123,29 @@ Scenario: Switching Collection resets to card 1 and autoplays its isolated phone
 ## 5. Handle interruptions and audio failures
 
 ```gherkin
-@EX-9 @D12 @D17 @I1
-Scenario: Muting suppresses autoplay while direct taps unmute and play
-  Given Child is in explore on "Las vocales" card "a"
+@EX-9 @D12 @I1
+Scenario: Muting stops active playback immediately
+  Given Child is in explore on "Las vocales" card "a" ("abeja") while audio is playing
   When Family Member performs toggle mute to mute the Session
-  Then any playing audio stops immediately (D12, I1)
-  When Child performs navigate card next to "e"
-  Then active Sound Card is "e" and no audio plays automatically (D17)
-  When Child directly performs play phoneme on "e"
-  Then Session automatically unmutes and plays "e.mp3" (D17)
+  Then any playing audio stops immediately
+
+@EX-9 @D17 @D41
+Scenario: Muting suppresses automatic playback on page turns
+  Given Child is in explore on "Las vocales" card "a" at Word Position 1 of 10 ("abeja") and Session is muted
+  When Child performs navigate card next
+  Then active Example Word becomes "avión" at Word Position 2 of 10 and no audio plays automatically
+
+@EX-9 @D17
+Scenario: Directly playing a phoneme while muted unmutes and plays it
+  Given Child is in explore on "Las vocales" card "a" at Word Position 2 of 10 ("avión") and Session is muted
+  When Child directly performs play phoneme
+  Then Session automatically unmutes and plays "a.mp3"
+
+@EX-9 @D17
+Scenario: Directly playing an Example Word while muted unmutes and plays it
+  Given Child is in explore on "Las vocales" card "a" at Word Position 2 of 10 ("avión") and Session is muted
+  When Child directly performs play word
+  Then Session automatically unmutes and plays "avion.mp3"
 
 @EX-10 @D12 @I1
 Scenario: Opening the menu or backgrounding the page immediately stops audio

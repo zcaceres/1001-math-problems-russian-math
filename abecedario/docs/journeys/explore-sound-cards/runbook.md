@@ -50,11 +50,11 @@ Start the app locally (`bun run dev`) or open `penelope.zach.dev` on an iPad in 
 ### 3. Browse & swipe on touchscreen
 
 1. Swipe left and swipe right horizontally across the canvas on an iPad/phone.
-   - Swipe left advances to the next Sound Card (wrapping `u → a`) and plays its phoneme; swipe right goes back (`a → u`) without accidentally triggering the letter or illustration tap underneath. [EX-5, EX-6]
+   - Swipe left advances one Example Word (crossing into the next Sound Card after each letter's last word and wrapping `u` 6/6 → `a` 1/10) and plays the Sound Card's phoneme; swipe right goes back (`a` 1/10 → `u` 6/6) without accidentally triggering the letter or illustration tap underneath. [EX-5, EX-6, EX-13, EX-14]
 2. Tap the symbol with slight finger movement or a small vertical drag.
    - Stays on the current Sound Card and plays the phoneme as a normal tap. [EX-6]
-3. Once Slice `06-example-word-catalog` ships all 84 Example Words (`D48`), swipe and tap arrows forward and backward across word boundaries (`a` word 1 → 10 → `e` word 1, `i` 1 → 8 → `o` 1, `u` 1 → 6 → `a` 1, and back).
-   - Each page turn advances one Example Word, autoplays that letter's phoneme, updates the subtle non-tappable word dots alongside the bottom letter dots, and wraps smoothly between letters. [EX-13, EX-14]
+3. Turn pages forward and backward across word and letter boundaries (`a` word 1 → 10 → `e` word 1, `i` 1 → 8 → `o` 1, `u` 1 → 6 → `a` 1, and back).
+   - Each page turn advances one Example Word, autoplays that letter's phoneme, keeps the letter panel steady on same-letter turns, updates the subtle non-tappable `.word-position` dots alongside the bottom `.letter-position` dots, and wraps smoothly between letters. [EX-13, EX-14]
 
 ### 4. Ergonomics, orientation & interruptions
 

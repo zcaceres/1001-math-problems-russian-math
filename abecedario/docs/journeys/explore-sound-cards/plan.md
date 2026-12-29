@@ -11,7 +11,7 @@ The designs, flows, tickets and documents behind this journey, from its design s
 - [REQUIREMENTS.md](../../../REQUIREMENTS.md): system-wide rules, Terminology, D1–D25, D32, D38, D41–D49, I1–I7, U1.
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): canonical visual tokens, iconography, Sound Card specimens, and core screen layouts (`D32`).
 - [Existing web app](../../../src/App.tsx): Explore UI, [OpeningScreen](../../../src/components/OpeningScreen.tsx), [ActivityMenu](../../../src/components/ActivityMenu.tsx), [explore/nouns.ts](../../../src/explore/nouns.ts), and [browser-audio/browser.ts](../../../src/integrations/browser-audio/browser.ts).
-- [Multi-source audio recipe](../../../scripts/audio-sources/recording.json): verified human-recorded vowel, word, and isolated consonant phoneme clips (`m`, `p`, `s`, `l`).
+- [Multi-source audio recipe](../../../scripts/audio-sources/recording.json): verified human-recorded vowel, isolated consonant phoneme (`m`, `p`, `s`, `l`), and 84 Example Word clips across 4 source recordings (`D8`, `D48`, `I2`).
 
 ## Shape
 
@@ -62,12 +62,14 @@ recognize, and nothing else.
    (`scenarios/explore-sound-cards/03-switch-collection.txt`)
 4. **04-interruptions-and-recovery.** Mute suppressing autoplay while direct taps unmute, menu-open and page-hidden audio stop, non-blocking Browser Audio retry recovery, and blocked Local Storage fallback using `abecedario-letter-case`. Covers EX-9 to EX-12.
    (`scenarios/explore-sound-cards/04-interruptions-and-recovery.txt`)
-5. **05-example-words.** Multi-`Example Word` data model (`SoundCard.examples`), `Session.wordIndex`, `wordPosition` derived query & `word-position` CLI command, continuous picture-book word-by-word `navigateCard` (arrows + swipes, `D41`, `D42`, `D45`, `D46`), primary Example Word selection for `listen` (`D47`), and visual-only Word Position dots (`D43`). Covers EX-13, EX-14, EX-15 (multi-word stepping verified by pure domain tests; production catalog stays on 1 verified primary Example Word per card until Slice 06 lands all 75 new recordings + illustrations per `D41`, `D48`, `I2`).
+5. **05-example-words.** Multi-`Example Word` data model (`SoundCard.examples`), `Session.wordIndex`, `wordPosition` derived query & `word-position` CLI command, continuous picture-book word-by-word `navigateCard` (arrows + swipes, `D41`, `D42`, `D45`, `D46`), primary Example Word selection for `listen` (`D47`), and visual-only Word Position dots (`D43`). Covers EX-13, EX-14, EX-15.
    (`scenarios/explore-sound-cards/05-example-words.txt`)
+6. **06-example-word-catalog.** Ingested and SHA-256 checksum-pinned all 75 new human-recorded MP3 Example Word clips (`abc-1.m4a` & `abc-2.m4a`, 93 clips total) alongside all 84 calm SVG illustrations (`D8`, `D41`, `D48`, `I2`), expanded `SOUND_CARDS` and `catalog.test.ts` to the full 84-word catalog (`a, e, o, m, p, s, l`: 10; `i`: 8; `u`: 6), verified `dist/precache-manifest.json` (189 same-origin assets = 2.01 MB) and multi-word E2E/a11y/viewport behavior across Desktop Chromium, iPad WebKit, and Phone Chromium, and synced the Paper *Explorar* and *Navigation & Dual Position Dots* artboards (`D32`, `D43`). Covers EX-13, EX-14, EX-15 at full 84-word scale.
+   (`scenarios/explore-sound-cards/06-example-word-catalog.txt`)
 
 ### Next
 
-6. **06-example-word-catalog** ([spec](specs/06-example-word-catalog/spec.md), `scenarios/explore-sound-cards/06-example-word-catalog.txt`; *waits on 75 human word recordings for `D48`*; 75 calm SVG illustrations, `illustrations.test.ts`, `d48-words.json`, `detect-cuts.py`, `D49` `"Página anterior"` / `"Página siguiente"` arrow labels, and same-letter `.picture-panel` transition are already in place). Ingest and checksum-pin all 75 human-recorded MP3 word clips via `scripts/detect-cuts.py` + `scripts/split-recording.py` (`D8`, `I2`), expand `SOUND_CARDS` and enforce the `D48` 84-word catalog counts (`a, e, o, m, p, s, l`: 10; `i`: 8; `u`: 6) in `catalog.test.ts` (`D41`, `D48`), pass `06-example-word-catalog.txt` and E2E multi-word page-turning + visible `.word-position` checks, verify offline precache size/coverage (`D27`, `D30`), and sync Paper canvas (`D32`). Covers EX-13, EX-14, EX-15 at full 84-word scale.
+*(None — all planned slices for this journey are complete; additional Spanish alphabet Collections remain under Deferred pending `U1`.)*
 
 ## Deferred
 
