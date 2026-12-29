@@ -8,7 +8,7 @@ How the journey is built, slice by slice. What it must do is in its
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [REQUIREMENTS.md](../../../REQUIREMENTS.md): system-wide rules, Terminology, D1–D25, D32, D38, D41–D49, I1–I7, U1.
+- [REQUIREMENTS.md](../../../REQUIREMENTS.md): system-wide rules, Terminology, D1–D25, D32, D38, D41–D51, I1–I7.
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): canonical visual tokens, iconography, Sound Card specimens, and core screen layouts (`D32`).
 - [Existing web app](../../../src/App.tsx): Explore UI, [OpeningScreen](../../../src/components/OpeningScreen.tsx), [ActivityMenu](../../../src/components/ActivityMenu.tsx), [explore/nouns.ts](../../../src/explore/nouns.ts), and [browser-audio/browser.ts](../../../src/integrations/browser-audio/browser.ts).
 - [Multi-source audio recipe](../../../scripts/audio-sources/recording.json): verified human-recorded vowel, isolated consonant phoneme (`m`, `p`, `s`, `l`), and 84 Example Word clips across 4 source recordings (`D8`, `D48`, `I2`).
@@ -69,9 +69,12 @@ recognize, and nothing else.
 
 ### Next
 
-*(None — all planned slices for this journey are complete; additional Spanish alphabet Collections remain under Deferred pending `U1`.)*
+7. **07-mas-consonantes.** Add Collection 3 (*Más consonantes*: `t, d, n, f, b`, unblocked by `D50`) once its curated Latin American Spanish Example Words, human-recorded phoneme + word MP3s, and calm SVG illustrations are complete (`D4`, `D8`, `D41`, `D50`, `I2`).
+8. **08-nuevos-sonidos.** Add Collection 4 (*Nuevos sonidos*: primary hard `c`, primary hard `g`, initial rolled `r`, `j`, `ñ`; `D50`) once complete human recordings and SVG illustrations are ready (`D8`, `D41`, `I2`).
+9. **09-otros-sonidos-y-digrafos.** Add Collection 5 (*Otros sonidos y dígrafos*: `v, z, ch, ll, qu`; `D50`) with multi-character initial symbol highlighting (`ch`, `ll`, `qu`, per `D23`) once complete human recordings and SVG illustrations are ready (`D8`, `D41`, `I2`).
+10. **10-letras-especiales.** Add Collection 6 (*Letras especiales*: `y, k, w, x, h`; `D50`, `D51`) including the gentle human-recorded cue for silent `h` in *Explorar* and excluding `h` from *Escuchar y encontrar* Listening Rounds once complete human recordings and SVG illustrations are ready (`D8`, `D41`, `D51`, `I2`).
 
 ## Deferred
 
-- **Additional Spanish alphabet Collections beyond *Las vocales* (`a e i o u`) and *Primeras consonantes* (`m p s l`)** — including remaining consonants, `ñ`, digraphs (`ch`, `ll`, `rr`), and context-dependent letters (`c`, `g`, `r`, `h`, `y`): waits on `U1` (pedagogical grouping, labeling, and ordering) plus matching human recordings and illustrations.
 - **Multi-word variety in *Escuchar y encontrar***: out of scope per `D47` (matching a Sound Card plays its primary Example Word).
+- **Separate soft-`c` / soft-`g` variants and medial-only `rr`:** omitted for toddler initial-sound phonics per `D50`.

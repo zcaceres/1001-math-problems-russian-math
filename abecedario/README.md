@@ -66,9 +66,12 @@ screen layouts are maintained in the [Paper Design System](https://app.paper.des
   for activities, collections, direct Sound Card selection, sound, and family
   controls. Selecting an option, tapping outside, or pressing Escape closes it.
   It stays out of the way while a child is using the activity.
-- **Small collections:** the five vowels first (`a e i o u`); `m`, `p`, `s`, and
-  `l` in *Primeras consonantes*, expanding in staged collections up to the full
-  Spanish alphabet (`D4`, `U1`).
+- **Small collections:** six homophone-safe Montessori-paced Collections
+  covering 29 Sound Cards (`D4`, `D50`)—shipping *Las vocales* (`a e i o u`) and
+  *Primeras consonantes* (`m p s l`), followed by *Más consonantes*
+  (`t d n f b`), *Nuevos sonidos* (`c g r j ñ`), *Otros sonidos y dígrafos*
+  (`v z ch ll qu`), and *Letras especiales* (`y k w x h`, with silent `h`
+  playing a gentle human-recorded cue in *Explorar* only per `D51`).
 - **Escuchar y encontrar:** listen, then choose between two Sound Cards. Trying
   the other card repeats the target phoneme without punishment. A correct answer
   plays the word and shows a check; the next arrow starts another round. No
@@ -177,11 +180,14 @@ or SwiftUI app can reuse the content specification and audio assets, retain the
 activity rules, and replace the browser player with a native audio adapter.
 The web UI is not presented as a completed native application.
 
-To expand toward all 27 letters, add reviewed entries to the content module,
-matching illustration/audio assets, and small staged collections. Handle
-context-dependent sounds (`c`, `g`, `r`, etc.) explicitly rather than incorrectly
-assigning one universal sound to every letter. The current nine intentionally
-avoid those complications.
+To expand through Collections 3–6 (`D50`, `D51`), add complete human-recorded
+audio clips and calm SVG illustrations (`D41`, `I2`) for each Collection in
+order: *Más consonantes* (`t d n f b`), *Nuevos sonidos* (`c g r j ñ`),
+*Otros sonidos y dígrafos* (`v z ch ll qu`), and *Letras especiales*
+(`y k w x h`, excluding silent `h` from *Escuchar y encontrar*). Primary toddler
+hard sounds are used for `c` and `g`, rolled `/r/` is taught on initial `r`
+(omitting medial-only `rr`), and homophone pairs (`b/v`, `s/z`, `c/qu/k`,
+`ll/y`) stay in separate Collections.
 
 ## Validation
 

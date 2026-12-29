@@ -243,8 +243,9 @@ const CONSONANT_CARDS: readonly SoundCard[] = [
 ]
 
 /**
- * Staged Spanish alphabet collections (U1: keep vowels and first consonants until additional
- * collections for ñ, digraphs, and context-dependent letters are decided).
+ * Staged Spanish alphabet collections (D50, D51): Collections 1–2 ship now; Collections 3–6
+ * (t d n f b · c g r j ñ · v z ch ll qu · y k w x h) ship incrementally as complete human
+ * recordings and SVG illustrations are ready (D41, I2).
  */
 export const SOUND_CARDS: readonly SoundCard[] = [...VOWEL_CARDS, ...CONSONANT_CARDS]
 

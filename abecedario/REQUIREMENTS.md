@@ -36,7 +36,7 @@ noun marked *(derived)* is computed from others, never stored, and its entry say
 
 ### Nouns
 
-- **Sound Card:** one teachable Spanish phonics unit holding a written symbol (a single letter like `a` or `ñ`, a digraph like `ch`/`ll`/`rr`, or a sound variant of a context-dependent letter), its human-recorded phoneme clip, an ordered list of **Example Words** (with the first serving as its primary Example Word), and a visual palette (D1, D8, D9, D13, D41, D44).
+- **Sound Card:** one teachable Spanish phonics unit holding a written symbol (a single letter like `a` or `ñ`, or a digraph like `ch`/`ll`/`qu`), its human-recorded phoneme clip (or gentle human-recorded silent-letter cue for `h`), an ordered list of **Example Words** (with the first serving as its primary Example Word), and a visual palette (D1, D8, D9, D13, D41, D44, D50, D51).
 - **Example Word:** one simple, toddler-friendly Latin American Spanish word belonging to a **Sound Card**, holding its `word` text, its human-recorded `wordClip`, and its matching `image` illustration (D8, D13, D41, D44).
 - **Collection:** an ordered, named group of at least two Sound Cards introduced together, such as *Las vocales* or *Primeras consonantes* (D4, D13).
 - **Activity:** the active learning mode — either `explore` (*Explorar*) or `listen` (*Escuchar y encontrar*) (D5, D13).
@@ -90,8 +90,8 @@ domain harness. When a system computes a value for us, its rule for it is record
 ## Functional Requirements
 
 ### Content & Audio
-- Every Sound Card plays an isolated human-recorded Latin American Spanish phoneme and up to 10 human-recorded Example Words, never letter names or synthesized speech (D1, D8, D9, D41, D48, I2).
-- Learning content is organized into small, staged Collections starting with unambiguous vowels (`a, e, i, o, u`) and simple consonants (`m, p, s, l`), expanding up to the full Spanish alphabet including `ñ`, digraphs (`ch`, `ll`, `rr`), and context-dependent letters (`c`, `g`, `r`, `h`) (D4, D9, U1).
+- Every Sound Card plays an isolated human-recorded Latin American Spanish phoneme (except silent `h`, which plays a brief, gentle human-recorded cue in *Explorar* and is excluded from *Escuchar y encontrar*) and up to 10 human-recorded Example Words, never letter names or synthesized speech (D1, D8, D9, D41, D48, D51, I2).
+- Learning content is organized into six small, homophone-safe staged Collections covering 29 Sound Cards (all 27 RAE letters plus `ch` and `ll`, with `q` presented as `qu`, rolled `/r/` on initial `r`, and primary toddler hard sounds for `c` and `g`), expanding incrementally as complete human recordings and illustrations are ready (D4, D9, D41, D50, D51).
 - At most one audio clip plays at a time; navigating, opening menus or settings, muting, or backgrounding the page stops playback immediately (D12, I1).
 - When unmuted, every new Sound Card in *Explorar* and every new Listening Round in *Escuchar y encontrar* automatically plays its target phoneme (D14).
 - Muting suppresses automatic playback on view changes, while directly tapping a Sound Card's symbol, illustration, or replay button unmutes the Session and plays the clip (D17).
@@ -99,7 +99,7 @@ domain harness. When a system computes a value for us, its rule for it is record
 ### Opening & Activities
 - Opening the app presents a tap-to-enter screen ("Entrar") that requires an explicit user gesture to unlock Browser Audio before entering *Explorar* (D14, D18, I7).
 - In *Explorar*, a Child can tap a Sound Card's symbol to hear its phoneme, tap its illustration to hear the active Example Word, and turn pages word-by-word across the active Collection (D5, D14, D41, D42, D45).
-- In *Escuchar y encontrar*, a Child hears a target phoneme and chooses between two distinct Sound Cards from the active Collection, with no consecutive repeated target, no scores, no timers, no punitive feedback, and no forced auto-advance (D2, D5, D12, D33, D34, I4).
+- In *Escuchar y encontrar*, a Child hears a target phoneme and chooses between two distinct Sound Cards from the active Collection (excluding silent `h`), with no homophone distractors inside any Collection, no consecutive repeated target, no scores, no timers, no punitive feedback, and no forced auto-advance (D2, D5, D12, D33, D34, D50, D51, I4).
 
 ### Family Controls & Persistence
 - A Family Member can switch Activities, switch Collections, jump directly to a Sound Card, toggle mute, or open family settings from the collapsible menu (D5, D7, D12).
@@ -177,7 +177,7 @@ for an undecided rule and will change with it.
 
 ### D9. Flexible sound-unit content model
 
-- **Decided (2026-11-27):** The core content unit can represent a single letter (`a`, `m`, `ñ`), a digraph (`ch`, `ll`, `rr`), or a specific sound variant of a context-dependent letter (such as hard vs. soft `c`). Exact pedagogical grouping and ordering of context-dependent letters and digraphs is deferred to collection design (U1).
+- **Decided (2026-11-27):** The core content unit can represent a single letter (`a`, `m`, `ñ`) or a digraph (`ch`, `ll`, `qu`), while keeping the data model flexible enough for context-dependent sound variants if ever needed. Exact staged grouping, labeling, and handling of context-dependent letters, digraphs, and silent `h` are settled in `D50` and `D51`.
 
 ### D10. Offline PWA support on GitHub Pages
 
@@ -349,11 +349,24 @@ for an undecided rule and will change with it.
 
 - **Decided (2026-12-10):** In *Explorar*, the icon-only previous and next navigation arrow buttons use the Spanish accessible names `"Página anterior"` and `"Página siguiente"`, matching word-by-word picture-book page-turn navigation across Example Words and Sound Cards (`D16`, `D41`, `D45`, `I6`).
 
+### D50. Six staged homophone-safe Spanish alphabet Collections
+
+- **Decided (2026-12-29):** Resolves `U1` with six small Montessori-paced Collections covering 29 Sound Cards (all 27 RAE letters plus `ch` and `ll`; `q` presented as digraph `qu`; rolled `/r/` taught on initial `r`, omitting medial-only `rr` because every Sound Card teaches initial sounds):
+  1. *Las vocales* (`a, e, i, o, u`) — shipped
+  2. *Primeras consonantes* (`m, p, s, l`) — shipped
+  3. *Más consonantes* (`t, d, n, f, b`)
+  4. *Nuevos sonidos* (`c, g, r, j, ñ`)
+  5. *Otros sonidos y dígrafos* (`v, z, ch, ll, qu`)
+  6. *Letras especiales* (`y, k, w, x, h`)
+  Context-dependent `c` (`/k/`, *casa*) and `g` (`/g/`, *gato*) teach only their primary toddler hard sound (omitting separate soft-`c` and soft-`g` cards since `/s/` and `/x/` already live on `s` and `j`). Latin American Spanish homophone pairs (`b/v`, `s/z`, `c/qu/k`, `ll/y`, per `D8`) are strictly separated across Collections so *Escuchar y encontrar* never pits identical phonemes against each other. Each new Collection ships only once its complete human recordings and SVG illustrations are ready (`D4`, `D8`, `D9`, `D41`, `I2`).
+
+### D51. Silent `h` cue in Explorar and exclusion from Escuchar y encontrar
+
+- **Decided (2026-12-29):** Because `h` has no isolated phoneme (`D1`), it is excluded from *Escuchar y encontrar* Listening Rounds (leaving `y, k, w, x` as the four distinct listen-eligible Sound Cards in *Letras especiales*). In *Explorar*, arriving on or tapping `h` plays a short, gentle human-recorded spoken cue (e.g., *"la hache es muda"*) so toddlers never encounter an unresponsive button while keeping 100% human-recorded audio (`I2`), alongside normal Example Word playback (*helado*, *hoja*, etc.).
+
 ## Undecided Questions
 
-| # | Question | Meanwhile |
-|---|---|---|
-| U1 | How should context-dependent Spanish letters (`c`, `g`, `r`, `h`, `y`) and digraphs (`ch`, `ll`, `rr`) be split, labeled, and ordered into staged collections? | Keep the first two unambiguous collections (`Las vocales`: `a e i o u`, `Primeras consonantes`: `m p s l`). |
+*(None — all open questions are currently resolved.)*
 
 ### Resolved questions
 
@@ -361,5 +374,6 @@ Pointers only, so an old reference to a U# still leads somewhere. The decision s
 
 | # | Resolved by |
 |---|---|
+| U1 | D50, D51 |
 | U2 | D33 |
 | U3 | D48 |
