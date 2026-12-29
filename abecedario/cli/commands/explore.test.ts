@@ -106,6 +106,6 @@ describe('explore harness commands — 1:1 derived-noun queries (D13, D23, D25)'
     expect(await session.exec('word-position extra')).toEqual(['error: usage: word-position'])
     expect(await session.exec('word-position')).toEqual(['opening screen (no active Word Position)'])
     await session.exec('enter-app')
-    expect(await session.exec('word-position')).toEqual(['1/1'])
+    expect(await session.exec('word-position')).toEqual(['1/10'])
   })
 })

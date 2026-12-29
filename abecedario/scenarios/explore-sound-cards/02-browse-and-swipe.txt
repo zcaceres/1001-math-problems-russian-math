@@ -16,33 +16,33 @@ error: usage: navigate-card <next|previous|to <card-id>|swipe <dx> <dy>>
 entered explore: Las vocales 1/5 (a — abeja)
 playing phoneme: a.mp3
 
-# Navigating previous from card 1 wraps around to card 5 and autoplays its phoneme (EX-5, D20, D22, I1)
+# Navigating previous from card 1 word 1 wraps around to card 5's last Example Word ("ukelele") and autoplays its phoneme (EX-5, EX-14, D20, D22, D45, I1)
 > navigate-card previous
-card: Las vocales 5/5 (u — uvas)
+card: Las vocales 5/5 (u — ukelele)
 stopped: a.mp3
 playing phoneme: u.mp3
 
 > card-status
-Las vocales 5/5 | u (uvas) | audio: playing (u.mp3)
+Las vocales 5/5 | u (ukelele) | audio: playing (u.mp3)
 
-# Navigating next from card 5 wraps back to card 1 and autoplays its phoneme (EX-5, D20, D22, I1)
+# Navigating next from card 5's last Example Word wraps back to card 1 ("abeja") and autoplays its phoneme (EX-5, EX-13, D20, D22, D41, I1)
 > navigate-card next
 card: Las vocales 1/5 (a — abeja)
 stopped: u.mp3
 playing phoneme: a.mp3
 
-# Swiping left past the 48px horizontal threshold advances to card 2 without triggering a tap (EX-6, D21, D22)
+# Swiping left past the 48px horizontal threshold advances to the next Example Word ("avión") without triggering a tap (EX-6, EX-13, D21, D22, D41, D42)
 > navigate-card swipe -80 5
 swipe: next (tap suppressed)
-card: Las vocales 2/5 (e — elefante)
+card: Las vocales 1/5 (a — avión)
 stopped: a.mp3
-playing phoneme: e.mp3
+playing phoneme: a.mp3
 
-# Swiping right past the threshold returns to card 1 without triggering a tap (EX-6, D21, D22)
+# Swiping right past the threshold returns to word 1 ("abeja") without triggering a tap (EX-6, EX-14, D21, D22, D45)
 > navigate-card swipe 80 -10
 swipe: previous (tap suppressed)
 card: Las vocales 1/5 (a — abeja)
-stopped: e.mp3
+stopped: a.mp3
 playing phoneme: a.mp3
 
 # Short jitter below threshold stays on card 1 as a normal tap (EX-6, D21)

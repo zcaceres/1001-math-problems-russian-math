@@ -134,28 +134,28 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
       })
     })
 
-    it('wraps backward from first card to last card and autoplays its phoneme', () => {
+    it('wraps backward from first card word 1 to last card last word and autoplays its phoneme', () => {
       const entered = enterApp(initialSession(), vowels)
       if (!entered.ok) throw new Error('expected active session')
 
       expect(navigateCard(entered.value.session, vowels, 'previous')).toEqual({
         ok: true,
         value: {
-          session: { ...entered.value.session, index: 4 },
+          session: { ...entered.value.session, index: 4, wordIndex: vowels.cards[4]!.examples.length - 1 },
           effect: { kind: 'play', clip: 'u', clipKind: 'phoneme' },
         },
       })
     })
 
-    it('wraps forward from last card to first card and autoplays its phoneme', () => {
+    it('wraps forward from last card last word to first card word 1 and autoplays its phoneme', () => {
       const entered = enterApp(initialSession(), vowels)
       if (!entered.ok || entered.value.session.screen !== 'active') throw new Error('expected active session')
-      const onLast = { ...entered.value.session, index: 4 }
+      const onLast = { ...entered.value.session, index: 4, wordIndex: vowels.cards[4]!.examples.length - 1 }
 
       expect(navigateCard(onLast, vowels, 'next')).toEqual({
         ok: true,
         value: {
-          session: { ...onLast, index: 0 },
+          session: { ...onLast, index: 0, wordIndex: 0 },
           effect: { kind: 'play', clip: 'a', clipKind: 'phoneme' },
         },
       })
@@ -169,7 +169,7 @@ describe('explore domain — Slice 01 (enter and hear)', () => {
       expect(navigateCard(mutedSession, vowels, 'next')).toEqual({
         ok: true,
         value: {
-          session: { ...mutedSession, index: 1 },
+          session: { ...mutedSession, index: 0, wordIndex: 1 },
           effect: { kind: 'stop' },
         },
       })
