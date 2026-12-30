@@ -8,7 +8,7 @@ How the journey is built, slice by slice. What it must do is in its
 
 The designs, flows, tickets and documents behind this journey, from its design session.
 
-- [REQUIREMENTS.md](../../../REQUIREMENTS.md): `D1`, `D2`, `D4`, `D5`, `D8`, `D12`, `D14`, `D16`, `D17`, `D18`, `D21`, `D22`, `D23`, `D24`, `D25`, `D32`, `D33`, `D34`, `D37`, `D38`, `D39`, `I1`–`I7`.
+- [REQUIREMENTS.md](../../../REQUIREMENTS.md): `D1`, `D2`, `D4`, `D5`, `D8`, `D12`, `D14`, `D16`, `D17`, `D18`, `D21`, `D22`, `D23`, `D24`, `D25`, `D32`, `D33`, `D34`, `D37`, `D38`, `D39`, `D50`, `D51`, `I1`–`I7`.
 - [Paper Design System — penelopes alphabet](https://app.paper.design/file/01M8HH2FAMMTRZQS9MS0MT4A7X/p-1-0): `02 · Components & Interaction States` (Listening Round choice states) and `04 · Core Screens` (*Escuchar y encontrar*) (`D32`).
 - [Listen domain & UI](../../../src/listen/verbs.ts), [App.tsx](../../../src/App.tsx), and [app.spec.ts](../../../tests/app.spec.ts).
 
@@ -60,9 +60,8 @@ scenario, React UI, and Playwright E2E). The first is the **tracer bullet**.
 
 ### Next
 
-*(All planned slices are done; `D39` same-activity no-op propagated.)*
+3. **03-silent-h-exclusion.** When Collection 6 (*Letras especiales*: `y, k, w, x, h`, per `D50`) lands, exclude silent `h` from Listening Round candidate pools per `D51` while keeping every Collection's listen-eligible phonemes distinct (homophones `b/v`, `s/z`, `c/qu/k`, `ll/y` separated across Collections per `D50`).
 
 ## Deferred
 
 - **3+ choices per Listening Round** or adaptive difficulty: out of scope per `D2`, `D5`.
-- **Additional Spanish alphabet Collections** beyond *Las vocales* and *Primeras consonantes*: waits on `U1`.
